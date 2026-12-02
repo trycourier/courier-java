@@ -2,6 +2,7 @@
 
 package com.courier.models.users.tokens
 
+import com.courier.core.JsonValue
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -9,15 +10,140 @@ internal class TokenAddMultipleParamsTest {
 
     @Test
     fun create() {
-        TokenAddMultipleParams.builder().userId("user_id").build()
+        TokenAddMultipleParams.builder()
+            .userId("user_id")
+            .addToken(
+                UserToken.builder()
+                    .token("token")
+                    .providerKey(UserToken.ProviderKey.FIREBASE_FCM)
+                    .device(
+                        UserToken.Device.builder()
+                            .adId("ad_id")
+                            .appId("app_id")
+                            .deviceId("device_id")
+                            .manufacturer("manufacturer")
+                            .model("model")
+                            .platform("platform")
+                            .build()
+                    )
+                    .expiryDate("string")
+                    .properties(JsonValue.from(mapOf<String, Any>()))
+                    .tracking(
+                        UserToken.Tracking.builder()
+                            .ip("ip")
+                            .lat("lat")
+                            .long_("long")
+                            .osVersion("os_version")
+                            .build()
+                    )
+                    .build()
+            )
+            .build()
     }
 
     @Test
     fun pathParams() {
-        val params = TokenAddMultipleParams.builder().userId("user_id").build()
+        val params =
+            TokenAddMultipleParams.builder()
+                .userId("user_id")
+                .addToken(
+                    UserToken.builder()
+                        .token("token")
+                        .providerKey(UserToken.ProviderKey.FIREBASE_FCM)
+                        .build()
+                )
+                .build()
 
         assertThat(params._pathParam(0)).isEqualTo("user_id")
         // out-of-bound path param
         assertThat(params._pathParam(1)).isEqualTo("")
+    }
+
+    @Test
+    fun body() {
+        val params =
+            TokenAddMultipleParams.builder()
+                .userId("user_id")
+                .addToken(
+                    UserToken.builder()
+                        .token("token")
+                        .providerKey(UserToken.ProviderKey.FIREBASE_FCM)
+                        .device(
+                            UserToken.Device.builder()
+                                .adId("ad_id")
+                                .appId("app_id")
+                                .deviceId("device_id")
+                                .manufacturer("manufacturer")
+                                .model("model")
+                                .platform("platform")
+                                .build()
+                        )
+                        .expiryDate("string")
+                        .properties(JsonValue.from(mapOf<String, Any>()))
+                        .tracking(
+                            UserToken.Tracking.builder()
+                                .ip("ip")
+                                .lat("lat")
+                                .long_("long")
+                                .osVersion("os_version")
+                                .build()
+                        )
+                        .build()
+                )
+                .build()
+
+        val body = params._body()
+
+        assertThat(body.tokens())
+            .containsExactly(
+                UserToken.builder()
+                    .token("token")
+                    .providerKey(UserToken.ProviderKey.FIREBASE_FCM)
+                    .device(
+                        UserToken.Device.builder()
+                            .adId("ad_id")
+                            .appId("app_id")
+                            .deviceId("device_id")
+                            .manufacturer("manufacturer")
+                            .model("model")
+                            .platform("platform")
+                            .build()
+                    )
+                    .expiryDate("string")
+                    .properties(JsonValue.from(mapOf<String, Any>()))
+                    .tracking(
+                        UserToken.Tracking.builder()
+                            .ip("ip")
+                            .lat("lat")
+                            .long_("long")
+                            .osVersion("os_version")
+                            .build()
+                    )
+                    .build()
+            )
+    }
+
+    @Test
+    fun bodyWithoutOptionalFields() {
+        val params =
+            TokenAddMultipleParams.builder()
+                .userId("user_id")
+                .addToken(
+                    UserToken.builder()
+                        .token("token")
+                        .providerKey(UserToken.ProviderKey.FIREBASE_FCM)
+                        .build()
+                )
+                .build()
+
+        val body = params._body()
+
+        assertThat(body.tokens())
+            .containsExactly(
+                UserToken.builder()
+                    .token("token")
+                    .providerKey(UserToken.ProviderKey.FIREBASE_FCM)
+                    .build()
+            )
     }
 }

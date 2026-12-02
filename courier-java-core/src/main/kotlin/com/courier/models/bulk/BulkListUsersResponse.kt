@@ -282,7 +282,8 @@ private constructor(
         fun profile(): Optional<InboundBulkMessageUser.Profile> = profile.getOptional("profile")
 
         /**
-         * User ID (legacy field, use profile or to.user_id instead)
+         * The user's ID. With `message.event`, this is who the message goes to. With
+         * `message.message`, the message goes to `to`.
          *
          * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
          *   server responded with an unexpected value).
@@ -290,9 +291,8 @@ private constructor(
         fun recipient(): Optional<String> = recipient.getOptional("recipient")
 
         /**
-         * Optional recipient information. Note: For email provider routing, use `profile.email`
-         * instead of `to.email`. The `to` field is primarily used for recipient identification and
-         * data merging.
+         * Who the message goes to with `message.message`. For email routing, put the address in
+         * `profile.email`, not `to.email`.
          *
          * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
          *   server responded with an unexpected value).
@@ -450,7 +450,10 @@ private constructor(
                 this.profile = profile
             }
 
-            /** User ID (legacy field, use profile or to.user_id instead) */
+            /**
+             * The user's ID. With `message.event`, this is who the message goes to. With
+             * `message.message`, the message goes to `to`.
+             */
             fun recipient(recipient: String?) = recipient(JsonField.ofNullable(recipient))
 
             /** Alias for calling [Builder.recipient] with `recipient.orElse(null)`. */
@@ -466,9 +469,8 @@ private constructor(
             fun recipient(recipient: JsonField<String>) = apply { this.recipient = recipient }
 
             /**
-             * Optional recipient information. Note: For email provider routing, use `profile.email`
-             * instead of `to.email`. The `to` field is primarily used for recipient identification
-             * and data merging.
+             * Who the message goes to with `message.message`. For email routing, put the address in
+             * `profile.email`, not `to.email`.
              */
             fun to(to: UserRecipient?) = to(JsonField.ofNullable(to))
 

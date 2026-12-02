@@ -2,31 +2,57 @@
 
 package com.courier.models.users.tokens
 
+import com.courier.core.ExcludeMissing
+import com.courier.core.JsonField
+import com.courier.core.JsonMissing
 import com.courier.core.JsonValue
 import com.courier.core.Params
+import com.courier.core.checkKnown
+import com.courier.core.checkRequired
 import com.courier.core.http.Headers
 import com.courier.core.http.QueryParams
 import com.courier.core.toImmutable
+import com.courier.errors.CourierInvalidDataException
+import com.fasterxml.jackson.annotation.JsonAnyGetter
+import com.fasterxml.jackson.annotation.JsonAnySetter
+import com.fasterxml.jackson.annotation.JsonCreator
+import com.fasterxml.jackson.annotation.JsonProperty
+import java.util.Collections
 import java.util.Objects
 import java.util.Optional
 import kotlin.jvm.optionals.getOrNull
 
 /**
- * Registers several device tokens for a user in one call, overwriting any stored token with a
- * matching value.
+ * Replaces a user's device tokens with the list you send. Every stored token that isn't in the list
+ * is deleted. To add or update one token and keep the rest, use `PUT
+ * /users/{user_id}/tokens/{token}`.
  */
 class TokenAddMultipleParams
 private constructor(
     private val userId: String?,
+    private val body: Body,
     private val additionalHeaders: Headers,
     private val additionalQueryParams: QueryParams,
-    private val additionalBodyProperties: Map<String, JsonValue>,
 ) : Params {
 
     fun userId(): Optional<String> = Optional.ofNullable(userId)
 
-    /** Additional body properties to send with the request. */
-    fun _additionalBodyProperties(): Map<String, JsonValue> = additionalBodyProperties
+    /**
+     * Every device token the user should have after this call.
+     *
+     * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
+     *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+     */
+    fun tokens(): List<UserToken> = body.tokens()
+
+    /**
+     * Returns the raw JSON value of [tokens].
+     *
+     * Unlike [tokens], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    fun _tokens(): JsonField<List<UserToken>> = body._tokens()
+
+    fun _additionalBodyProperties(): Map<String, JsonValue> = body._additionalProperties()
 
     /** Additional headers to send with the request. */
     fun _additionalHeaders(): Headers = additionalHeaders
@@ -38,9 +64,14 @@ private constructor(
 
     companion object {
 
-        @JvmStatic fun none(): TokenAddMultipleParams = builder().build()
-
-        /** Returns a mutable builder for constructing an instance of [TokenAddMultipleParams]. */
+        /**
+         * Returns a mutable builder for constructing an instance of [TokenAddMultipleParams].
+         *
+         * The following fields are required:
+         * ```java
+         * .tokens()
+         * ```
+         */
         @JvmStatic fun builder() = Builder()
     }
 
@@ -48,23 +79,69 @@ private constructor(
     class Builder internal constructor() {
 
         private var userId: String? = null
+        private var body: Body.Builder = Body.builder()
         private var additionalHeaders: Headers.Builder = Headers.builder()
         private var additionalQueryParams: QueryParams.Builder = QueryParams.builder()
-        private var additionalBodyProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
         @JvmSynthetic
         internal fun from(tokenAddMultipleParams: TokenAddMultipleParams) = apply {
             userId = tokenAddMultipleParams.userId
+            body = tokenAddMultipleParams.body.toBuilder()
             additionalHeaders = tokenAddMultipleParams.additionalHeaders.toBuilder()
             additionalQueryParams = tokenAddMultipleParams.additionalQueryParams.toBuilder()
-            additionalBodyProperties =
-                tokenAddMultipleParams.additionalBodyProperties.toMutableMap()
         }
 
         fun userId(userId: String?) = apply { this.userId = userId }
 
         /** Alias for calling [Builder.userId] with `userId.orElse(null)`. */
         fun userId(userId: Optional<String>) = userId(userId.getOrNull())
+
+        /**
+         * Sets the entire request body.
+         *
+         * This is generally only useful if you are already constructing the body separately.
+         * Otherwise, it's more convenient to use the top-level setters instead:
+         * - [tokens]
+         */
+        fun body(body: Body) = apply { this.body = body.toBuilder() }
+
+        /** Every device token the user should have after this call. */
+        fun tokens(tokens: List<UserToken>) = apply { body.tokens(tokens) }
+
+        /**
+         * Sets [Builder.tokens] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.tokens] with a well-typed `List<UserToken>` value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun tokens(tokens: JsonField<List<UserToken>>) = apply { body.tokens(tokens) }
+
+        /**
+         * Adds a single [UserToken] to [tokens].
+         *
+         * @throws IllegalStateException if the field was previously set to a non-list.
+         */
+        fun addToken(token: UserToken) = apply { body.addToken(token) }
+
+        fun additionalBodyProperties(additionalBodyProperties: Map<String, JsonValue>) = apply {
+            body.additionalProperties(additionalBodyProperties)
+        }
+
+        fun putAdditionalBodyProperty(key: String, value: JsonValue) = apply {
+            body.putAdditionalProperty(key, value)
+        }
+
+        fun putAllAdditionalBodyProperties(additionalBodyProperties: Map<String, JsonValue>) =
+            apply {
+                body.putAllAdditionalProperties(additionalBodyProperties)
+            }
+
+        fun removeAdditionalBodyProperty(key: String) = apply { body.removeAdditionalProperty(key) }
+
+        fun removeAllAdditionalBodyProperties(keys: Set<String>) = apply {
+            body.removeAllAdditionalProperties(keys)
+        }
 
         fun additionalHeaders(additionalHeaders: Headers) = apply {
             this.additionalHeaders.clear()
@@ -164,44 +241,28 @@ private constructor(
             additionalQueryParams.removeAll(keys)
         }
 
-        fun additionalBodyProperties(additionalBodyProperties: Map<String, JsonValue>) = apply {
-            this.additionalBodyProperties.clear()
-            putAllAdditionalBodyProperties(additionalBodyProperties)
-        }
-
-        fun putAdditionalBodyProperty(key: String, value: JsonValue) = apply {
-            additionalBodyProperties.put(key, value)
-        }
-
-        fun putAllAdditionalBodyProperties(additionalBodyProperties: Map<String, JsonValue>) =
-            apply {
-                this.additionalBodyProperties.putAll(additionalBodyProperties)
-            }
-
-        fun removeAdditionalBodyProperty(key: String) = apply {
-            additionalBodyProperties.remove(key)
-        }
-
-        fun removeAllAdditionalBodyProperties(keys: Set<String>) = apply {
-            keys.forEach(::removeAdditionalBodyProperty)
-        }
-
         /**
          * Returns an immutable instance of [TokenAddMultipleParams].
          *
          * Further updates to this [Builder] will not mutate the returned instance.
+         *
+         * The following fields are required:
+         * ```java
+         * .tokens()
+         * ```
+         *
+         * @throws IllegalStateException if any required field is unset.
          */
         fun build(): TokenAddMultipleParams =
             TokenAddMultipleParams(
                 userId,
+                body.build(),
                 additionalHeaders.build(),
                 additionalQueryParams.build(),
-                additionalBodyProperties.toImmutable(),
             )
     }
 
-    fun _body(): Optional<Map<String, JsonValue>> =
-        Optional.ofNullable(additionalBodyProperties.ifEmpty { null })
+    fun _body(): Body = body
 
     fun _pathParam(index: Int): String =
         when (index) {
@@ -213,6 +274,192 @@ private constructor(
 
     override fun _queryParams(): QueryParams = additionalQueryParams
 
+    /** The user's complete set of device tokens. Tokens not listed are deleted. */
+    class Body
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+    private constructor(
+        private val tokens: JsonField<List<UserToken>>,
+        private val additionalProperties: MutableMap<String, JsonValue>,
+    ) {
+
+        @JsonCreator
+        private constructor(
+            @JsonProperty("tokens")
+            @ExcludeMissing
+            tokens: JsonField<List<UserToken>> = JsonMissing.of()
+        ) : this(tokens, mutableMapOf())
+
+        /**
+         * Every device token the user should have after this call.
+         *
+         * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
+         *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+         */
+        fun tokens(): List<UserToken> = tokens.getRequired("tokens")
+
+        /**
+         * Returns the raw JSON value of [tokens].
+         *
+         * Unlike [tokens], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("tokens") @ExcludeMissing fun _tokens(): JsonField<List<UserToken>> = tokens
+
+        @JsonAnySetter
+        private fun putAdditionalProperty(key: String, value: JsonValue) {
+            additionalProperties.put(key, value)
+        }
+
+        @JsonAnyGetter
+        @ExcludeMissing
+        fun _additionalProperties(): Map<String, JsonValue> =
+            Collections.unmodifiableMap(additionalProperties)
+
+        fun toBuilder() = Builder().from(this)
+
+        companion object {
+
+            /**
+             * Returns a mutable builder for constructing an instance of [Body].
+             *
+             * The following fields are required:
+             * ```java
+             * .tokens()
+             * ```
+             */
+            @JvmStatic fun builder() = Builder()
+        }
+
+        /** A builder for [Body]. */
+        class Builder internal constructor() {
+
+            private var tokens: JsonField<MutableList<UserToken>>? = null
+            private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+            @JvmSynthetic
+            internal fun from(body: Body) = apply {
+                tokens = body.tokens.map { it.toMutableList() }
+                additionalProperties = body.additionalProperties.toMutableMap()
+            }
+
+            /** Every device token the user should have after this call. */
+            fun tokens(tokens: List<UserToken>) = tokens(JsonField.of(tokens))
+
+            /**
+             * Sets [Builder.tokens] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.tokens] with a well-typed `List<UserToken>` value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun tokens(tokens: JsonField<List<UserToken>>) = apply {
+                this.tokens = tokens.map { it.toMutableList() }
+            }
+
+            /**
+             * Adds a single [UserToken] to [tokens].
+             *
+             * @throws IllegalStateException if the field was previously set to a non-list.
+             */
+            fun addToken(token: UserToken) = apply {
+                tokens =
+                    (tokens ?: JsonField.of(mutableListOf())).also {
+                        checkKnown("tokens", it).add(token)
+                    }
+            }
+
+            fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.clear()
+                putAllAdditionalProperties(additionalProperties)
+            }
+
+            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                additionalProperties.put(key, value)
+            }
+
+            fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.putAll(additionalProperties)
+            }
+
+            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+
+            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                keys.forEach(::removeAdditionalProperty)
+            }
+
+            /**
+             * Returns an immutable instance of [Body].
+             *
+             * Further updates to this [Builder] will not mutate the returned instance.
+             *
+             * The following fields are required:
+             * ```java
+             * .tokens()
+             * ```
+             *
+             * @throws IllegalStateException if any required field is unset.
+             */
+            fun build(): Body =
+                Body(
+                    checkRequired("tokens", tokens).map { it.toImmutable() },
+                    additionalProperties.toMutableMap(),
+                )
+        }
+
+        private var validated: Boolean = false
+
+        /**
+         * Validates that the types of all values in this object match their expected types
+         * recursively.
+         *
+         * This method is _not_ forwards compatible with new types from the API for existing fields.
+         *
+         * @throws CourierInvalidDataException if any value type in this object doesn't match its
+         *   expected type.
+         */
+        fun validate(): Body = apply {
+            if (validated) {
+                return@apply
+            }
+
+            tokens().forEach { it.validate() }
+            validated = true
+        }
+
+        fun isValid(): Boolean =
+            try {
+                validate()
+                true
+            } catch (e: CourierInvalidDataException) {
+                false
+            }
+
+        /**
+         * Returns a score indicating how many valid values are contained in this object
+         * recursively.
+         *
+         * Used for best match union deserialization.
+         */
+        @JvmSynthetic
+        internal fun validity(): Int =
+            (tokens.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0)
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) {
+                return true
+            }
+
+            return other is Body &&
+                tokens == other.tokens &&
+                additionalProperties == other.additionalProperties
+        }
+
+        private val hashCode: Int by lazy { Objects.hash(tokens, additionalProperties) }
+
+        override fun hashCode(): Int = hashCode
+
+        override fun toString() = "Body{tokens=$tokens, additionalProperties=$additionalProperties}"
+    }
+
     override fun equals(other: Any?): Boolean {
         if (this === other) {
             return true
@@ -220,14 +467,14 @@ private constructor(
 
         return other is TokenAddMultipleParams &&
             userId == other.userId &&
+            body == other.body &&
             additionalHeaders == other.additionalHeaders &&
-            additionalQueryParams == other.additionalQueryParams &&
-            additionalBodyProperties == other.additionalBodyProperties
+            additionalQueryParams == other.additionalQueryParams
     }
 
     override fun hashCode(): Int =
-        Objects.hash(userId, additionalHeaders, additionalQueryParams, additionalBodyProperties)
+        Objects.hash(userId, body, additionalHeaders, additionalQueryParams)
 
     override fun toString() =
-        "TokenAddMultipleParams{userId=$userId, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams, additionalBodyProperties=$additionalBodyProperties}"
+        "TokenAddMultipleParams{userId=$userId, body=$body, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }

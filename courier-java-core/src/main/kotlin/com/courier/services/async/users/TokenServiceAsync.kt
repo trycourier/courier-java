@@ -143,39 +143,30 @@ interface TokenServiceAsync {
     ): CompletableFuture<Void?>
 
     /**
-     * Registers several device tokens for a user in one call, overwriting any stored token with a
-     * matching value.
+     * Replaces a user's device tokens with the list you send. Every stored token that isn't in the
+     * list is deleted. To add or update one token and keep the rest, use `PUT
+     * /users/{user_id}/tokens/{token}`.
      */
-    fun addMultiple(userId: String): CompletableFuture<Void?> =
-        addMultiple(userId, TokenAddMultipleParams.none())
+    fun addMultiple(userId: String, params: TokenAddMultipleParams): CompletableFuture<Void?> =
+        addMultiple(userId, params, RequestOptions.none())
 
     /** @see addMultiple */
     fun addMultiple(
         userId: String,
-        params: TokenAddMultipleParams = TokenAddMultipleParams.none(),
+        params: TokenAddMultipleParams,
         requestOptions: RequestOptions = RequestOptions.none(),
     ): CompletableFuture<Void?> =
         addMultiple(params.toBuilder().userId(userId).build(), requestOptions)
-
-    /** @see addMultiple */
-    fun addMultiple(
-        userId: String,
-        params: TokenAddMultipleParams = TokenAddMultipleParams.none(),
-    ): CompletableFuture<Void?> = addMultiple(userId, params, RequestOptions.none())
-
-    /** @see addMultiple */
-    fun addMultiple(
-        params: TokenAddMultipleParams,
-        requestOptions: RequestOptions = RequestOptions.none(),
-    ): CompletableFuture<Void?>
 
     /** @see addMultiple */
     fun addMultiple(params: TokenAddMultipleParams): CompletableFuture<Void?> =
         addMultiple(params, RequestOptions.none())
 
     /** @see addMultiple */
-    fun addMultiple(userId: String, requestOptions: RequestOptions): CompletableFuture<Void?> =
-        addMultiple(userId, TokenAddMultipleParams.none(), requestOptions)
+    fun addMultiple(
+        params: TokenAddMultipleParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): CompletableFuture<Void?>
 
     /**
      * Registers one device token for a user against a provider key, overwriting the token if it
@@ -336,28 +327,18 @@ interface TokenServiceAsync {
          * Returns a raw HTTP response for `put /users/{user_id}/tokens`, but is otherwise the same
          * as [TokenServiceAsync.addMultiple].
          */
-        fun addMultiple(userId: String): CompletableFuture<HttpResponse> =
-            addMultiple(userId, TokenAddMultipleParams.none())
-
-        /** @see addMultiple */
         fun addMultiple(
             userId: String,
-            params: TokenAddMultipleParams = TokenAddMultipleParams.none(),
-            requestOptions: RequestOptions = RequestOptions.none(),
-        ): CompletableFuture<HttpResponse> =
-            addMultiple(params.toBuilder().userId(userId).build(), requestOptions)
-
-        /** @see addMultiple */
-        fun addMultiple(
-            userId: String,
-            params: TokenAddMultipleParams = TokenAddMultipleParams.none(),
+            params: TokenAddMultipleParams,
         ): CompletableFuture<HttpResponse> = addMultiple(userId, params, RequestOptions.none())
 
         /** @see addMultiple */
         fun addMultiple(
+            userId: String,
             params: TokenAddMultipleParams,
             requestOptions: RequestOptions = RequestOptions.none(),
-        ): CompletableFuture<HttpResponse>
+        ): CompletableFuture<HttpResponse> =
+            addMultiple(params.toBuilder().userId(userId).build(), requestOptions)
 
         /** @see addMultiple */
         fun addMultiple(params: TokenAddMultipleParams): CompletableFuture<HttpResponse> =
@@ -365,10 +346,9 @@ interface TokenServiceAsync {
 
         /** @see addMultiple */
         fun addMultiple(
-            userId: String,
-            requestOptions: RequestOptions,
-        ): CompletableFuture<HttpResponse> =
-            addMultiple(userId, TokenAddMultipleParams.none(), requestOptions)
+            params: TokenAddMultipleParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): CompletableFuture<HttpResponse>
 
         /**
          * Returns a raw HTTP response for `put /users/{user_id}/tokens/{token}`, but is otherwise
