@@ -10,8 +10,8 @@ import java.util.Optional
 import kotlin.jvm.optionals.getOrNull
 
 /**
- * Returns a user's preference overrides with paging, one entry per subscription topic they have set
- * a choice for.
+ * Returns every subscription topic for a user, with paging: the user's own choice where they have
+ * set one, and the topic's default otherwise.
  */
 class PreferenceRetrieveParams
 private constructor(

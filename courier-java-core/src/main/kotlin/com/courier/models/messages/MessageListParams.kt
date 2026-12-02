@@ -63,7 +63,7 @@ private constructor(
      */
     fun provider(): Optional<List<String?>> = Optional.ofNullable(provider)
 
-    /** A unique identifier representing the recipient associated with the requested profile. */
+    /** The recipient's user id or email address. Matches either. */
     fun recipient(): Optional<String> = Optional.ofNullable(recipient)
 
     /**
@@ -219,7 +219,7 @@ private constructor(
             this.provider = (this.provider ?: mutableListOf()).apply { add(provider) }
         }
 
-        /** A unique identifier representing the recipient associated with the requested profile. */
+        /** The recipient's user id or email address. Matches either. */
         fun recipient(recipient: String?) = apply { this.recipient = recipient }
 
         /** Alias for calling [Builder.recipient] with `recipient.orElse(null)`. */

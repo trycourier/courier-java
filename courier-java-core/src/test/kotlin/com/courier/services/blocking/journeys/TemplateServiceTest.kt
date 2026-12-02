@@ -152,7 +152,11 @@ internal class TemplateServiceTest {
 
         val journeyTemplateGetResponse =
             templateService.retrieve(
-                TemplateRetrieveParams.builder().templateId("x").notificationId("x").build()
+                TemplateRetrieveParams.builder()
+                    .templateId("x")
+                    .notificationId("x")
+                    .version("version")
+                    .build()
             )
 
         journeyTemplateGetResponse.validate()

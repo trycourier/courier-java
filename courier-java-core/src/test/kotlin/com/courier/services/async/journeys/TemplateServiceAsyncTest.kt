@@ -153,7 +153,11 @@ internal class TemplateServiceAsyncTest {
 
         val journeyTemplateGetResponseFuture =
             templateServiceAsync.retrieve(
-                TemplateRetrieveParams.builder().templateId("x").notificationId("x").build()
+                TemplateRetrieveParams.builder()
+                    .templateId("x")
+                    .notificationId("x")
+                    .version("version")
+                    .build()
             )
 
         val journeyTemplateGetResponse = journeyTemplateGetResponseFuture.get()

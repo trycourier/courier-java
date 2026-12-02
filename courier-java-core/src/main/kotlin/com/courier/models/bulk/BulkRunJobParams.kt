@@ -12,8 +12,8 @@ import java.util.Optional
 import kotlin.jvm.optionals.getOrNull
 
 /**
- * Starts processing a bulk job, sending to every user ingested into it. Returns 204 immediately;
- * the job runs asynchronously, so poll the job to watch its status and counts.
+ * Starts processing a bulk job, sending to every user ingested into it. Returns 202 Accepted at
+ * once. The job runs asynchronously, so poll the job to watch its status and counts.
  */
 class BulkRunJobParams
 private constructor(
