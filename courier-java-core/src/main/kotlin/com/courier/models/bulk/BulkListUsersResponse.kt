@@ -300,6 +300,11 @@ private constructor(
         fun to(): Optional<UserRecipient> = to.getOptional("to")
 
         /**
+         * Whether this user's message was handed to the send pipeline, not whether it was
+         * delivered. PENDING: not processed yet. ENQUEUED: the message was created, and this is
+         * final for the bulk record, so read delivery status from `GET /messages/{message_id}` with
+         * the user's `messageId`. ERROR: the message couldn't be created.
+         *
          * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
          */
@@ -486,6 +491,12 @@ private constructor(
              */
             fun to(to: JsonField<UserRecipient>) = apply { this.to = to }
 
+            /**
+             * Whether this user's message was handed to the send pipeline, not whether it was
+             * delivered. PENDING: not processed yet. ENQUEUED: the message was created, and this is
+             * final for the bulk record, so read delivery status from `GET /messages/{message_id}`
+             * with the user's `messageId`. ERROR: the message couldn't be created.
+             */
             fun status(status: Status) = status(JsonField.of(status))
 
             /**
@@ -603,6 +614,12 @@ private constructor(
                 (status.asKnown().getOrNull()?.validity() ?: 0) +
                 (if (messageId.asKnown().isPresent) 1 else 0)
 
+        /**
+         * Whether this user's message was handed to the send pipeline, not whether it was
+         * delivered. PENDING: not processed yet. ENQUEUED: the message was created, and this is
+         * final for the bulk record, so read delivery status from `GET /messages/{message_id}` with
+         * the user's `messageId`. ERROR: the message couldn't be created.
+         */
         class Status @JsonCreator private constructor(private val value: JsonField<String>) : Enum {
 
             /**

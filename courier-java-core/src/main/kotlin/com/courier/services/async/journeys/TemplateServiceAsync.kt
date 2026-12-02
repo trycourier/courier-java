@@ -78,7 +78,8 @@ interface TemplateServiceAsync {
 
     /**
      * Returns a journey's own notification template with its name, brand, subscription topic, and
-     * content. Defaults to the published version.
+     * content. Defaults to the published version. Pass `version: draft` for a template that was
+     * never published.
      */
     fun retrieve(
         notificationId: String,

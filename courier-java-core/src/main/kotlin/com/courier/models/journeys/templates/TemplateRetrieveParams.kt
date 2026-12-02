@@ -12,12 +12,14 @@ import kotlin.jvm.optionals.getOrNull
 
 /**
  * Returns a journey's own notification template with its name, brand, subscription topic, and
- * content. Defaults to the published version.
+ * content. Defaults to the published version. Pass `version: draft` for a template that was never
+ * published.
  */
 class TemplateRetrieveParams
 private constructor(
     private val templateId: String,
     private val notificationId: String?,
+    private val version: String?,
     private val additionalHeaders: Headers,
     private val additionalQueryParams: QueryParams,
 ) : Params {
@@ -25,6 +27,12 @@ private constructor(
     fun templateId(): String = templateId
 
     fun notificationId(): Optional<String> = Optional.ofNullable(notificationId)
+
+    /**
+     * Version to retrieve. One of "draft", "published", or a version string like "v001". Defaults
+     * to "published", so a template that was never published needs "draft".
+     */
+    fun version(): Optional<String> = Optional.ofNullable(version)
 
     /** Additional headers to send with the request. */
     fun _additionalHeaders(): Headers = additionalHeaders
@@ -52,6 +60,7 @@ private constructor(
 
         private var templateId: String? = null
         private var notificationId: String? = null
+        private var version: String? = null
         private var additionalHeaders: Headers.Builder = Headers.builder()
         private var additionalQueryParams: QueryParams.Builder = QueryParams.builder()
 
@@ -59,6 +68,7 @@ private constructor(
         internal fun from(templateRetrieveParams: TemplateRetrieveParams) = apply {
             templateId = templateRetrieveParams.templateId
             notificationId = templateRetrieveParams.notificationId
+            version = templateRetrieveParams.version
             additionalHeaders = templateRetrieveParams.additionalHeaders.toBuilder()
             additionalQueryParams = templateRetrieveParams.additionalQueryParams.toBuilder()
         }
@@ -70,6 +80,15 @@ private constructor(
         /** Alias for calling [Builder.notificationId] with `notificationId.orElse(null)`. */
         fun notificationId(notificationId: Optional<String>) =
             notificationId(notificationId.getOrNull())
+
+        /**
+         * Version to retrieve. One of "draft", "published", or a version string like "v001".
+         * Defaults to "published", so a template that was never published needs "draft".
+         */
+        fun version(version: String?) = apply { this.version = version }
+
+        /** Alias for calling [Builder.version] with `version.orElse(null)`. */
+        fun version(version: Optional<String>) = version(version.getOrNull())
 
         fun additionalHeaders(additionalHeaders: Headers) = apply {
             this.additionalHeaders.clear()
@@ -185,6 +204,7 @@ private constructor(
             TemplateRetrieveParams(
                 checkRequired("templateId", templateId),
                 notificationId,
+                version,
                 additionalHeaders.build(),
                 additionalQueryParams.build(),
             )
@@ -199,7 +219,13 @@ private constructor(
 
     override fun _headers(): Headers = additionalHeaders
 
-    override fun _queryParams(): QueryParams = additionalQueryParams
+    override fun _queryParams(): QueryParams =
+        QueryParams.builder()
+            .apply {
+                version?.let { put("version", it) }
+                putAll(additionalQueryParams)
+            }
+            .build()
 
     override fun equals(other: Any?): Boolean {
         if (this === other) {
@@ -209,13 +235,14 @@ private constructor(
         return other is TemplateRetrieveParams &&
             templateId == other.templateId &&
             notificationId == other.notificationId &&
+            version == other.version &&
             additionalHeaders == other.additionalHeaders &&
             additionalQueryParams == other.additionalQueryParams
     }
 
     override fun hashCode(): Int =
-        Objects.hash(templateId, notificationId, additionalHeaders, additionalQueryParams)
+        Objects.hash(templateId, notificationId, version, additionalHeaders, additionalQueryParams)
 
     override fun toString() =
-        "TemplateRetrieveParams{templateId=$templateId, notificationId=$notificationId, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
+        "TemplateRetrieveParams{templateId=$templateId, notificationId=$notificationId, version=$version, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }
