@@ -181,10 +181,10 @@ private constructor(
         ) : this(definition, enqueued, failures, received, status, mutableMapOf())
 
         /**
-         * Bulk message definition. Supports two formats:
-         * - V1 format: Requires `event` field (event ID or notification ID)
-         * - V2 format: Optionally use `template` (notification ID) or `content` (Elemental content)
-         *   in addition to `event`
+         * The message every user in the job gets. By default the job sends the template that
+         * `event` maps to, to each user's `recipient`. Set `message` instead to send a send-style
+         * message (a `template` or `content`) to each user's `to`. `event` is still required then,
+         * but ignored.
          *
          * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -302,10 +302,10 @@ private constructor(
             }
 
             /**
-             * Bulk message definition. Supports two formats:
-             * - V1 format: Requires `event` field (event ID or notification ID)
-             * - V2 format: Optionally use `template` (notification ID) or `content` (Elemental
-             *   content) in addition to `event`
+             * The message every user in the job gets. By default the job sends the template that
+             * `event` maps to, to each user's `recipient`. Set `message` instead to send a
+             * send-style message (a `template` or `content`) to each user's `to`. `event` is still
+             * required then, but ignored.
              */
             fun definition(definition: InboundBulkMessage) = definition(JsonField.of(definition))
 

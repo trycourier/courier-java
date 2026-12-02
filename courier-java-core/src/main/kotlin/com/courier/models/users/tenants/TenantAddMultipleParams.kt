@@ -24,8 +24,10 @@ import java.util.Optional
 import kotlin.jvm.optionals.getOrNull
 
 /**
- * Adds a user to several tenants in one call, each optionally with a per-tenant profile that
- * overrides their workspace profile.
+ * Replaces all of a user's tenant memberships with the tenants you list, each optionally with a
+ * per-tenant profile that overrides their workspace profile. The user is removed from every tenant
+ * that isn't in the list. To add a user to one tenant and keep their other memberships, use `PUT
+ * /users/{user_id}/tenants/{tenant_id}`.
  */
 class TenantAddMultipleParams
 private constructor(

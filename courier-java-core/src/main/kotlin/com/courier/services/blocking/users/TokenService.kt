@@ -127,36 +127,28 @@ interface TokenService {
     fun delete(params: TokenDeleteParams, requestOptions: RequestOptions = RequestOptions.none())
 
     /**
-     * Registers several device tokens for a user in one call, overwriting any stored token with a
-     * matching value.
+     * Replaces a user's device tokens with the list you send. Every stored token that isn't in the
+     * list is deleted. To add or update one token and keep the rest, use `PUT
+     * /users/{user_id}/tokens/{token}`.
      */
-    fun addMultiple(userId: String) = addMultiple(userId, TokenAddMultipleParams.none())
+    fun addMultiple(userId: String, params: TokenAddMultipleParams) =
+        addMultiple(userId, params, RequestOptions.none())
 
     /** @see addMultiple */
     fun addMultiple(
         userId: String,
-        params: TokenAddMultipleParams = TokenAddMultipleParams.none(),
+        params: TokenAddMultipleParams,
         requestOptions: RequestOptions = RequestOptions.none(),
     ) = addMultiple(params.toBuilder().userId(userId).build(), requestOptions)
 
     /** @see addMultiple */
-    fun addMultiple(
-        userId: String,
-        params: TokenAddMultipleParams = TokenAddMultipleParams.none(),
-    ) = addMultiple(userId, params, RequestOptions.none())
+    fun addMultiple(params: TokenAddMultipleParams) = addMultiple(params, RequestOptions.none())
 
     /** @see addMultiple */
     fun addMultiple(
         params: TokenAddMultipleParams,
         requestOptions: RequestOptions = RequestOptions.none(),
     )
-
-    /** @see addMultiple */
-    fun addMultiple(params: TokenAddMultipleParams) = addMultiple(params, RequestOptions.none())
-
-    /** @see addMultiple */
-    fun addMultiple(userId: String, requestOptions: RequestOptions) =
-        addMultiple(userId, TokenAddMultipleParams.none(), requestOptions)
 
     /**
      * Registers one device token for a user against a provider key, overwriting the token if it
@@ -324,30 +316,16 @@ interface TokenService {
          * as [TokenService.addMultiple].
          */
         @MustBeClosed
-        fun addMultiple(userId: String): HttpResponse =
-            addMultiple(userId, TokenAddMultipleParams.none())
+        fun addMultiple(userId: String, params: TokenAddMultipleParams): HttpResponse =
+            addMultiple(userId, params, RequestOptions.none())
 
         /** @see addMultiple */
         @MustBeClosed
         fun addMultiple(
             userId: String,
-            params: TokenAddMultipleParams = TokenAddMultipleParams.none(),
-            requestOptions: RequestOptions = RequestOptions.none(),
-        ): HttpResponse = addMultiple(params.toBuilder().userId(userId).build(), requestOptions)
-
-        /** @see addMultiple */
-        @MustBeClosed
-        fun addMultiple(
-            userId: String,
-            params: TokenAddMultipleParams = TokenAddMultipleParams.none(),
-        ): HttpResponse = addMultiple(userId, params, RequestOptions.none())
-
-        /** @see addMultiple */
-        @MustBeClosed
-        fun addMultiple(
             params: TokenAddMultipleParams,
             requestOptions: RequestOptions = RequestOptions.none(),
-        ): HttpResponse
+        ): HttpResponse = addMultiple(params.toBuilder().userId(userId).build(), requestOptions)
 
         /** @see addMultiple */
         @MustBeClosed
@@ -356,8 +334,10 @@ interface TokenService {
 
         /** @see addMultiple */
         @MustBeClosed
-        fun addMultiple(userId: String, requestOptions: RequestOptions): HttpResponse =
-            addMultiple(userId, TokenAddMultipleParams.none(), requestOptions)
+        fun addMultiple(
+            params: TokenAddMultipleParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponse
 
         /**
          * Returns a raw HTTP response for `put /users/{user_id}/tokens/{token}`, but is otherwise

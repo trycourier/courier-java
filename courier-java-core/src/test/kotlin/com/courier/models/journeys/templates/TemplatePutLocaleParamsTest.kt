@@ -2,6 +2,7 @@
 
 package com.courier.models.journeys.templates
 
+import com.courier.core.JsonValue
 import com.courier.models.notifications.NotificationLocalePutRequest
 import com.courier.models.notifications.NotificationTemplateState
 import org.assertj.core.api.Assertions.assertThat
@@ -17,8 +18,44 @@ internal class TemplatePutLocaleParamsTest {
             .localeId("x")
             .notificationLocalePutRequest(
                 NotificationLocalePutRequest.builder()
-                    .addElement(NotificationLocalePutRequest.Element.builder().id("elem_1").build())
-                    .addElement(NotificationLocalePutRequest.Element.builder().id("elem_2").build())
+                    .addElement(
+                        NotificationLocalePutRequest.Element.builder()
+                            .id("elem_1")
+                            .content("Hola {{data.name}}.")
+                            .addElement(
+                                NotificationLocalePutRequest.Element.InnerElement.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                    .build()
+                            )
+                            .href("href")
+                            .raw(
+                                NotificationLocalePutRequest.Element.Raw.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                    .build()
+                            )
+                            .src("src")
+                            .title("title")
+                            .build()
+                    )
+                    .addElement(
+                        NotificationLocalePutRequest.Element.builder()
+                            .id("elem_2")
+                            .content("content")
+                            .addElement(
+                                NotificationLocalePutRequest.Element.InnerElement.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                    .build()
+                            )
+                            .href("href")
+                            .raw(
+                                NotificationLocalePutRequest.Element.Raw.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                    .build()
+                            )
+                            .src("src")
+                            .title("Bienvenido!")
+                            .build()
+                    )
                     .state(NotificationTemplateState.DRAFT)
                     .build()
             )
@@ -61,10 +98,42 @@ internal class TemplatePutLocaleParamsTest {
                 .notificationLocalePutRequest(
                     NotificationLocalePutRequest.builder()
                         .addElement(
-                            NotificationLocalePutRequest.Element.builder().id("elem_1").build()
+                            NotificationLocalePutRequest.Element.builder()
+                                .id("elem_1")
+                                .content("Hola {{data.name}}.")
+                                .addElement(
+                                    NotificationLocalePutRequest.Element.InnerElement.builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                        .build()
+                                )
+                                .href("href")
+                                .raw(
+                                    NotificationLocalePutRequest.Element.Raw.builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                        .build()
+                                )
+                                .src("src")
+                                .title("title")
+                                .build()
                         )
                         .addElement(
-                            NotificationLocalePutRequest.Element.builder().id("elem_2").build()
+                            NotificationLocalePutRequest.Element.builder()
+                                .id("elem_2")
+                                .content("content")
+                                .addElement(
+                                    NotificationLocalePutRequest.Element.InnerElement.builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                        .build()
+                                )
+                                .href("href")
+                                .raw(
+                                    NotificationLocalePutRequest.Element.Raw.builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                        .build()
+                                )
+                                .src("src")
+                                .title("Bienvenido!")
+                                .build()
                         )
                         .state(NotificationTemplateState.DRAFT)
                         .build()
@@ -76,8 +145,44 @@ internal class TemplatePutLocaleParamsTest {
         assertThat(body)
             .isEqualTo(
                 NotificationLocalePutRequest.builder()
-                    .addElement(NotificationLocalePutRequest.Element.builder().id("elem_1").build())
-                    .addElement(NotificationLocalePutRequest.Element.builder().id("elem_2").build())
+                    .addElement(
+                        NotificationLocalePutRequest.Element.builder()
+                            .id("elem_1")
+                            .content("Hola {{data.name}}.")
+                            .addElement(
+                                NotificationLocalePutRequest.Element.InnerElement.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                    .build()
+                            )
+                            .href("href")
+                            .raw(
+                                NotificationLocalePutRequest.Element.Raw.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                    .build()
+                            )
+                            .src("src")
+                            .title("title")
+                            .build()
+                    )
+                    .addElement(
+                        NotificationLocalePutRequest.Element.builder()
+                            .id("elem_2")
+                            .content("content")
+                            .addElement(
+                                NotificationLocalePutRequest.Element.InnerElement.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                    .build()
+                            )
+                            .href("href")
+                            .raw(
+                                NotificationLocalePutRequest.Element.Raw.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                    .build()
+                            )
+                            .src("src")
+                            .title("Bienvenido!")
+                            .build()
+                    )
                     .state(NotificationTemplateState.DRAFT)
                     .build()
             )
