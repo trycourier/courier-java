@@ -1,5 +1,17 @@
 # Changelog
 
+## [7.4.3](https://github.com/trycourier/courier-java/compare/v7.4.2...v7.4.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **api:** metrics take lookback or start/end, not both, and lookback has no default ([#214](https://github.com/trycourier/courier-java/issues/214)) ([413774f](https://github.com/trycourier/courier-java/commit/413774f0503ab85569292a35452ba82f60dc9db7))
+
+
+### Chores
+
+* **api:** regenerate SDK ([#212](https://github.com/trycourier/courier-java/issues/212)) ([a8a6970](https://github.com/trycourier/courier-java/commit/a8a697084d5973d68516491795e860306481da86))
+
 ## [7.4.2](https://github.com/trycourier/courier-java/compare/v7.4.1...v7.4.2) (2026-12-03)
 
 
