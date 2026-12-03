@@ -46,7 +46,7 @@ private constructor(
     ) : this(content, state, mutableMapOf())
 
     /**
-     * Elemental content payload. The server defaults `version` when omitted.
+     * Elemental content payload. It replaces the template's draft content.
      *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -117,7 +117,7 @@ private constructor(
             additionalProperties = notificationContentPutRequest.additionalProperties.toMutableMap()
         }
 
-        /** Elemental content payload. The server defaults `version` when omitted. */
+        /** Elemental content payload. It replaces the template's draft content. */
         fun content(content: Content) = content(JsonField.of(content))
 
         /**
@@ -217,7 +217,7 @@ private constructor(
         (content.asKnown().getOrNull()?.validity() ?: 0) +
             (state.asKnown().getOrNull()?.validity() ?: 0)
 
-    /** Elemental content payload. The server defaults `version` when omitted. */
+    /** Elemental content payload. It replaces the template's draft content. */
     class Content
     @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     private constructor(
@@ -241,12 +241,12 @@ private constructor(
         fun elements(): List<ElementalNode> = elements.getRequired("elements")
 
         /**
-         * Content version identifier (e.g., `2022-01-01`). Optional; server defaults when omitted.
+         * The Elemental content version. Use `2022-01-01`. A request without it is rejected.
          *
-         * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
-         *   server responded with an unexpected value).
+         * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
+         *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
          */
-        fun version(): Optional<String> = version.getOptional("version")
+        fun version(): String = version.getRequired("version")
 
         /**
          * Returns the raw JSON value of [elements].
@@ -284,6 +284,7 @@ private constructor(
              * The following fields are required:
              * ```java
              * .elements()
+             * .version()
              * ```
              */
             @JvmStatic fun builder() = Builder()
@@ -293,7 +294,7 @@ private constructor(
         class Builder internal constructor() {
 
             private var elements: JsonField<MutableList<ElementalNode>>? = null
-            private var version: JsonField<String> = JsonMissing.of()
+            private var version: JsonField<String>? = null
             private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
             @JvmSynthetic
@@ -385,8 +386,7 @@ private constructor(
                 addElement(ElementalNode.ofHtmlNodeWithType(htmlNodeWithType))
 
             /**
-             * Content version identifier (e.g., `2022-01-01`). Optional; server defaults when
-             * omitted.
+             * The Elemental content version. Use `2022-01-01`. A request without it is rejected.
              */
             fun version(version: String) = version(JsonField.of(version))
 
@@ -426,6 +426,7 @@ private constructor(
              * The following fields are required:
              * ```java
              * .elements()
+             * .version()
              * ```
              *
              * @throws IllegalStateException if any required field is unset.
@@ -433,7 +434,7 @@ private constructor(
             fun build(): Content =
                 Content(
                     checkRequired("elements", elements).map { it.toImmutable() },
-                    version,
+                    checkRequired("version", version),
                     additionalProperties.toMutableMap(),
                 )
         }
