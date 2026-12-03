@@ -104,6 +104,7 @@ internal class TemplatePutContentParamsTest {
                         .content(
                             NotificationContentPutRequest.Content.builder()
                                 .addElement(ElementalTextNodeWithType.builder().build())
+                                .version("2022-01-01")
                                 .build()
                         )
                         .build()
@@ -280,6 +281,7 @@ internal class TemplatePutContentParamsTest {
                         .content(
                             NotificationContentPutRequest.Content.builder()
                                 .addElement(ElementalTextNodeWithType.builder().build())
+                                .version("2022-01-01")
                                 .build()
                         )
                         .build()
@@ -294,6 +296,7 @@ internal class TemplatePutContentParamsTest {
                     .content(
                         NotificationContentPutRequest.Content.builder()
                             .addElement(ElementalTextNodeWithType.builder().build())
+                            .version("2022-01-01")
                             .build()
                     )
                     .build()
