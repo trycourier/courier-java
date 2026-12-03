@@ -13,7 +13,9 @@ import kotlin.jvm.optionals.getOrNull
 
 /**
  * Replaces a journey's working draft, leaving the published version live until you publish. Reach
- * for this when editing a journey already running.
+ * for this when editing a journey already running. Start from the draft (`GET
+ * /journeys/{templateId}?version=draft`), not the published version, or unpublished changes are
+ * lost.
  */
 class JourneyReplaceParams
 private constructor(

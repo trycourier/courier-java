@@ -13,7 +13,8 @@ import kotlin.jvm.optionals.getOrNull
 
 /**
  * Replaces all Elemental content in a template, overwriting every existing element. Supported for
- * V2 templates only, not V1 blocks and channels.
+ * V2 templates only, not V1 blocks and channels. To edit, start from the draft's content (`GET
+ * /notifications/{id}/content?version=draft`), or unpublished changes are lost.
  */
 class NotificationPutContentParams
 private constructor(

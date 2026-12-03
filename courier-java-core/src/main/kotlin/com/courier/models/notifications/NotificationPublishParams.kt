@@ -13,7 +13,8 @@ import kotlin.jvm.optionals.getOrNull
 
 /**
  * Publish a notification template. Publishes the current draft by default. Pass a version in the
- * request body to publish a specific historical version.
+ * request body to publish a specific historical version. Publishing a historical version also
+ * replaces the draft with it, so unpublished changes are lost.
  */
 class NotificationPublishParams
 private constructor(
