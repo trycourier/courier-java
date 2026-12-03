@@ -284,7 +284,8 @@ interface JourneyService {
 
     /**
      * Publishes a journey's current draft as a new version, making it live for new runs. Pass a
-     * version instead to roll back to an earlier one.
+     * version instead to roll back to an earlier one. A rollback also replaces the draft with that
+     * version, so unpublished changes are lost.
      */
     fun publish(templateId: String): JourneyResponse =
         publish(templateId, JourneyPublishParams.none())
@@ -318,7 +319,9 @@ interface JourneyService {
 
     /**
      * Replaces a journey's working draft, leaving the published version live until you publish.
-     * Reach for this when editing a journey already running.
+     * Reach for this when editing a journey already running. Start from the draft (`GET
+     * /journeys/{templateId}?version=draft`), not the published version, or unpublished changes are
+     * lost.
      */
     fun replace(templateId: String, params: JourneyReplaceParams): JourneyResponse =
         replace(templateId, params, RequestOptions.none())

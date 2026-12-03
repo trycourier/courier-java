@@ -29,8 +29,8 @@ interface VersionService {
     fun withOptions(modifier: Consumer<ClientOptions.Builder>): VersionService
 
     /**
-     * Returns one version of a tenant template, addressed by version number or by latest, with its
-     * content and publish timestamp.
+     * Returns one version of a tenant template, addressed by its version string or by `latest` or
+     * `published`, with its content and publish timestamp.
      */
     fun retrieve(version: String, params: VersionRetrieveParams): BaseTemplateTenantAssociation =
         retrieve(version, params, RequestOptions.none())

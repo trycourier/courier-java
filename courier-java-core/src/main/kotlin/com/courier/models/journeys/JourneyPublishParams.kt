@@ -13,7 +13,8 @@ import kotlin.jvm.optionals.getOrNull
 
 /**
  * Publishes a journey's current draft as a new version, making it live for new runs. Pass a version
- * instead to roll back to an earlier one.
+ * instead to roll back to an earlier one. A rollback also replaces the draft with that version, so
+ * unpublished changes are lost.
  */
 class JourneyPublishParams
 private constructor(

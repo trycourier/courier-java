@@ -264,7 +264,8 @@ interface NotificationService {
 
     /**
      * Publish a notification template. Publishes the current draft by default. Pass a version in
-     * the request body to publish a specific historical version.
+     * the request body to publish a specific historical version. Publishing a historical version
+     * also replaces the draft with it, so unpublished changes are lost.
      */
     fun publish(id: String) = publish(id, NotificationPublishParams.none())
 
@@ -294,7 +295,8 @@ interface NotificationService {
 
     /**
      * Replaces all Elemental content in a template, overwriting every existing element. Supported
-     * for V2 templates only, not V1 blocks and channels.
+     * for V2 templates only, not V1 blocks and channels. To edit, start from the draft's content
+     * (`GET /notifications/{id}/content?version=draft`), or unpublished changes are lost.
      */
     fun putContent(
         id: String,
@@ -375,7 +377,9 @@ interface NotificationService {
 
     /**
      * Replaces a notification template in full, so send every field rather than only the ones you
-     * want changed. Publish separately to make it live.
+     * want changed. Publish separately to make it live. To edit, start from the draft (`GET
+     * /notifications/{id}?version=draft`), not the published version, or unpublished changes are
+     * lost.
      */
     fun replace(id: String, params: NotificationReplaceParams): NotificationTemplateResponse =
         replace(id, params, RequestOptions.none())
