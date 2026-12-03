@@ -246,7 +246,7 @@ interface JourneyService {
 
     /**
      * Lists a journey's published versions, most recent first, so you have a version id to roll
-     * back to. Paged by cursor.
+     * back to. Every version comes back in one page.
      */
     fun listVersions(templateId: String): JourneyVersionsListResponse =
         listVersions(templateId, JourneyListVersionsParams.none())

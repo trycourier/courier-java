@@ -19,7 +19,7 @@ import java.util.Collections
 import java.util.Objects
 import kotlin.jvm.optionals.getOrNull
 
-/** Paged list of published journey versions, most recent first. */
+/** A journey's published versions, most recent first, all in one page. */
 class JourneyVersionsListResponse
 @JsonCreator(mode = JsonCreator.Mode.DISABLED)
 private constructor(

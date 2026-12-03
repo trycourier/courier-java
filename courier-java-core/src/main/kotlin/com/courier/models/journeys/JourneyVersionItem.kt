@@ -39,6 +39,9 @@ private constructor(
     ) : this(created, creator, name, published, version, mutableMapOf())
 
     /**
+     * When the journey was created, in epoch milliseconds. It's the same on every version, so use
+     * `published` for when this version went live.
+     *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
      */
@@ -57,12 +60,16 @@ private constructor(
     fun name(): String = name.getRequired("name")
 
     /**
+     * When this version was published, in epoch milliseconds.
+     *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
      */
     fun published(): Optional<Long> = published.getOptional("published")
 
     /**
+     * The version id, such as `v2`. Pass it to publish to roll back to this version.
+     *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
      */
@@ -152,6 +159,10 @@ private constructor(
             additionalProperties = journeyVersionItem.additionalProperties.toMutableMap()
         }
 
+        /**
+         * When the journey was created, in epoch milliseconds. It's the same on every version, so
+         * use `published` for when this version went live.
+         */
         fun created(created: Long?) = created(JsonField.ofNullable(created))
 
         /**
@@ -195,6 +206,7 @@ private constructor(
          */
         fun name(name: JsonField<String>) = apply { this.name = name }
 
+        /** When this version was published, in epoch milliseconds. */
         fun published(published: Long?) = published(JsonField.ofNullable(published))
 
         /**
@@ -215,6 +227,7 @@ private constructor(
          */
         fun published(published: JsonField<Long>) = apply { this.published = published }
 
+        /** The version id, such as `v2`. Pass it to publish to roll back to this version. */
         fun version(version: String) = version(JsonField.of(version))
 
         /**
