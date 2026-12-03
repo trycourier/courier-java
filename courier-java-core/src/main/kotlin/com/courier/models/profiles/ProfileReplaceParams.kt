@@ -23,7 +23,8 @@ import kotlin.jvm.optionals.getOrNull
 
 /**
  * Overwrites a user profile in full, removing any key absent from the request body. Use the patch
- * endpoint when changing a single field.
+ * endpoint when changing a single field. The legacy `preferences` are kept apart from `profile` on
+ * the user's record, so a replace leaves them unchanged.
  */
 class ProfileReplaceParams
 private constructor(

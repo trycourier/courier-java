@@ -70,8 +70,10 @@ interface ProfileServiceAsync {
     ): CompletableFuture<ProfileCreateResponse>
 
     /**
-     * Returns a user's stored profile and preferences, including the email address, phone number,
-     * and push tokens Courier can reach them on.
+     * Returns a user's stored profile, including the email address, phone number, and push tokens
+     * Courier can reach them on. `preferences` holds the legacy per-notification and per-category
+     * preferences, which sends still apply. For subscription topic preferences, use `GET
+     * /users/{user_id}/preferences`.
      */
     fun retrieve(userId: String): CompletableFuture<ProfileRetrieveResponse> =
         retrieve(userId, ProfileRetrieveParams.none())
@@ -167,7 +169,8 @@ interface ProfileServiceAsync {
 
     /**
      * Overwrites a user profile in full, removing any key absent from the request body. Use the
-     * patch endpoint when changing a single field.
+     * patch endpoint when changing a single field. The legacy `preferences` are kept apart from
+     * `profile` on the user's record, so a replace leaves them unchanged.
      */
     fun replace(
         userId: String,

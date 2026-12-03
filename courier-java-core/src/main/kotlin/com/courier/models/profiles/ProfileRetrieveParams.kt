@@ -10,8 +10,10 @@ import java.util.Optional
 import kotlin.jvm.optionals.getOrNull
 
 /**
- * Returns a user's stored profile and preferences, including the email address, phone number, and
- * push tokens Courier can reach them on.
+ * Returns a user's stored profile, including the email address, phone number, and push tokens
+ * Courier can reach them on. `preferences` holds the legacy per-notification and per-category
+ * preferences, which sends still apply. For subscription topic preferences, use `GET
+ * /users/{user_id}/preferences`.
  */
 class ProfileRetrieveParams
 private constructor(
