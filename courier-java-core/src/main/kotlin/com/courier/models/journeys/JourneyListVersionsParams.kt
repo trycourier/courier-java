@@ -11,7 +11,7 @@ import kotlin.jvm.optionals.getOrNull
 
 /**
  * Lists a journey's published versions, most recent first, so you have a version id to roll back
- * to. Paged by cursor.
+ * to. Every version comes back in one page.
  */
 class JourneyListVersionsParams
 private constructor(
