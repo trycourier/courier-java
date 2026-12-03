@@ -1,5 +1,19 @@
 # Changelog
 
+## [7.4.0](https://github.com/trycourier/courier-java/compare/v7.3.0...v7.4.0) (2026-12-03)
+
+
+### Features
+
+* **api:** journey template versions, optional recipient _type, accurate descriptions ([#203](https://github.com/trycourier/courier-java/issues/203)) ([ee3e523](https://github.com/trycourier/courier-java/commit/ee3e5238ab278c4815ca90b948017efb937b1d46))
+
+
+### Bug Fixes
+
+* **api:** content replace requires version ([#204](https://github.com/trycourier/courier-java/issues/204)) ([e1af750](https://github.com/trycourier/courier-java/commit/e1af7500ee4b00b6cd7f3fb8a725fa46b4e2e4ec))
+* **api:** correct request shapes the MCP end-to-end run found ([#202](https://github.com/trycourier/courier-java/issues/202)) ([db809fa](https://github.com/trycourier/courier-java/commit/db809fa035e7bfe5b2f4740250a5c7034c01f307))
+* **api:** say what deleting a provider does to routing strategies ([#286](https://github.com/trycourier/courier-java/issues/286)) ([#200](https://github.com/trycourier/courier-java/issues/200)) ([5c43c4c](https://github.com/trycourier/courier-java/commit/5c43c4cb7a10e8b801287f287dc9544af6bf6b16))
+
 ## [7.3.0](https://github.com/trycourier/courier-java/compare/v7.2.0...v7.3.0) (2026-11-24)
 
 
