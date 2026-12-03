@@ -1,5 +1,19 @@
 # Changelog
 
+## [7.4.2](https://github.com/trycourier/courier-java/compare/v7.4.1...v7.4.2) (2026-12-03)
+
+
+### Chores
+
+* **api:** regenerate SDK ([#207](https://github.com/trycourier/courier-java/issues/207)) ([c2a3375](https://github.com/trycourier/courier-java/commit/c2a3375fb573f345067a37d98230d995de312fd6))
+
+
+### Documentation
+
+* **api:** say profile preferences are the legacy store and a replace keeps them [C-22760] ([#210](https://github.com/trycourier/courier-java/issues/210)) ([18bff4d](https://github.com/trycourier/courier-java/commit/18bff4d3a972ce878f10a92a59308b424b7f2b14))
+* **api:** say replaces start from the draft and rollbacks replace it; real tenant template versions [C-22756] ([#209](https://github.com/trycourier/courier-java/issues/209)) ([fe63058](https://github.com/trycourier/courier-java/commit/fe6305871907d25adb4d48db6b44632fc076c467))
+* **api:** say template name and tags aren't versioned, and tenant template reads report v0 [C-22756] ([#211](https://github.com/trycourier/courier-java/issues/211)) ([dee5392](https://github.com/trycourier/courier-java/commit/dee539297d7a3fb4e79c338339895d334d9289d6))
+
 ## [7.4.1](https://github.com/trycourier/courier-java/compare/v7.4.0...v7.4.1) (2026-12-03)
 
 
