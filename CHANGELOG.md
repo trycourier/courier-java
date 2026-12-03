@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.4.1](https://github.com/trycourier/courier-java/compare/v7.4.0...v7.4.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **api:** say journey versions come back in one page, with the journey's created time ([#205](https://github.com/trycourier/courier-java/issues/205)) ([443fac4](https://github.com/trycourier/courier-java/commit/443fac41670f07c3fb79e46d37b21b421346bec2))
+
 ## [7.4.0](https://github.com/trycourier/courier-java/compare/v7.3.0...v7.4.0) (2026-12-03)
 
 
