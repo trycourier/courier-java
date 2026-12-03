@@ -70,8 +70,9 @@ private constructor(
     fun updatedAt(): String = updatedAt.getRequired("updated_at")
 
     /**
-     * The version of the template: "v" followed by an ISO 8601 timestamp (e.g.,
-     * "v2026-11-20T15:04:05.123Z").
+     * The template's version. Listing or reading the tenant's templates returns "v0", the published
+     * version. Creating, replacing or publishing returns the version as "v" followed by an ISO 8601
+     * timestamp (e.g., "v2026-11-20T15:04:05.123Z").
      *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -213,8 +214,9 @@ private constructor(
         fun updatedAt(updatedAt: JsonField<String>) = apply { this.updatedAt = updatedAt }
 
         /**
-         * The version of the template: "v" followed by an ISO 8601 timestamp (e.g.,
-         * "v2026-11-20T15:04:05.123Z").
+         * The template's version. Listing or reading the tenant's templates returns "v0", the
+         * published version. Creating, replacing or publishing returns the version as "v" followed
+         * by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z").
          */
         fun version(version: String) = version(JsonField.of(version))
 
