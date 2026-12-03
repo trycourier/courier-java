@@ -42,6 +42,11 @@ private constructor(
     fun profile(): Profile = profile.getRequired("profile")
 
     /**
+     * The legacy per-notification and per-category preferences: an object with `notifications`
+     * (keyed by notification template ID) and `categories` (keyed by category ID), or `{}` when
+     * none are set. Sends still apply them, and replacing the profile leaves them unchanged.
+     * Subscription topic preferences are at `GET /users/{user_id}/preferences`.
+     *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
      */
@@ -112,6 +117,12 @@ private constructor(
          */
         fun profile(profile: JsonField<Profile>) = apply { this.profile = profile }
 
+        /**
+         * The legacy per-notification and per-category preferences: an object with `notifications`
+         * (keyed by notification template ID) and `categories` (keyed by category ID), or `{}` when
+         * none are set. Sends still apply them, and replacing the profile leaves them unchanged.
+         * Subscription topic preferences are at `GET /users/{user_id}/preferences`.
+         */
         fun preferences(preferences: RecipientPreferences?) =
             preferences(JsonField.ofNullable(preferences))
 
