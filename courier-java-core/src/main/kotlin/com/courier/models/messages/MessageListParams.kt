@@ -35,7 +35,8 @@ private constructor(
 ) : Params {
 
     /**
-     * A boolean value that indicates whether archived messages should be included in the response.
+     * Filters on archive state. `true` returns only archived messages, and `false` returns only
+     * messages that are not archived. Leave it out to return both.
      */
     fun archived(): Optional<Boolean> = Optional.ofNullable(archived)
 
@@ -147,8 +148,8 @@ private constructor(
         }
 
         /**
-         * A boolean value that indicates whether archived messages should be included in the
-         * response.
+         * Filters on archive state. `true` returns only archived messages, and `false` returns only
+         * messages that are not archived. Leave it out to return both.
          */
         fun archived(archived: Boolean?) = apply { this.archived = archived }
 
