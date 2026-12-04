@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.4.4](https://github.com/trycourier/courier-java/compare/v7.4.3...v7.4.4) (2026-12-04)
+
+
+### Bug Fixes
+
+* **agent-tools:** keep slash ids in one path segment, drop null and empty query values, refuse misplaced arguments ([#215](https://github.com/trycourier/courier-java/issues/215)) ([4d5c36c](https://github.com/trycourier/courier-java/commit/4d5c36c4e2b02d59e54dbb7afdefed9811ff9088))
+
 ## [7.4.3](https://github.com/trycourier/courier-java/compare/v7.4.2...v7.4.3) (2026-12-03)
 
 
