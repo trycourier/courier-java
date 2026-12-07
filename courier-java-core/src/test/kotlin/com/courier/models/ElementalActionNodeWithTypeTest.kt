@@ -30,7 +30,19 @@ internal class ElementalActionNodeWithTypeTest {
                 .fontSize("font_size")
                 .locales(
                     Locales.builder()
-                        .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
                         .build()
                 )
                 .padding("padding")
@@ -54,7 +66,19 @@ internal class ElementalActionNodeWithTypeTest {
         assertThat(elementalActionNodeWithType.locales())
             .contains(
                 Locales.builder()
-                    .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                    .putAdditionalProperty(
+                        "foo",
+                        JsonValue.from(
+                            mapOf(
+                                "content" to "content",
+                                "elements" to listOf(mapOf("foo" to "bar")),
+                                "href" to "href",
+                                "raw" to mapOf("foo" to "bar"),
+                                "src" to "src",
+                                "title" to "title",
+                            )
+                        ),
+                    )
                     .build()
             )
         assertThat(elementalActionNodeWithType.padding()).contains("padding")
@@ -83,7 +107,19 @@ internal class ElementalActionNodeWithTypeTest {
                 .fontSize("font_size")
                 .locales(
                     Locales.builder()
-                        .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
                         .build()
                 )
                 .padding("padding")

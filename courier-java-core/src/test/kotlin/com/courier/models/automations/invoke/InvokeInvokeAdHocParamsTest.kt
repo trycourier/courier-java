@@ -23,6 +23,8 @@ internal class InvokeInvokeAdHocParamsTest {
                                     .DELAY
                             )
                             .duration("duration")
+                            .if_("if")
+                            .ref("ref")
                             .until("20240408T080910.123")
                             .build()
                     )
@@ -39,6 +41,15 @@ internal class InvokeInvokeAdHocParamsTest {
                                     .putAdditionalProperty("foo", JsonValue.from("bar"))
                                     .build()
                             )
+                            .idempotencyExpiry("idempotency_expiry")
+                            .idempotencyKey("idempotency_key")
+                            .if_("if")
+                            .override(
+                                InvokeInvokeAdHocParams.Automation.Step.AutomationSendStep.Override
+                                    .builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                    .build()
+                            )
                             .profile(
                                 InvokeInvokeAdHocParams.Automation.Step.AutomationSendStep.Profile
                                     .builder()
@@ -46,6 +57,7 @@ internal class InvokeInvokeAdHocParamsTest {
                                     .build()
                             )
                             .recipient("recipient")
+                            .ref("ref")
                             .template("64TP5HKPFTM8VTK1Y75SJDQX9JK0")
                             .build()
                     )
@@ -84,6 +96,8 @@ internal class InvokeInvokeAdHocParamsTest {
                                         .DELAY
                                 )
                                 .duration("duration")
+                                .if_("if")
+                                .ref("ref")
                                 .until("20240408T080910.123")
                                 .build()
                         )
@@ -101,6 +115,16 @@ internal class InvokeInvokeAdHocParamsTest {
                                         .putAdditionalProperty("foo", JsonValue.from("bar"))
                                         .build()
                                 )
+                                .idempotencyExpiry("idempotency_expiry")
+                                .idempotencyKey("idempotency_key")
+                                .if_("if")
+                                .override(
+                                    InvokeInvokeAdHocParams.Automation.Step.AutomationSendStep
+                                        .Override
+                                        .builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                        .build()
+                                )
                                 .profile(
                                     InvokeInvokeAdHocParams.Automation.Step.AutomationSendStep
                                         .Profile
@@ -109,6 +133,7 @@ internal class InvokeInvokeAdHocParamsTest {
                                         .build()
                                 )
                                 .recipient("recipient")
+                                .ref("ref")
                                 .template("64TP5HKPFTM8VTK1Y75SJDQX9JK0")
                                 .build()
                         )
@@ -190,6 +215,8 @@ internal class InvokeInvokeAdHocParamsTest {
                                         .DELAY
                                 )
                                 .duration("duration")
+                                .if_("if")
+                                .ref("ref")
                                 .until("20240408T080910.123")
                                 .build()
                         )
@@ -207,6 +234,16 @@ internal class InvokeInvokeAdHocParamsTest {
                                         .putAdditionalProperty("foo", JsonValue.from("bar"))
                                         .build()
                                 )
+                                .idempotencyExpiry("idempotency_expiry")
+                                .idempotencyKey("idempotency_key")
+                                .if_("if")
+                                .override(
+                                    InvokeInvokeAdHocParams.Automation.Step.AutomationSendStep
+                                        .Override
+                                        .builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                        .build()
+                                )
                                 .profile(
                                     InvokeInvokeAdHocParams.Automation.Step.AutomationSendStep
                                         .Profile
@@ -215,6 +252,7 @@ internal class InvokeInvokeAdHocParamsTest {
                                         .build()
                                 )
                                 .recipient("recipient")
+                                .ref("ref")
                                 .template("64TP5HKPFTM8VTK1Y75SJDQX9JK0")
                                 .build()
                         )
@@ -248,6 +286,8 @@ internal class InvokeInvokeAdHocParamsTest {
                                     .DELAY
                             )
                             .duration("duration")
+                            .if_("if")
+                            .ref("ref")
                             .until("20240408T080910.123")
                             .build()
                     )
@@ -264,6 +304,15 @@ internal class InvokeInvokeAdHocParamsTest {
                                     .putAdditionalProperty("foo", JsonValue.from("bar"))
                                     .build()
                             )
+                            .idempotencyExpiry("idempotency_expiry")
+                            .idempotencyKey("idempotency_key")
+                            .if_("if")
+                            .override(
+                                InvokeInvokeAdHocParams.Automation.Step.AutomationSendStep.Override
+                                    .builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                    .build()
+                            )
                             .profile(
                                 InvokeInvokeAdHocParams.Automation.Step.AutomationSendStep.Profile
                                     .builder()
@@ -271,6 +320,7 @@ internal class InvokeInvokeAdHocParamsTest {
                                     .build()
                             )
                             .recipient("recipient")
+                            .ref("ref")
                             .template("64TP5HKPFTM8VTK1Y75SJDQX9JK0")
                             .build()
                     )

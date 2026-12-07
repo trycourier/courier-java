@@ -30,6 +30,7 @@ private constructor(
     private val actionNodeWithType: ElementalActionNodeWithType? = null,
     private val dividerNodeWithType: ElementalDividerNodeWithType? = null,
     private val quoteNodeWithType: ElementalQuoteNodeWithType? = null,
+    private val listNodeWithType: ElementalListNodeWithType? = null,
     private val htmlNodeWithType: ElementalHtmlNodeWithType? = null,
     private val _json: JsonValue? = null,
 ) {
@@ -79,6 +80,13 @@ private constructor(
         Optional.ofNullable(quoteNodeWithType)
 
     /**
+     * Renders an ordered (numbered) or unordered (bulleted) list. Each child is a `list-item`.
+     * Lists nest up to 5 levels deep.
+     */
+    fun listNodeWithType(): Optional<ElementalListNodeWithType> =
+        Optional.ofNullable(listNodeWithType)
+
+    /**
      * Raw HTML string inside an Elemental document. When rendering a message, this node is turned
      * into output only for the email channel; for other channels it produces no blocks.
      */
@@ -98,6 +106,8 @@ private constructor(
     fun isDividerNodeWithType(): Boolean = dividerNodeWithType != null
 
     fun isQuoteNodeWithType(): Boolean = quoteNodeWithType != null
+
+    fun isListNodeWithType(): Boolean = listNodeWithType != null
 
     fun isHtmlNodeWithType(): Boolean = htmlNodeWithType != null
 
@@ -146,6 +156,13 @@ private constructor(
         quoteNodeWithType.getOrThrow("quoteNodeWithType")
 
     /**
+     * Renders an ordered (numbered) or unordered (bulleted) list. Each child is a `list-item`.
+     * Lists nest up to 5 levels deep.
+     */
+    fun asListNodeWithType(): ElementalListNodeWithType =
+        listNodeWithType.getOrThrow("listNodeWithType")
+
+    /**
      * Raw HTML string inside an Elemental document. When rendering a message, this node is turned
      * into output only for the email channel; for other channels it produces no blocks.
      */
@@ -192,6 +209,7 @@ private constructor(
             actionNodeWithType != null -> visitor.visitActionNodeWithType(actionNodeWithType)
             dividerNodeWithType != null -> visitor.visitDividerNodeWithType(dividerNodeWithType)
             quoteNodeWithType != null -> visitor.visitQuoteNodeWithType(quoteNodeWithType)
+            listNodeWithType != null -> visitor.visitListNodeWithType(listNodeWithType)
             htmlNodeWithType != null -> visitor.visitHtmlNodeWithType(htmlNodeWithType)
             else -> visitor.unknown(_json)
         }
@@ -247,6 +265,10 @@ private constructor(
                     quoteNodeWithType.validate()
                 }
 
+                override fun visitListNodeWithType(listNodeWithType: ElementalListNodeWithType) {
+                    listNodeWithType.validate()
+                }
+
                 override fun visitHtmlNodeWithType(htmlNodeWithType: ElementalHtmlNodeWithType) {
                     htmlNodeWithType.validate()
                 }
@@ -296,6 +318,9 @@ private constructor(
                 override fun visitQuoteNodeWithType(quoteNodeWithType: ElementalQuoteNodeWithType) =
                     quoteNodeWithType.validity()
 
+                override fun visitListNodeWithType(listNodeWithType: ElementalListNodeWithType) =
+                    listNodeWithType.validity()
+
                 override fun visitHtmlNodeWithType(htmlNodeWithType: ElementalHtmlNodeWithType) =
                     htmlNodeWithType.validity()
 
@@ -316,6 +341,7 @@ private constructor(
             actionNodeWithType == other.actionNodeWithType &&
             dividerNodeWithType == other.dividerNodeWithType &&
             quoteNodeWithType == other.quoteNodeWithType &&
+            listNodeWithType == other.listNodeWithType &&
             htmlNodeWithType == other.htmlNodeWithType
     }
 
@@ -328,6 +354,7 @@ private constructor(
             actionNodeWithType,
             dividerNodeWithType,
             quoteNodeWithType,
+            listNodeWithType,
             htmlNodeWithType,
         )
 
@@ -340,6 +367,7 @@ private constructor(
             actionNodeWithType != null -> "ElementalNode{actionNodeWithType=$actionNodeWithType}"
             dividerNodeWithType != null -> "ElementalNode{dividerNodeWithType=$dividerNodeWithType}"
             quoteNodeWithType != null -> "ElementalNode{quoteNodeWithType=$quoteNodeWithType}"
+            listNodeWithType != null -> "ElementalNode{listNodeWithType=$listNodeWithType}"
             htmlNodeWithType != null -> "ElementalNode{htmlNodeWithType=$htmlNodeWithType}"
             _json != null -> "ElementalNode{_unknown=$_json}"
             else -> throw IllegalStateException("Invalid ElementalNode")
@@ -400,6 +428,14 @@ private constructor(
             ElementalNode(quoteNodeWithType = quoteNodeWithType)
 
         /**
+         * Renders an ordered (numbered) or unordered (bulleted) list. Each child is a `list-item`.
+         * Lists nest up to 5 levels deep.
+         */
+        @JvmStatic
+        fun ofListNodeWithType(listNodeWithType: ElementalListNodeWithType) =
+            ElementalNode(listNodeWithType = listNodeWithType)
+
+        /**
          * Raw HTML string inside an Elemental document. When rendering a message, this node is
          * turned into output only for the email channel; for other channels it produces no blocks.
          */
@@ -452,6 +488,12 @@ private constructor(
         fun visitQuoteNodeWithType(quoteNodeWithType: ElementalQuoteNodeWithType): T
 
         /**
+         * Renders an ordered (numbered) or unordered (bulleted) list. Each child is a `list-item`.
+         * Lists nest up to 5 levels deep.
+         */
+        fun visitListNodeWithType(listNodeWithType: ElementalListNodeWithType): T
+
+        /**
          * Raw HTML string inside an Elemental document. When rendering a message, this node is
          * turned into output only for the email channel; for other channels it produces no blocks.
          */
@@ -499,6 +541,9 @@ private constructor(
                         tryDeserialize(node, jacksonTypeRef<ElementalQuoteNodeWithType>())?.let {
                             ElementalNode(quoteNodeWithType = it, _json = json)
                         },
+                        tryDeserialize(node, jacksonTypeRef<ElementalListNodeWithType>())?.let {
+                            ElementalNode(listNodeWithType = it, _json = json)
+                        },
                         tryDeserialize(node, jacksonTypeRef<ElementalHtmlNodeWithType>())?.let {
                             ElementalNode(htmlNodeWithType = it, _json = json)
                         },
@@ -535,6 +580,7 @@ private constructor(
                 value.dividerNodeWithType != null ->
                     generator.writeObject(value.dividerNodeWithType)
                 value.quoteNodeWithType != null -> generator.writeObject(value.quoteNodeWithType)
+                value.listNodeWithType != null -> generator.writeObject(value.listNodeWithType)
                 value.htmlNodeWithType != null -> generator.writeObject(value.htmlNodeWithType)
                 value._json != null -> generator.writeObject(value._json)
                 else -> throw IllegalStateException("Invalid ElementalNode")

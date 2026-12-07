@@ -17,13 +17,13 @@ internal class FilterConfigTest {
                 .operator("operator")
                 .filters(listOf())
                 .path("path")
-                .value("value")
+                .value("string")
                 .build()
 
         assertThat(filterConfig.operator()).isEqualTo("operator")
         assertThat(filterConfig.filters().getOrNull()).containsExactly()
         assertThat(filterConfig.path()).contains("path")
-        assertThat(filterConfig.value()).contains("value")
+        assertThat(filterConfig.value()).contains(FilterValue.ofString("string"))
     }
 
     @Test
@@ -34,7 +34,7 @@ internal class FilterConfigTest {
                 .operator("operator")
                 .filters(listOf())
                 .path("path")
-                .value("value")
+                .value("string")
                 .build()
 
         val roundtrippedFilterConfig =

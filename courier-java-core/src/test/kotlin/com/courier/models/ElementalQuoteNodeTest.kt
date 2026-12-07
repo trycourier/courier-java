@@ -26,7 +26,19 @@ internal class ElementalQuoteNodeTest {
                 .lineHeight("line_height")
                 .locales(
                     Locales.builder()
-                        .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
                         .build()
                 )
                 .textStyle(TextStyle.TEXT)
@@ -44,7 +56,19 @@ internal class ElementalQuoteNodeTest {
         assertThat(elementalQuoteNode.locales())
             .contains(
                 Locales.builder()
-                    .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                    .putAdditionalProperty(
+                        "foo",
+                        JsonValue.from(
+                            mapOf(
+                                "content" to "content",
+                                "elements" to listOf(mapOf("foo" to "bar")),
+                                "href" to "href",
+                                "raw" to mapOf("foo" to "bar"),
+                                "src" to "src",
+                                "title" to "title",
+                            )
+                        ),
+                    )
                     .build()
             )
         assertThat(elementalQuoteNode.textStyle()).contains(TextStyle.TEXT)
@@ -66,7 +90,19 @@ internal class ElementalQuoteNodeTest {
                 .lineHeight("line_height")
                 .locales(
                     Locales.builder()
-                        .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
                         .build()
                 )
                 .textStyle(TextStyle.TEXT)

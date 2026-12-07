@@ -31,6 +31,7 @@ private constructor(
     private val bold: JsonField<String>,
     private val color: JsonField<String>,
     private val content: JsonField<String>,
+    private val elements: JsonField<List<ElementalTextContent>>,
     private val fontSize: JsonField<String>,
     private val format: JsonField<Format>,
     private val italic: JsonField<String>,
@@ -54,6 +55,9 @@ private constructor(
         @JsonProperty("bold") @ExcludeMissing bold: JsonField<String> = JsonMissing.of(),
         @JsonProperty("color") @ExcludeMissing color: JsonField<String> = JsonMissing.of(),
         @JsonProperty("content") @ExcludeMissing content: JsonField<String> = JsonMissing.of(),
+        @JsonProperty("elements")
+        @ExcludeMissing
+        elements: JsonField<List<ElementalTextContent>> = JsonMissing.of(),
         @JsonProperty("font_size") @ExcludeMissing fontSize: JsonField<String> = JsonMissing.of(),
         @JsonProperty("format") @ExcludeMissing format: JsonField<Format> = JsonMissing.of(),
         @JsonProperty("italic") @ExcludeMissing italic: JsonField<String> = JsonMissing.of(),
@@ -77,6 +81,7 @@ private constructor(
         bold,
         color,
         content,
+        elements,
         fontSize,
         format,
         italic,
@@ -147,6 +152,15 @@ private constructor(
      *   server responded with an unexpected value).
      */
     fun content(): Optional<String> = content.getOptional("content")
+
+    /**
+     * The text as inline runs (string, link and img), each with its own styling. Set this,
+     * `content`, or both. When both are set, Courier uses `elements` and ignores `content`.
+     *
+     * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun elements(): Optional<List<ElementalTextContent>> = elements.getOptional("elements")
 
     /**
      * CSS px font size for this text block, e.g. `16px`. Overrides the size of the `text_style`
@@ -271,6 +285,15 @@ private constructor(
     @JsonProperty("content") @ExcludeMissing fun _content(): JsonField<String> = content
 
     /**
+     * Returns the raw JSON value of [elements].
+     *
+     * Unlike [elements], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("elements")
+    @ExcludeMissing
+    fun _elements(): JsonField<List<ElementalTextContent>> = elements
+
+    /**
      * Returns the raw JSON value of [fontSize].
      *
      * Unlike [fontSize], this method doesn't throw if the JSON field has an unexpected type.
@@ -357,6 +380,7 @@ private constructor(
         private var bold: JsonField<String> = JsonMissing.of()
         private var color: JsonField<String> = JsonMissing.of()
         private var content: JsonField<String> = JsonMissing.of()
+        private var elements: JsonField<MutableList<ElementalTextContent>>? = null
         private var fontSize: JsonField<String> = JsonMissing.of()
         private var format: JsonField<Format> = JsonMissing.of()
         private var italic: JsonField<String> = JsonMissing.of()
@@ -377,6 +401,7 @@ private constructor(
             bold = elementalTextNode.bold
             color = elementalTextNode.color
             content = elementalTextNode.content
+            elements = elementalTextNode.elements.map { it.toMutableList() }
             fontSize = elementalTextNode.fontSize
             format = elementalTextNode.format
             italic = elementalTextNode.italic
@@ -507,6 +532,40 @@ private constructor(
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
         fun content(content: JsonField<String>) = apply { this.content = content }
+
+        /**
+         * The text as inline runs (string, link and img), each with its own styling. Set this,
+         * `content`, or both. When both are set, Courier uses `elements` and ignores `content`.
+         */
+        fun elements(elements: List<ElementalTextContent>?) =
+            elements(JsonField.ofNullable(elements))
+
+        /** Alias for calling [Builder.elements] with `elements.orElse(null)`. */
+        fun elements(elements: Optional<List<ElementalTextContent>>) =
+            elements(elements.getOrNull())
+
+        /**
+         * Sets [Builder.elements] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.elements] with a well-typed `List<ElementalTextContent>`
+         * value instead. This method is primarily for setting the field to an undocumented or not
+         * yet supported value.
+         */
+        fun elements(elements: JsonField<List<ElementalTextContent>>) = apply {
+            this.elements = elements.map { it.toMutableList() }
+        }
+
+        /**
+         * Adds a single [ElementalTextContent] to [elements].
+         *
+         * @throws IllegalStateException if the field was previously set to a non-list.
+         */
+        fun addElement(element: ElementalTextContent) = apply {
+            elements =
+                (elements ?: JsonField.of(mutableListOf())).also {
+                    checkKnown("elements", it).add(element)
+                }
+        }
 
         /**
          * CSS px font size for this text block, e.g. `16px`. Overrides the size of the `text_style`
@@ -671,6 +730,7 @@ private constructor(
                 bold,
                 color,
                 content,
+                (elements ?: JsonMissing.of()).map { it.toImmutable() },
                 fontSize,
                 format,
                 italic,
@@ -706,6 +766,7 @@ private constructor(
         bold()
         color()
         content()
+        elements().ifPresent { it.forEach { it.validate() } }
         fontSize()
         format().ifPresent { it.validate() }
         italic()
@@ -740,6 +801,7 @@ private constructor(
             (if (bold.asKnown().isPresent) 1 else 0) +
             (if (color.asKnown().isPresent) 1 else 0) +
             (if (content.asKnown().isPresent) 1 else 0) +
+            (elements.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
             (if (fontSize.asKnown().isPresent) 1 else 0) +
             (format.asKnown().getOrNull()?.validity() ?: 0) +
             (if (italic.asKnown().isPresent) 1 else 0) +
@@ -1032,6 +1094,7 @@ private constructor(
             bold == other.bold &&
             color == other.color &&
             content == other.content &&
+            elements == other.elements &&
             fontSize == other.fontSize &&
             format == other.format &&
             italic == other.italic &&
@@ -1053,6 +1116,7 @@ private constructor(
             bold,
             color,
             content,
+            elements,
             fontSize,
             format,
             italic,
@@ -1068,5 +1132,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "ElementalTextNode{channels=$channels, if_=$if_, loop=$loop, ref=$ref, align=$align, bold=$bold, color=$color, content=$content, fontSize=$fontSize, format=$format, italic=$italic, lineHeight=$lineHeight, locales=$locales, strikethrough=$strikethrough, textStyle=$textStyle, underline=$underline, additionalProperties=$additionalProperties}"
+        "ElementalTextNode{channels=$channels, if_=$if_, loop=$loop, ref=$ref, align=$align, bold=$bold, color=$color, content=$content, elements=$elements, fontSize=$fontSize, format=$format, italic=$italic, lineHeight=$lineHeight, locales=$locales, strikethrough=$strikethrough, textStyle=$textStyle, underline=$underline, additionalProperties=$additionalProperties}"
 }

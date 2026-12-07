@@ -30,7 +30,7 @@ private constructor(
     private val operator: JsonField<String>,
     private val filters: JsonField<List<FilterConfig>>,
     private val path: JsonField<String>,
-    private val value: JsonField<String>,
+    private val value: JsonField<FilterValue>,
     private val additionalProperties: MutableMap<String, JsonValue>,
 ) {
 
@@ -41,7 +41,7 @@ private constructor(
         @ExcludeMissing
         filters: JsonField<List<FilterConfig>> = JsonMissing.of(),
         @JsonProperty("path") @ExcludeMissing path: JsonField<String> = JsonMissing.of(),
-        @JsonProperty("value") @ExcludeMissing value: JsonField<String> = JsonMissing.of(),
+        @JsonProperty("value") @ExcludeMissing value: JsonField<FilterValue> = JsonMissing.of(),
     ) : this(operator, filters, path, value, mutableMapOf())
 
     /**
@@ -73,13 +73,14 @@ private constructor(
     fun path(): Optional<String> = path.getOptional("path")
 
     /**
-     * The value to compare against. Required for single filter conditions, not used for nested
-     * filter groups.
+     * The value to compare against: a string, number or boolean. Send numbers and booleans as JSON
+     * numbers and booleans, because `EQ` compares types too, so `"true"` doesn't match `true`.
+     * Required for single filter conditions, not used for nested filter groups.
      *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
      */
-    fun value(): Optional<String> = value.getOptional("value")
+    fun value(): Optional<FilterValue> = value.getOptional("value")
 
     /**
      * Returns the raw JSON value of [operator].
@@ -107,7 +108,7 @@ private constructor(
      *
      * Unlike [value], this method doesn't throw if the JSON field has an unexpected type.
      */
-    @JsonProperty("value") @ExcludeMissing fun _value(): JsonField<String> = value
+    @JsonProperty("value") @ExcludeMissing fun _value(): JsonField<FilterValue> = value
 
     @JsonAnySetter
     private fun putAdditionalProperty(key: String, value: JsonValue) {
@@ -140,7 +141,7 @@ private constructor(
         private var operator: JsonField<String>? = null
         private var filters: JsonField<MutableList<FilterConfig>>? = null
         private var path: JsonField<String> = JsonMissing.of()
-        private var value: JsonField<String> = JsonMissing.of()
+        private var value: JsonField<FilterValue> = JsonMissing.of()
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
         @JvmSynthetic
@@ -211,18 +212,29 @@ private constructor(
         fun path(path: JsonField<String>) = apply { this.path = path }
 
         /**
-         * The value to compare against. Required for single filter conditions, not used for nested
-         * filter groups.
+         * The value to compare against: a string, number or boolean. Send numbers and booleans as
+         * JSON numbers and booleans, because `EQ` compares types too, so `"true"` doesn't match
+         * `true`. Required for single filter conditions, not used for nested filter groups.
          */
-        fun value(value: String) = value(JsonField.of(value))
+        fun value(value: FilterValue) = value(JsonField.of(value))
 
         /**
          * Sets [Builder.value] to an arbitrary JSON value.
          *
-         * You should usually call [Builder.value] with a well-typed [String] value instead. This
-         * method is primarily for setting the field to an undocumented or not yet supported value.
+         * You should usually call [Builder.value] with a well-typed [FilterValue] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
          */
-        fun value(value: JsonField<String>) = apply { this.value = value }
+        fun value(value: JsonField<FilterValue>) = apply { this.value = value }
+
+        /** Alias for calling [value] with `FilterValue.ofString(string)`. */
+        fun value(string: String) = value(FilterValue.ofString(string))
+
+        /** Alias for calling [value] with `FilterValue.ofNumber(number)`. */
+        fun value(number: Double) = value(FilterValue.ofNumber(number))
+
+        /** Alias for calling [value] with `FilterValue.ofBool(bool)`. */
+        fun value(bool: Boolean) = value(FilterValue.ofBool(bool))
 
         fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
             this.additionalProperties.clear()
@@ -283,7 +295,7 @@ private constructor(
         operator()
         filters().ifPresent { it.forEach { it.validate() } }
         path()
-        value()
+        value().ifPresent { it.validate() }
         validated = true
     }
 
@@ -305,7 +317,7 @@ private constructor(
         (if (operator.asKnown().isPresent) 1 else 0) +
             (filters.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
             (if (path.asKnown().isPresent) 1 else 0) +
-            (if (value.asKnown().isPresent) 1 else 0)
+            (value.asKnown().getOrNull()?.validity() ?: 0)
 
     override fun equals(other: Any?): Boolean {
         if (this === other) {

@@ -7,6 +7,7 @@ import com.courier.core.http.Headers
 import com.courier.models.ElementalChannelNode
 import com.courier.models.ElementalChannelNodeWithType
 import com.courier.models.ElementalNodeNonChannel
+import com.courier.models.ElementalTextContent
 import com.courier.models.ElementalTextNode
 import com.courier.models.ElementalTextNodeWithType
 import com.courier.models.Locales
@@ -52,6 +53,24 @@ internal class TemplateCreateParamsTest {
                                                     .bold("bold")
                                                     .color("color")
                                                     .content("Welcome!")
+                                                    .addElement(
+                                                        ElementalTextContent.builder()
+                                                            .type(ElementalTextContent.Type.STRING)
+                                                            .altText("alt_text")
+                                                            .bold(true)
+                                                            .color("color")
+                                                            .content("content")
+                                                            .disableTracking(true)
+                                                            .fontSize("font_size")
+                                                            .highlight("highlight")
+                                                            .href("href")
+                                                            .italic(true)
+                                                            .src("src")
+                                                            .strikethrough(true)
+                                                            .underline(true)
+                                                            .width("width")
+                                                            .build()
+                                                    )
                                                     .fontSize("font_size")
                                                     .format(ElementalTextNode.Format.MARKDOWN)
                                                     .italic("italic")
@@ -61,7 +80,20 @@ internal class TemplateCreateParamsTest {
                                                             .putAdditionalProperty(
                                                                 "foo",
                                                                 JsonValue.from(
-                                                                    mapOf("content" to "content")
+                                                                    mapOf(
+                                                                        "content" to "content",
+                                                                        "elements" to
+                                                                            listOf(
+                                                                                mapOf(
+                                                                                    "foo" to "bar"
+                                                                                )
+                                                                            ),
+                                                                        "href" to "href",
+                                                                        "raw" to
+                                                                            mapOf("foo" to "bar"),
+                                                                        "src" to "src",
+                                                                        "title" to "title",
+                                                                    )
                                                                 ),
                                                             )
                                                             .build()
@@ -75,8 +107,27 @@ internal class TemplateCreateParamsTest {
                                                     )
                                                     .build()
                                             )
+                                            .fontFamily("font_family")
                                             .fontSize("font_size")
                                             .lineHeight("line_height")
+                                            .locales(
+                                                Locales.builder()
+                                                    .putAdditionalProperty(
+                                                        "foo",
+                                                        JsonValue.from(
+                                                            mapOf(
+                                                                "content" to "content",
+                                                                "elements" to
+                                                                    listOf(mapOf("foo" to "bar")),
+                                                                "href" to "href",
+                                                                "raw" to mapOf("foo" to "bar"),
+                                                                "src" to "src",
+                                                                "title" to "title",
+                                                            )
+                                                        ),
+                                                    )
+                                                    .build()
+                                            )
                                             .padding("padding")
                                             .raw(
                                                 ElementalChannelNode.Raw.builder()
@@ -190,6 +241,26 @@ internal class TemplateCreateParamsTest {
                                                         .bold("bold")
                                                         .color("color")
                                                         .content("Welcome!")
+                                                        .addElement(
+                                                            ElementalTextContent.builder()
+                                                                .type(
+                                                                    ElementalTextContent.Type.STRING
+                                                                )
+                                                                .altText("alt_text")
+                                                                .bold(true)
+                                                                .color("color")
+                                                                .content("content")
+                                                                .disableTracking(true)
+                                                                .fontSize("font_size")
+                                                                .highlight("highlight")
+                                                                .href("href")
+                                                                .italic(true)
+                                                                .src("src")
+                                                                .strikethrough(true)
+                                                                .underline(true)
+                                                                .width("width")
+                                                                .build()
+                                                        )
                                                         .fontSize("font_size")
                                                         .format(ElementalTextNode.Format.MARKDOWN)
                                                         .italic("italic")
@@ -200,7 +271,21 @@ internal class TemplateCreateParamsTest {
                                                                     "foo",
                                                                     JsonValue.from(
                                                                         mapOf(
-                                                                            "content" to "content"
+                                                                            "content" to "content",
+                                                                            "elements" to
+                                                                                listOf(
+                                                                                    mapOf(
+                                                                                        "foo" to
+                                                                                            "bar"
+                                                                                    )
+                                                                                ),
+                                                                            "href" to "href",
+                                                                            "raw" to
+                                                                                mapOf(
+                                                                                    "foo" to "bar"
+                                                                                ),
+                                                                            "src" to "src",
+                                                                            "title" to "title",
                                                                         )
                                                                     ),
                                                                 )
@@ -216,8 +301,29 @@ internal class TemplateCreateParamsTest {
                                                         )
                                                         .build()
                                                 )
+                                                .fontFamily("font_family")
                                                 .fontSize("font_size")
                                                 .lineHeight("line_height")
+                                                .locales(
+                                                    Locales.builder()
+                                                        .putAdditionalProperty(
+                                                            "foo",
+                                                            JsonValue.from(
+                                                                mapOf(
+                                                                    "content" to "content",
+                                                                    "elements" to
+                                                                        listOf(
+                                                                            mapOf("foo" to "bar")
+                                                                        ),
+                                                                    "href" to "href",
+                                                                    "raw" to mapOf("foo" to "bar"),
+                                                                    "src" to "src",
+                                                                    "title" to "title",
+                                                                )
+                                                            ),
+                                                        )
+                                                        .build()
+                                                )
                                                 .padding("padding")
                                                 .raw(
                                                     ElementalChannelNode.Raw.builder()
@@ -342,6 +448,26 @@ internal class TemplateCreateParamsTest {
                                                         .bold("bold")
                                                         .color("color")
                                                         .content("Welcome!")
+                                                        .addElement(
+                                                            ElementalTextContent.builder()
+                                                                .type(
+                                                                    ElementalTextContent.Type.STRING
+                                                                )
+                                                                .altText("alt_text")
+                                                                .bold(true)
+                                                                .color("color")
+                                                                .content("content")
+                                                                .disableTracking(true)
+                                                                .fontSize("font_size")
+                                                                .highlight("highlight")
+                                                                .href("href")
+                                                                .italic(true)
+                                                                .src("src")
+                                                                .strikethrough(true)
+                                                                .underline(true)
+                                                                .width("width")
+                                                                .build()
+                                                        )
                                                         .fontSize("font_size")
                                                         .format(ElementalTextNode.Format.MARKDOWN)
                                                         .italic("italic")
@@ -352,7 +478,21 @@ internal class TemplateCreateParamsTest {
                                                                     "foo",
                                                                     JsonValue.from(
                                                                         mapOf(
-                                                                            "content" to "content"
+                                                                            "content" to "content",
+                                                                            "elements" to
+                                                                                listOf(
+                                                                                    mapOf(
+                                                                                        "foo" to
+                                                                                            "bar"
+                                                                                    )
+                                                                                ),
+                                                                            "href" to "href",
+                                                                            "raw" to
+                                                                                mapOf(
+                                                                                    "foo" to "bar"
+                                                                                ),
+                                                                            "src" to "src",
+                                                                            "title" to "title",
                                                                         )
                                                                     ),
                                                                 )
@@ -368,8 +508,29 @@ internal class TemplateCreateParamsTest {
                                                         )
                                                         .build()
                                                 )
+                                                .fontFamily("font_family")
                                                 .fontSize("font_size")
                                                 .lineHeight("line_height")
+                                                .locales(
+                                                    Locales.builder()
+                                                        .putAdditionalProperty(
+                                                            "foo",
+                                                            JsonValue.from(
+                                                                mapOf(
+                                                                    "content" to "content",
+                                                                    "elements" to
+                                                                        listOf(
+                                                                            mapOf("foo" to "bar")
+                                                                        ),
+                                                                    "href" to "href",
+                                                                    "raw" to mapOf("foo" to "bar"),
+                                                                    "src" to "src",
+                                                                    "title" to "title",
+                                                                )
+                                                            ),
+                                                        )
+                                                        .build()
+                                                )
                                                 .padding("padding")
                                                 .raw(
                                                     ElementalChannelNode.Raw.builder()
@@ -436,6 +597,24 @@ internal class TemplateCreateParamsTest {
                                                     .bold("bold")
                                                     .color("color")
                                                     .content("Welcome!")
+                                                    .addElement(
+                                                        ElementalTextContent.builder()
+                                                            .type(ElementalTextContent.Type.STRING)
+                                                            .altText("alt_text")
+                                                            .bold(true)
+                                                            .color("color")
+                                                            .content("content")
+                                                            .disableTracking(true)
+                                                            .fontSize("font_size")
+                                                            .highlight("highlight")
+                                                            .href("href")
+                                                            .italic(true)
+                                                            .src("src")
+                                                            .strikethrough(true)
+                                                            .underline(true)
+                                                            .width("width")
+                                                            .build()
+                                                    )
                                                     .fontSize("font_size")
                                                     .format(ElementalTextNode.Format.MARKDOWN)
                                                     .italic("italic")
@@ -445,7 +624,20 @@ internal class TemplateCreateParamsTest {
                                                             .putAdditionalProperty(
                                                                 "foo",
                                                                 JsonValue.from(
-                                                                    mapOf("content" to "content")
+                                                                    mapOf(
+                                                                        "content" to "content",
+                                                                        "elements" to
+                                                                            listOf(
+                                                                                mapOf(
+                                                                                    "foo" to "bar"
+                                                                                )
+                                                                            ),
+                                                                        "href" to "href",
+                                                                        "raw" to
+                                                                            mapOf("foo" to "bar"),
+                                                                        "src" to "src",
+                                                                        "title" to "title",
+                                                                    )
                                                                 ),
                                                             )
                                                             .build()
@@ -459,8 +651,27 @@ internal class TemplateCreateParamsTest {
                                                     )
                                                     .build()
                                             )
+                                            .fontFamily("font_family")
                                             .fontSize("font_size")
                                             .lineHeight("line_height")
+                                            .locales(
+                                                Locales.builder()
+                                                    .putAdditionalProperty(
+                                                        "foo",
+                                                        JsonValue.from(
+                                                            mapOf(
+                                                                "content" to "content",
+                                                                "elements" to
+                                                                    listOf(mapOf("foo" to "bar")),
+                                                                "href" to "href",
+                                                                "raw" to mapOf("foo" to "bar"),
+                                                                "src" to "src",
+                                                                "title" to "title",
+                                                            )
+                                                        ),
+                                                    )
+                                                    .build()
+                                            )
                                             .padding("padding")
                                             .raw(
                                                 ElementalChannelNode.Raw.builder()

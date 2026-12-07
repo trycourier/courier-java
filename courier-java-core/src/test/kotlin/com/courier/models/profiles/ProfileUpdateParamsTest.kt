@@ -2,6 +2,7 @@
 
 package com.courier.models.profiles
 
+import com.courier.core.JsonValue
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -15,7 +16,8 @@ internal class ProfileUpdateParamsTest {
                 ProfileUpdateParams.Patch.builder()
                     .op("replace")
                     .path("/email")
-                    .value("jdoe@example.com")
+                    .from("from")
+                    .value(JsonValue.from("jdoe@example.com"))
                     .build()
             )
             .build()
@@ -26,13 +28,7 @@ internal class ProfileUpdateParamsTest {
         val params =
             ProfileUpdateParams.builder()
                 .userId("user_id")
-                .addPatch(
-                    ProfileUpdateParams.Patch.builder()
-                        .op("replace")
-                        .path("/email")
-                        .value("jdoe@example.com")
-                        .build()
-                )
+                .addPatch(ProfileUpdateParams.Patch.builder().op("replace").path("/email").build())
                 .build()
 
         assertThat(params._pathParam(0)).isEqualTo("user_id")
@@ -49,7 +45,8 @@ internal class ProfileUpdateParamsTest {
                     ProfileUpdateParams.Patch.builder()
                         .op("replace")
                         .path("/email")
-                        .value("jdoe@example.com")
+                        .from("from")
+                        .value(JsonValue.from("jdoe@example.com"))
                         .build()
                 )
                 .build()
@@ -61,8 +58,25 @@ internal class ProfileUpdateParamsTest {
                 ProfileUpdateParams.Patch.builder()
                     .op("replace")
                     .path("/email")
-                    .value("jdoe@example.com")
+                    .from("from")
+                    .value(JsonValue.from("jdoe@example.com"))
                     .build()
+            )
+    }
+
+    @Test
+    fun bodyWithoutOptionalFields() {
+        val params =
+            ProfileUpdateParams.builder()
+                .userId("user_id")
+                .addPatch(ProfileUpdateParams.Patch.builder().op("replace").path("/email").build())
+                .build()
+
+        val body = params._body()
+
+        assertThat(body.patch())
+            .containsExactly(
+                ProfileUpdateParams.Patch.builder().op("replace").path("/email").build()
             )
     }
 }

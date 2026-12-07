@@ -4,6 +4,7 @@ package com.courier.models
 
 import com.courier.core.jsonMapper
 import com.fasterxml.jackson.module.kotlin.jacksonTypeRef
+import kotlin.jvm.optionals.getOrNull
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -18,22 +19,26 @@ internal class AudienceFilterConfigTest {
                         .operator("operator")
                         .filters(listOf())
                         .path("path")
-                        .value("value")
+                        .value("string")
                         .build()
                 )
-                .operator(AudienceFilterConfig.Operator.AND)
+                .operator("operator")
+                .path("path")
+                .value("string")
                 .build()
 
-        assertThat(audienceFilterConfig.filters())
+        assertThat(audienceFilterConfig.filters().getOrNull())
             .containsExactly(
                 FilterConfig.builder()
                     .operator("operator")
                     .filters(listOf())
                     .path("path")
-                    .value("value")
+                    .value("string")
                     .build()
             )
-        assertThat(audienceFilterConfig.operator()).contains(AudienceFilterConfig.Operator.AND)
+        assertThat(audienceFilterConfig.operator()).contains("operator")
+        assertThat(audienceFilterConfig.path()).contains("path")
+        assertThat(audienceFilterConfig.value()).contains(FilterValue.ofString("string"))
     }
 
     @Test
@@ -46,10 +51,12 @@ internal class AudienceFilterConfigTest {
                         .operator("operator")
                         .filters(listOf())
                         .path("path")
-                        .value("value")
+                        .value("string")
                         .build()
                 )
-                .operator(AudienceFilterConfig.Operator.AND)
+                .operator("operator")
+                .path("path")
+                .value("string")
                 .build()
 
         val roundtrippedAudienceFilterConfig =

@@ -30,6 +30,24 @@ internal class ElementalChannelNodeWithTypeTest {
                         .bold("bold")
                         .color("color")
                         .content("content")
+                        .addElement(
+                            ElementalTextContent.builder()
+                                .type(ElementalTextContent.Type.STRING)
+                                .altText("alt_text")
+                                .bold(true)
+                                .color("color")
+                                .content("content")
+                                .disableTracking(true)
+                                .fontSize("font_size")
+                                .highlight("highlight")
+                                .href("href")
+                                .italic(true)
+                                .src("src")
+                                .strikethrough(true)
+                                .underline(true)
+                                .width("width")
+                                .build()
+                        )
                         .fontSize("font_size")
                         .format(ElementalTextNode.Format.MARKDOWN)
                         .italic("italic")
@@ -38,7 +56,16 @@ internal class ElementalChannelNodeWithTypeTest {
                             Locales.builder()
                                 .putAdditionalProperty(
                                     "foo",
-                                    JsonValue.from(mapOf("content" to "content")),
+                                    JsonValue.from(
+                                        mapOf(
+                                            "content" to "content",
+                                            "elements" to listOf(mapOf("foo" to "bar")),
+                                            "href" to "href",
+                                            "raw" to mapOf("foo" to "bar"),
+                                            "src" to "src",
+                                            "title" to "title",
+                                        )
+                                    ),
                                 )
                                 .build()
                         )
@@ -48,8 +75,26 @@ internal class ElementalChannelNodeWithTypeTest {
                         .type(ElementalNodeNonChannel.UnionMember0.Type.TEXT)
                         .build()
                 )
+                .fontFamily("font_family")
                 .fontSize("font_size")
                 .lineHeight("line_height")
+                .locales(
+                    Locales.builder()
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
+                        .build()
+                )
                 .padding("padding")
                 .raw(
                     ElementalChannelNode.Raw.builder()
@@ -76,6 +121,24 @@ internal class ElementalChannelNodeWithTypeTest {
                         .bold("bold")
                         .color("color")
                         .content("content")
+                        .addElement(
+                            ElementalTextContent.builder()
+                                .type(ElementalTextContent.Type.STRING)
+                                .altText("alt_text")
+                                .bold(true)
+                                .color("color")
+                                .content("content")
+                                .disableTracking(true)
+                                .fontSize("font_size")
+                                .highlight("highlight")
+                                .href("href")
+                                .italic(true)
+                                .src("src")
+                                .strikethrough(true)
+                                .underline(true)
+                                .width("width")
+                                .build()
+                        )
                         .fontSize("font_size")
                         .format(ElementalTextNode.Format.MARKDOWN)
                         .italic("italic")
@@ -84,7 +147,16 @@ internal class ElementalChannelNodeWithTypeTest {
                             Locales.builder()
                                 .putAdditionalProperty(
                                     "foo",
-                                    JsonValue.from(mapOf("content" to "content")),
+                                    JsonValue.from(
+                                        mapOf(
+                                            "content" to "content",
+                                            "elements" to listOf(mapOf("foo" to "bar")),
+                                            "href" to "href",
+                                            "raw" to mapOf("foo" to "bar"),
+                                            "src" to "src",
+                                            "title" to "title",
+                                        )
+                                    ),
                                 )
                                 .build()
                         )
@@ -95,8 +167,27 @@ internal class ElementalChannelNodeWithTypeTest {
                         .build()
                 )
             )
+        assertThat(elementalChannelNodeWithType.fontFamily()).contains("font_family")
         assertThat(elementalChannelNodeWithType.fontSize()).contains("font_size")
         assertThat(elementalChannelNodeWithType.lineHeight()).contains("line_height")
+        assertThat(elementalChannelNodeWithType.locales())
+            .contains(
+                Locales.builder()
+                    .putAdditionalProperty(
+                        "foo",
+                        JsonValue.from(
+                            mapOf(
+                                "content" to "content",
+                                "elements" to listOf(mapOf("foo" to "bar")),
+                                "href" to "href",
+                                "raw" to mapOf("foo" to "bar"),
+                                "src" to "src",
+                                "title" to "title",
+                            )
+                        ),
+                    )
+                    .build()
+            )
         assertThat(elementalChannelNodeWithType.padding()).contains("padding")
         assertThat(elementalChannelNodeWithType.raw())
             .contains(
@@ -128,6 +219,24 @@ internal class ElementalChannelNodeWithTypeTest {
                         .bold("bold")
                         .color("color")
                         .content("content")
+                        .addElement(
+                            ElementalTextContent.builder()
+                                .type(ElementalTextContent.Type.STRING)
+                                .altText("alt_text")
+                                .bold(true)
+                                .color("color")
+                                .content("content")
+                                .disableTracking(true)
+                                .fontSize("font_size")
+                                .highlight("highlight")
+                                .href("href")
+                                .italic(true)
+                                .src("src")
+                                .strikethrough(true)
+                                .underline(true)
+                                .width("width")
+                                .build()
+                        )
                         .fontSize("font_size")
                         .format(ElementalTextNode.Format.MARKDOWN)
                         .italic("italic")
@@ -136,7 +245,16 @@ internal class ElementalChannelNodeWithTypeTest {
                             Locales.builder()
                                 .putAdditionalProperty(
                                     "foo",
-                                    JsonValue.from(mapOf("content" to "content")),
+                                    JsonValue.from(
+                                        mapOf(
+                                            "content" to "content",
+                                            "elements" to listOf(mapOf("foo" to "bar")),
+                                            "href" to "href",
+                                            "raw" to mapOf("foo" to "bar"),
+                                            "src" to "src",
+                                            "title" to "title",
+                                        )
+                                    ),
                                 )
                                 .build()
                         )
@@ -146,8 +264,26 @@ internal class ElementalChannelNodeWithTypeTest {
                         .type(ElementalNodeNonChannel.UnionMember0.Type.TEXT)
                         .build()
                 )
+                .fontFamily("font_family")
                 .fontSize("font_size")
                 .lineHeight("line_height")
+                .locales(
+                    Locales.builder()
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
+                        .build()
+                )
                 .padding("padding")
                 .raw(
                     ElementalChannelNode.Raw.builder()

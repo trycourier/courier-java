@@ -84,7 +84,8 @@ private constructor(
     fun updatedAt(): String = updatedAt.getRequired("updated_at")
 
     /**
-     * Filter configuration for audience membership containing an array of filter rules
+     * The audience's filter: a group of rules (`operator` and `filters`), or a single condition
+     * (`operator`, `path` and `value`).
      *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -258,7 +259,10 @@ private constructor(
          */
         fun updatedAt(updatedAt: JsonField<String>) = apply { this.updatedAt = updatedAt }
 
-        /** Filter configuration for audience membership containing an array of filter rules */
+        /**
+         * The audience's filter: a group of rules (`operator` and `filters`), or a single condition
+         * (`operator`, `path` and `value`).
+         */
         fun filter(filter: AudienceFilterConfig?) = filter(JsonField.ofNullable(filter))
 
         /** Alias for calling [Builder.filter] with `filter.orElse(null)`. */

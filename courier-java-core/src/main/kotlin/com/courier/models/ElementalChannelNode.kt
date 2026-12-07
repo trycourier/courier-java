@@ -38,8 +38,10 @@ private constructor(
     private val ref: JsonField<String>,
     private val channel: JsonField<String>,
     private val elements: JsonField<List<ElementalNodeNonChannel>>,
+    private val fontFamily: JsonField<String>,
     private val fontSize: JsonField<String>,
     private val lineHeight: JsonField<String>,
+    private val locales: JsonField<Locales>,
     private val padding: JsonField<String>,
     private val raw: JsonField<Raw>,
     private val additionalProperties: MutableMap<String, JsonValue>,
@@ -57,10 +59,14 @@ private constructor(
         @JsonProperty("elements")
         @ExcludeMissing
         elements: JsonField<List<ElementalNodeNonChannel>> = JsonMissing.of(),
+        @JsonProperty("font_family")
+        @ExcludeMissing
+        fontFamily: JsonField<String> = JsonMissing.of(),
         @JsonProperty("font_size") @ExcludeMissing fontSize: JsonField<String> = JsonMissing.of(),
         @JsonProperty("line_height")
         @ExcludeMissing
         lineHeight: JsonField<String> = JsonMissing.of(),
+        @JsonProperty("locales") @ExcludeMissing locales: JsonField<Locales> = JsonMissing.of(),
         @JsonProperty("padding") @ExcludeMissing padding: JsonField<String> = JsonMissing.of(),
         @JsonProperty("raw") @ExcludeMissing raw: JsonField<Raw> = JsonMissing.of(),
     ) : this(
@@ -70,8 +76,10 @@ private constructor(
         ref,
         channel,
         elements,
+        fontFamily,
         fontSize,
         lineHeight,
+        locales,
         padding,
         raw,
         mutableMapOf(),
@@ -123,6 +131,16 @@ private constructor(
     fun elements(): Optional<List<ElementalNodeNonChannel>> = elements.getOptional("elements")
 
     /**
+     * Email only. The CSS `font-family` stack for the rendered email, such as `Roboto, Arial,
+     * sans-serif`. Google Fonts are loaded automatically. Defaults to `Helvetica, Arial,
+     * sans-serif`.
+     *
+     * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun fontFamily(): Optional<String> = fontFamily.getOptional("font_family")
+
+    /**
      * Email only. Document-level base font size (CSS px, e.g. `16px`) for body content — text,
      * quote, list and action button labels. Heading styles (`h1`/`h2`/`h3`) and `subtext` keep
      * their preset sizes.
@@ -140,6 +158,16 @@ private constructor(
      *   server responded with an unexpected value).
      */
     fun lineHeight(): Optional<String> = lineHeight.getOptional("line_height")
+
+    /**
+     * Region specific content. See
+     * [locales docs](https://www.courier.com/docs/platform/content/elemental/locales/) for more
+     * details.
+     *
+     * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun locales(): Optional<Locales> = locales.getOptional("locales")
 
     /**
      * Email only. Document-level body padding applied once around the email body, as a CSS px
@@ -203,6 +231,13 @@ private constructor(
     fun _elements(): JsonField<List<ElementalNodeNonChannel>> = elements
 
     /**
+     * Returns the raw JSON value of [fontFamily].
+     *
+     * Unlike [fontFamily], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("font_family") @ExcludeMissing fun _fontFamily(): JsonField<String> = fontFamily
+
+    /**
      * Returns the raw JSON value of [fontSize].
      *
      * Unlike [fontSize], this method doesn't throw if the JSON field has an unexpected type.
@@ -215,6 +250,13 @@ private constructor(
      * Unlike [lineHeight], this method doesn't throw if the JSON field has an unexpected type.
      */
     @JsonProperty("line_height") @ExcludeMissing fun _lineHeight(): JsonField<String> = lineHeight
+
+    /**
+     * Returns the raw JSON value of [locales].
+     *
+     * Unlike [locales], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("locales") @ExcludeMissing fun _locales(): JsonField<Locales> = locales
 
     /**
      * Returns the raw JSON value of [padding].
@@ -257,8 +299,10 @@ private constructor(
         private var ref: JsonField<String> = JsonMissing.of()
         private var channel: JsonField<String> = JsonMissing.of()
         private var elements: JsonField<MutableList<ElementalNodeNonChannel>>? = null
+        private var fontFamily: JsonField<String> = JsonMissing.of()
         private var fontSize: JsonField<String> = JsonMissing.of()
         private var lineHeight: JsonField<String> = JsonMissing.of()
+        private var locales: JsonField<Locales> = JsonMissing.of()
         private var padding: JsonField<String> = JsonMissing.of()
         private var raw: JsonField<Raw> = JsonMissing.of()
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
@@ -271,8 +315,10 @@ private constructor(
             ref = elementalChannelNode.ref
             channel = elementalChannelNode.channel
             elements = elementalChannelNode.elements.map { it.toMutableList() }
+            fontFamily = elementalChannelNode.fontFamily
             fontSize = elementalChannelNode.fontSize
             lineHeight = elementalChannelNode.lineHeight
+            locales = elementalChannelNode.locales
             padding = elementalChannelNode.padding
             raw = elementalChannelNode.raw
             additionalProperties = elementalChannelNode.additionalProperties.toMutableMap()
@@ -444,6 +490,32 @@ private constructor(
             addElement(ElementalNodeNonChannel.ofUnionMember6(unionMember6))
 
         /**
+         * Alias for calling [addElement] with
+         * `ElementalNodeNonChannel.ofUnionMember7(unionMember7)`.
+         */
+        fun addElement(unionMember7: ElementalNodeNonChannel.UnionMember7) =
+            addElement(ElementalNodeNonChannel.ofUnionMember7(unionMember7))
+
+        /**
+         * Email only. The CSS `font-family` stack for the rendered email, such as `Roboto, Arial,
+         * sans-serif`. Google Fonts are loaded automatically. Defaults to `Helvetica, Arial,
+         * sans-serif`.
+         */
+        fun fontFamily(fontFamily: String?) = fontFamily(JsonField.ofNullable(fontFamily))
+
+        /** Alias for calling [Builder.fontFamily] with `fontFamily.orElse(null)`. */
+        fun fontFamily(fontFamily: Optional<String>) = fontFamily(fontFamily.getOrNull())
+
+        /**
+         * Sets [Builder.fontFamily] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.fontFamily] with a well-typed [String] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun fontFamily(fontFamily: JsonField<String>) = apply { this.fontFamily = fontFamily }
+
+        /**
          * Email only. Document-level base font size (CSS px, e.g. `16px`) for body content — text,
          * quote, list and action button labels. Heading styles (`h1`/`h2`/`h3`) and `subtext` keep
          * their preset sizes.
@@ -478,6 +550,24 @@ private constructor(
          * value.
          */
         fun lineHeight(lineHeight: JsonField<String>) = apply { this.lineHeight = lineHeight }
+
+        /**
+         * Region specific content. See
+         * [locales docs](https://www.courier.com/docs/platform/content/elemental/locales/) for more
+         * details.
+         */
+        fun locales(locales: Locales?) = locales(JsonField.ofNullable(locales))
+
+        /** Alias for calling [Builder.locales] with `locales.orElse(null)`. */
+        fun locales(locales: Optional<Locales>) = locales(locales.getOrNull())
+
+        /**
+         * Sets [Builder.locales] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.locales] with a well-typed [Locales] value instead. This
+         * method is primarily for setting the field to an undocumented or not yet supported value.
+         */
+        fun locales(locales: JsonField<Locales>) = apply { this.locales = locales }
 
         /**
          * Email only. Document-level body padding applied once around the email body, as a CSS px
@@ -545,8 +635,10 @@ private constructor(
                 ref,
                 channel,
                 (elements ?: JsonMissing.of()).map { it.toImmutable() },
+                fontFamily,
                 fontSize,
                 lineHeight,
+                locales,
                 padding,
                 raw,
                 additionalProperties.toMutableMap(),
@@ -574,8 +666,10 @@ private constructor(
         ref()
         channel()
         elements().ifPresent { it.forEach { it.validate() } }
+        fontFamily()
         fontSize()
         lineHeight()
+        locales().ifPresent { it.validate() }
         padding()
         raw().ifPresent { it.validate() }
         validated = true
@@ -602,8 +696,10 @@ private constructor(
             (if (ref.asKnown().isPresent) 1 else 0) +
             (if (channel.asKnown().isPresent) 1 else 0) +
             (elements.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
+            (if (fontFamily.asKnown().isPresent) 1 else 0) +
             (if (fontSize.asKnown().isPresent) 1 else 0) +
             (if (lineHeight.asKnown().isPresent) 1 else 0) +
+            (locales.asKnown().getOrNull()?.validity() ?: 0) +
             (if (padding.asKnown().isPresent) 1 else 0) +
             (raw.asKnown().getOrNull()?.validity() ?: 0)
 
@@ -730,8 +826,10 @@ private constructor(
             ref == other.ref &&
             channel == other.channel &&
             elements == other.elements &&
+            fontFamily == other.fontFamily &&
             fontSize == other.fontSize &&
             lineHeight == other.lineHeight &&
+            locales == other.locales &&
             padding == other.padding &&
             raw == other.raw &&
             additionalProperties == other.additionalProperties
@@ -745,8 +843,10 @@ private constructor(
             ref,
             channel,
             elements,
+            fontFamily,
             fontSize,
             lineHeight,
+            locales,
             padding,
             raw,
             additionalProperties,
@@ -756,5 +856,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "ElementalChannelNode{channels=$channels, if_=$if_, loop=$loop, ref=$ref, channel=$channel, elements=$elements, fontSize=$fontSize, lineHeight=$lineHeight, padding=$padding, raw=$raw, additionalProperties=$additionalProperties}"
+        "ElementalChannelNode{channels=$channels, if_=$if_, loop=$loop, ref=$ref, channel=$channel, elements=$elements, fontFamily=$fontFamily, fontSize=$fontSize, lineHeight=$lineHeight, locales=$locales, padding=$padding, raw=$raw, additionalProperties=$additionalProperties}"
 }
