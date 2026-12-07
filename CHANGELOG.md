@@ -1,5 +1,19 @@
 # Changelog
 
+## [7.5.0](https://github.com/trycourier/courier-java/compare/v7.4.3...v7.5.0) (2026-12-07)
+
+
+### Features
+
+* **api:** accept automation step conditions, Elemental text runs, typed audience values and JSON Patch values ([#219](https://github.com/trycourier/courier-java/issues/219)) ([944932b](https://github.com/trycourier/courier-java/commit/944932b557933b9b051542250f891963648148ff))
+
+
+### Bug Fixes
+
+* **agent-tools:** keep slash ids in one path segment, drop null and empty query values, refuse misplaced arguments ([#215](https://github.com/trycourier/courier-java/issues/215)) ([4d5c36c](https://github.com/trycourier/courier-java/commit/4d5c36c4e2b02d59e54dbb7afdefed9811ff9088))
+* **api:** drop `if` from ElementalMetaNode [C-23114] ([#217](https://github.com/trycourier/courier-java/issues/217)) ([09e5d76](https://github.com/trycourier/courier-java/commit/09e5d762aa5b3eabb16c883d9c5cee6846c3a977))
+* **api:** tenant template published_at is null for a never-published draft [C-23174] ([#218](https://github.com/trycourier/courier-java/issues/218)) ([d275100](https://github.com/trycourier/courier-java/commit/d27510016054ebc941e2b09926d6be65146d4783))
+
 ## [7.4.3](https://github.com/trycourier/courier-java/compare/v7.4.2...v7.4.3) (2026-12-03)
 
 
