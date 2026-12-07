@@ -67,8 +67,12 @@ interface SubscriptionService {
         list(listId, SubscriptionListParams.none(), requestOptions)
 
     /**
-     * Subscribes additional users to the list, without modifying existing subscriptions. If the
-     * list does not exist, it will be automatically created.
+     * Subscribes additional users to the list, without modifying existing subscriptions. A user who
+     * is already subscribed keeps their stored subscription preferences, and any preferences you
+     * send for them are merged into the stored ones: each notification you include is updated, and
+     * the others stay as they are. If the list does not exist, it will be automatically created.
+     * Returns 409 if the list is archived, or if a subscription keeps changing while it is being
+     * updated.
      */
     fun add(listId: String, params: SubscriptionAddParams) =
         add(listId, params, RequestOptions.none())
