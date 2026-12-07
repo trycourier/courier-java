@@ -13,7 +13,7 @@ internal class WorkspacePreferencePublishParamsTest {
     fun create() {
         WorkspacePreferencePublishParams.builder()
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .publishPreferencesRequest(
                 PublishPreferencesRequest.builder()
                     .brandId("bnd_01kx4mrd0pfzw8wt7pn7p2fzag")
@@ -29,7 +29,7 @@ internal class WorkspacePreferencePublishParamsTest {
         val params =
             WorkspacePreferencePublishParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .publishPreferencesRequest(
                     PublishPreferencesRequest.builder()
                         .brandId("bnd_01kx4mrd0pfzw8wt7pn7p2fzag")
@@ -45,7 +45,7 @@ internal class WorkspacePreferencePublishParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -64,7 +64,7 @@ internal class WorkspacePreferencePublishParamsTest {
         val params =
             WorkspacePreferencePublishParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .publishPreferencesRequest(
                     PublishPreferencesRequest.builder()
                         .brandId("bnd_01kx4mrd0pfzw8wt7pn7p2fzag")

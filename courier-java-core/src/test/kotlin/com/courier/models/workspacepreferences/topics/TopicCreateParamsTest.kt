@@ -20,7 +20,7 @@ internal class TopicCreateParamsTest {
         TopicCreateParams.builder()
             .sectionId("section_id")
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .workspacePreferenceTopicCreateRequest(
                 WorkspacePreferenceTopicCreateRequest.builder()
                     .defaultStatus(WorkspacePreferenceTopicCreateRequest.DefaultStatus.OPTED_OUT)
@@ -95,7 +95,7 @@ internal class TopicCreateParamsTest {
             TopicCreateParams.builder()
                 .sectionId("section_id")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .workspacePreferenceTopicCreateRequest(
                     WorkspacePreferenceTopicCreateRequest.builder()
                         .defaultStatus(
@@ -151,7 +151,7 @@ internal class TopicCreateParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -182,7 +182,7 @@ internal class TopicCreateParamsTest {
             TopicCreateParams.builder()
                 .sectionId("section_id")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .workspacePreferenceTopicCreateRequest(
                     WorkspacePreferenceTopicCreateRequest.builder()
                         .defaultStatus(

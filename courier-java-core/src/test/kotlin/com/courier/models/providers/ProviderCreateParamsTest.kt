@@ -13,7 +13,7 @@ internal class ProviderCreateParamsTest {
     fun create() {
         ProviderCreateParams.builder()
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .provider("sendgrid")
             .alias("alias")
             .settings(
@@ -30,7 +30,7 @@ internal class ProviderCreateParamsTest {
         val params =
             ProviderCreateParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .provider("sendgrid")
                 .alias("alias")
                 .settings(
@@ -47,7 +47,7 @@ internal class ProviderCreateParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -66,7 +66,7 @@ internal class ProviderCreateParamsTest {
         val params =
             ProviderCreateParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .provider("sendgrid")
                 .alias("alias")
                 .settings(

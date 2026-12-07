@@ -22,7 +22,7 @@ internal class TemplateCreateParamsTest {
         TemplateCreateParams.builder()
             .templateId("x")
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .journeyTemplateCreateRequest(
                 JourneyTemplateCreateRequest.builder()
                     .channel("email")
@@ -214,7 +214,7 @@ internal class TemplateCreateParamsTest {
             TemplateCreateParams.builder()
                 .templateId("x")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .journeyTemplateCreateRequest(
                     JourneyTemplateCreateRequest.builder()
                         .channel("email")
@@ -367,7 +367,7 @@ internal class TemplateCreateParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -425,7 +425,7 @@ internal class TemplateCreateParamsTest {
             TemplateCreateParams.builder()
                 .templateId("x")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .journeyTemplateCreateRequest(
                     JourneyTemplateCreateRequest.builder()
                         .channel("email")

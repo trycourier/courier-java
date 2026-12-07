@@ -14,7 +14,7 @@ internal class InvokeInvokeByTemplateParamsTest {
         InvokeInvokeByTemplateParams.builder()
             .templateId("templateId")
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .recipient("user_abc")
             .brand("brand")
             .data(
@@ -50,7 +50,7 @@ internal class InvokeInvokeByTemplateParamsTest {
             InvokeInvokeByTemplateParams.builder()
                 .templateId("templateId")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .recipient("user_abc")
                 .brand("brand")
                 .data(
@@ -72,7 +72,7 @@ internal class InvokeInvokeByTemplateParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -96,7 +96,7 @@ internal class InvokeInvokeByTemplateParamsTest {
             InvokeInvokeByTemplateParams.builder()
                 .templateId("templateId")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .recipient("user_abc")
                 .brand("brand")
                 .data(

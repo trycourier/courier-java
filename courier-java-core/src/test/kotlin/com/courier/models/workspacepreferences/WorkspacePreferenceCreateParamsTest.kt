@@ -13,7 +13,7 @@ internal class WorkspacePreferenceCreateParamsTest {
     fun create() {
         WorkspacePreferenceCreateParams.builder()
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .workspacePreferenceCreateRequest(
                 WorkspacePreferenceCreateRequest.builder()
                     .name("Account Notifications")
@@ -30,7 +30,7 @@ internal class WorkspacePreferenceCreateParamsTest {
         val params =
             WorkspacePreferenceCreateParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .workspacePreferenceCreateRequest(
                     WorkspacePreferenceCreateRequest.builder()
                         .name("Account Notifications")
@@ -47,7 +47,7 @@ internal class WorkspacePreferenceCreateParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -71,7 +71,7 @@ internal class WorkspacePreferenceCreateParamsTest {
         val params =
             WorkspacePreferenceCreateParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .workspacePreferenceCreateRequest(
                     WorkspacePreferenceCreateRequest.builder()
                         .name("Account Notifications")

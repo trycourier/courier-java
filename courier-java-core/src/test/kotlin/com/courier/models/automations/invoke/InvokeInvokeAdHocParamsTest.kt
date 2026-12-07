@@ -13,7 +13,7 @@ internal class InvokeInvokeAdHocParamsTest {
     fun create() {
         InvokeInvokeAdHocParams.builder()
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .automation(
                 InvokeInvokeAdHocParams.Automation.builder()
                     .addStep(
@@ -85,7 +85,7 @@ internal class InvokeInvokeAdHocParamsTest {
         val params =
             InvokeInvokeAdHocParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .automation(
                     InvokeInvokeAdHocParams.Automation.builder()
                         .addStep(
@@ -161,7 +161,7 @@ internal class InvokeInvokeAdHocParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -204,7 +204,7 @@ internal class InvokeInvokeAdHocParamsTest {
         val params =
             InvokeInvokeAdHocParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .automation(
                     InvokeInvokeAdHocParams.Automation.builder()
                         .addStep(

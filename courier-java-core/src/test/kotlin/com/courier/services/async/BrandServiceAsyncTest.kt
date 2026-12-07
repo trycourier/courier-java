@@ -34,7 +34,7 @@ internal class BrandServiceAsyncTest {
             brandServiceAsync.create(
                 BrandCreateParams.builder()
                     .idempotencyKey("order-ORD-456-user-123")
-                    .xIdempotencyExpiration("1785312000")
+                    .xIdempotencyExpiration("604800")
                     .name("My Brand")
                     .settings(
                         BrandSettings.builder()

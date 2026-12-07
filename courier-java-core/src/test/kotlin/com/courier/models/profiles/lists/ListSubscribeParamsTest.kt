@@ -16,7 +16,7 @@ internal class ListSubscribeParamsTest {
         ListSubscribeParams.builder()
             .userId("user_id")
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .addList(
                 SubscribeToListsRequestItem.builder()
                     .listId("example.list.id")
@@ -90,7 +90,7 @@ internal class ListSubscribeParamsTest {
             ListSubscribeParams.builder()
                 .userId("user_id")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .addList(
                     SubscribeToListsRequestItem.builder()
                         .listId("example.list.id")
@@ -154,7 +154,7 @@ internal class ListSubscribeParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -178,7 +178,7 @@ internal class ListSubscribeParamsTest {
             ListSubscribeParams.builder()
                 .userId("user_id")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .addList(
                     SubscribeToListsRequestItem.builder()
                         .listId("example.list.id")

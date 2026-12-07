@@ -44,7 +44,7 @@ internal class TemplateServiceAsyncTest {
                 TemplateCreateParams.builder()
                     .templateId("x")
                     .idempotencyKey("order-ORD-456-user-123")
-                    .xIdempotencyExpiration("1785312000")
+                    .xIdempotencyExpiration("604800")
                     .journeyTemplateCreateRequest(
                         JourneyTemplateCreateRequest.builder()
                             .channel("email")
@@ -282,7 +282,7 @@ internal class TemplateServiceAsyncTest {
                     .templateId("x")
                     .notificationId("x")
                     .idempotencyKey("order-ORD-456-user-123")
-                    .xIdempotencyExpiration("1785312000")
+                    .xIdempotencyExpiration("604800")
                     .journeyTemplatePublishRequest(
                         JourneyTemplatePublishRequest.builder().version("v321669910225").build()
                     )

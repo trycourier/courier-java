@@ -12,7 +12,7 @@ internal class BrandCreateParamsTest {
     fun create() {
         BrandCreateParams.builder()
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .name("My Brand")
             .settings(
                 BrandSettings.builder()
@@ -127,7 +127,7 @@ internal class BrandCreateParamsTest {
         val params =
             BrandCreateParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .name("My Brand")
                 .settings(
                     BrandSettings.builder()
@@ -247,7 +247,7 @@ internal class BrandCreateParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -270,7 +270,7 @@ internal class BrandCreateParamsTest {
         val params =
             BrandCreateParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .name("My Brand")
                 .settings(
                     BrandSettings.builder()

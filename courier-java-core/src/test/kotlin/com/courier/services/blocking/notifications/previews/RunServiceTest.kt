@@ -24,7 +24,7 @@ internal class RunServiceTest {
                 RunCreateParams.builder()
                     .id("id")
                     .idempotencyKey("order-ORD-456-user-123")
-                    .xIdempotencyExpiration("1785312000")
+                    .xIdempotencyExpiration("604800")
                     .createPreviewRunRequest(
                         CreatePreviewRunRequest.builder()
                             .data(

@@ -16,7 +16,7 @@ internal class PreferenceBulkUpdateParamsTest {
             .userId("user_id")
             .tenantId("tenant_id")
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .addTopic(
                 PreferenceBulkUpdateParams.Topic.builder()
                     .status(PreferenceBulkUpdateParams.Topic.Status.OPTED_IN)
@@ -68,7 +68,7 @@ internal class PreferenceBulkUpdateParamsTest {
                 .userId("user_id")
                 .tenantId("tenant_id")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .addTopic(
                     PreferenceBulkUpdateParams.Topic.builder()
                         .status(PreferenceBulkUpdateParams.Topic.Status.OPTED_IN)
@@ -94,7 +94,7 @@ internal class PreferenceBulkUpdateParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -130,7 +130,7 @@ internal class PreferenceBulkUpdateParamsTest {
                 .userId("user_id")
                 .tenantId("tenant_id")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .addTopic(
                     PreferenceBulkUpdateParams.Topic.builder()
                         .status(PreferenceBulkUpdateParams.Topic.Status.OPTED_IN)
@@ -187,7 +187,7 @@ internal class PreferenceBulkUpdateParamsTest {
                 .userId("user_id")
                 .tenantId("tenant_id")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .addTopic(
                     PreferenceBulkUpdateParams.Topic.builder()
                         .status(PreferenceBulkUpdateParams.Topic.Status.OPTED_IN)

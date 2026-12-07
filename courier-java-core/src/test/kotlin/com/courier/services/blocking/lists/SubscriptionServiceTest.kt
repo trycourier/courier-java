@@ -40,7 +40,7 @@ internal class SubscriptionServiceTest {
             SubscriptionAddParams.builder()
                 .listId("list_id")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .addRecipient(
                     PutSubscriptionsRecipient.builder()
                         .recipientId("user_abc")

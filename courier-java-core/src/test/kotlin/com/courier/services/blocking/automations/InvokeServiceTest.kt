@@ -21,7 +21,7 @@ internal class InvokeServiceTest {
             invokeService.invokeAdHoc(
                 InvokeInvokeAdHocParams.builder()
                     .idempotencyKey("order-ORD-456-user-123")
-                    .xIdempotencyExpiration("1785312000")
+                    .xIdempotencyExpiration("604800")
                     .automation(
                         InvokeInvokeAdHocParams.Automation.builder()
                             .addStep(
@@ -108,7 +108,7 @@ internal class InvokeServiceTest {
                 InvokeInvokeByTemplateParams.builder()
                     .templateId("templateId")
                     .idempotencyKey("order-ORD-456-user-123")
-                    .xIdempotencyExpiration("1785312000")
+                    .xIdempotencyExpiration("604800")
                     .recipient("user_abc")
                     .brand("brand")
                     .data(
