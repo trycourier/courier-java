@@ -26,7 +26,6 @@ internal class BroadcastPutContentParamsTest {
                             .addElement(
                                 ElementalMetaNodeWithType.builder()
                                     .addChannel("string")
-                                    .if_("if")
                                     .loop("loop")
                                     .ref("ref")
                                     .title("Spring Sale is here")
@@ -105,7 +104,6 @@ internal class BroadcastPutContentParamsTest {
                                 .addElement(
                                     ElementalMetaNodeWithType.builder()
                                         .addChannel("string")
-                                        .if_("if")
                                         .loop("loop")
                                         .ref("ref")
                                         .title("Spring Sale is here")
@@ -158,7 +156,6 @@ internal class BroadcastPutContentParamsTest {
                             .addElement(
                                 ElementalMetaNodeWithType.builder()
                                     .addChannel("string")
-                                    .if_("if")
                                     .loop("loop")
                                     .ref("ref")
                                     .title("Spring Sale is here")

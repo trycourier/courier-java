@@ -71,7 +71,6 @@ internal class NotificationServiceTest {
                                                         ElementalNodeNonChannel.UnionMember1
                                                             .builder()
                                                             .addChannel("string")
-                                                            .if_("if")
                                                             .loop("loop")
                                                             .ref("ref")
                                                             .title("Welcome!")
@@ -294,7 +293,6 @@ internal class NotificationServiceTest {
                                             .addElement(
                                                 ElementalNodeNonChannel.UnionMember1.builder()
                                                     .addChannel("string")
-                                                    .if_("if")
                                                     .loop("loop")
                                                     .ref("ref")
                                                     .title("Welcome!")
@@ -485,7 +483,6 @@ internal class NotificationServiceTest {
                                                         ElementalNodeNonChannel.UnionMember1
                                                             .builder()
                                                             .addChannel("string")
-                                                            .if_("if")
                                                             .loop("loop")
                                                             .ref("ref")
                                                             .title("Updated")

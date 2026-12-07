@@ -15,14 +15,12 @@ internal class ElementalMetaNodeTest {
         val elementalMetaNode =
             ElementalMetaNode.builder()
                 .addChannel("string")
-                .if_("if")
                 .loop("loop")
                 .ref("ref")
                 .title("title")
                 .build()
 
         assertThat(elementalMetaNode.channels().getOrNull()).containsExactly("string")
-        assertThat(elementalMetaNode.if_()).contains("if")
         assertThat(elementalMetaNode.loop()).contains("loop")
         assertThat(elementalMetaNode.ref()).contains("ref")
         assertThat(elementalMetaNode.title()).contains("title")
@@ -34,7 +32,6 @@ internal class ElementalMetaNodeTest {
         val elementalMetaNode =
             ElementalMetaNode.builder()
                 .addChannel("string")
-                .if_("if")
                 .loop("loop")
                 .ref("ref")
                 .title("title")

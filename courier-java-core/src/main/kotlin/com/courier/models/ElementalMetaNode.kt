@@ -21,13 +21,14 @@ import kotlin.jvm.optionals.getOrNull
 /**
  * The meta element contains information describing the notification that may be used by a
  * particular channel or provider. One important field is the title field which will be used as the
- * title for channels that support it.
+ * title for channels that support it. Unlike other elements, meta does not support `if`. For a
+ * conditional subject, use Handlebars in `title`, for example `{{#if
+ * data.isUrgent}}Urgent{{else}}Update{{/if}}`.
  */
 class ElementalMetaNode
 @JsonCreator(mode = JsonCreator.Mode.DISABLED)
 private constructor(
     private val channels: JsonField<List<String>>,
-    private val if_: JsonField<String>,
     private val loop: JsonField<String>,
     private val ref: JsonField<String>,
     private val title: JsonField<String>,
@@ -39,26 +40,16 @@ private constructor(
         @JsonProperty("channels")
         @ExcludeMissing
         channels: JsonField<List<String>> = JsonMissing.of(),
-        @JsonProperty("if") @ExcludeMissing if_: JsonField<String> = JsonMissing.of(),
         @JsonProperty("loop") @ExcludeMissing loop: JsonField<String> = JsonMissing.of(),
         @JsonProperty("ref") @ExcludeMissing ref: JsonField<String> = JsonMissing.of(),
         @JsonProperty("title") @ExcludeMissing title: JsonField<String> = JsonMissing.of(),
-    ) : this(channels, if_, loop, ref, title, mutableMapOf())
-
-    fun toElementalBaseNode(): ElementalBaseNode =
-        ElementalBaseNode.builder().channels(channels).if_(if_).loop(loop).ref(ref).build()
+    ) : this(channels, loop, ref, title, mutableMapOf())
 
     /**
      * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
      */
     fun channels(): Optional<List<String>> = channels.getOptional("channels")
-
-    /**
-     * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
-     *   server responded with an unexpected value).
-     */
-    fun if_(): Optional<String> = if_.getOptional("if")
 
     /**
      * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
@@ -73,7 +64,8 @@ private constructor(
     fun ref(): Optional<String> = ref.getOptional("ref")
 
     /**
-     * The title to be displayed by supported channels. For example, the email subject.
+     * The title to be displayed by supported channels. For example, the email subject. Supports
+     * Handlebars, which is how to make it conditional.
      *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -86,13 +78,6 @@ private constructor(
      * Unlike [channels], this method doesn't throw if the JSON field has an unexpected type.
      */
     @JsonProperty("channels") @ExcludeMissing fun _channels(): JsonField<List<String>> = channels
-
-    /**
-     * Returns the raw JSON value of [if_].
-     *
-     * Unlike [if_], this method doesn't throw if the JSON field has an unexpected type.
-     */
-    @JsonProperty("if") @ExcludeMissing fun _if_(): JsonField<String> = if_
 
     /**
      * Returns the raw JSON value of [loop].
@@ -137,7 +122,6 @@ private constructor(
     class Builder internal constructor() {
 
         private var channels: JsonField<MutableList<String>>? = null
-        private var if_: JsonField<String> = JsonMissing.of()
         private var loop: JsonField<String> = JsonMissing.of()
         private var ref: JsonField<String> = JsonMissing.of()
         private var title: JsonField<String> = JsonMissing.of()
@@ -146,7 +130,6 @@ private constructor(
         @JvmSynthetic
         internal fun from(elementalMetaNode: ElementalMetaNode) = apply {
             channels = elementalMetaNode.channels.map { it.toMutableList() }
-            if_ = elementalMetaNode.if_
             loop = elementalMetaNode.loop
             ref = elementalMetaNode.ref
             title = elementalMetaNode.title
@@ -181,19 +164,6 @@ private constructor(
                 }
         }
 
-        fun if_(if_: String?) = if_(JsonField.ofNullable(if_))
-
-        /** Alias for calling [Builder.if_] with `if_.orElse(null)`. */
-        fun if_(if_: Optional<String>) = if_(if_.getOrNull())
-
-        /**
-         * Sets [Builder.if_] to an arbitrary JSON value.
-         *
-         * You should usually call [Builder.if_] with a well-typed [String] value instead. This
-         * method is primarily for setting the field to an undocumented or not yet supported value.
-         */
-        fun if_(if_: JsonField<String>) = apply { this.if_ = if_ }
-
         fun loop(loop: String?) = loop(JsonField.ofNullable(loop))
 
         /** Alias for calling [Builder.loop] with `loop.orElse(null)`. */
@@ -220,7 +190,10 @@ private constructor(
          */
         fun ref(ref: JsonField<String>) = apply { this.ref = ref }
 
-        /** The title to be displayed by supported channels. For example, the email subject. */
+        /**
+         * The title to be displayed by supported channels. For example, the email subject. Supports
+         * Handlebars, which is how to make it conditional.
+         */
         fun title(title: String?) = title(JsonField.ofNullable(title))
 
         /** Alias for calling [Builder.title] with `title.orElse(null)`. */
@@ -261,7 +234,6 @@ private constructor(
         fun build(): ElementalMetaNode =
             ElementalMetaNode(
                 (channels ?: JsonMissing.of()).map { it.toImmutable() },
-                if_,
                 loop,
                 ref,
                 title,
@@ -285,7 +257,6 @@ private constructor(
         }
 
         channels()
-        if_()
         loop()
         ref()
         title()
@@ -308,7 +279,6 @@ private constructor(
     @JvmSynthetic
     internal fun validity(): Int =
         (channels.asKnown().getOrNull()?.size ?: 0) +
-            (if (if_.asKnown().isPresent) 1 else 0) +
             (if (loop.asKnown().isPresent) 1 else 0) +
             (if (ref.asKnown().isPresent) 1 else 0) +
             (if (title.asKnown().isPresent) 1 else 0)
@@ -320,7 +290,6 @@ private constructor(
 
         return other is ElementalMetaNode &&
             channels == other.channels &&
-            if_ == other.if_ &&
             loop == other.loop &&
             ref == other.ref &&
             title == other.title &&
@@ -328,11 +297,11 @@ private constructor(
     }
 
     private val hashCode: Int by lazy {
-        Objects.hash(channels, if_, loop, ref, title, additionalProperties)
+        Objects.hash(channels, loop, ref, title, additionalProperties)
     }
 
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "ElementalMetaNode{channels=$channels, if_=$if_, loop=$loop, ref=$ref, title=$title, additionalProperties=$additionalProperties}"
+        "ElementalMetaNode{channels=$channels, loop=$loop, ref=$ref, title=$title, additionalProperties=$additionalProperties}"
 }

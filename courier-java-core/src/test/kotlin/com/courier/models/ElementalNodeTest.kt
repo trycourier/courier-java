@@ -100,7 +100,6 @@ internal class ElementalNodeTest {
         val metaNodeWithType =
             ElementalMetaNodeWithType.builder()
                 .addChannel("string")
-                .if_("if")
                 .loop("loop")
                 .ref("ref")
                 .title("title")
@@ -126,7 +125,6 @@ internal class ElementalNodeTest {
             ElementalNode.ofMetaNodeWithType(
                 ElementalMetaNodeWithType.builder()
                     .addChannel("string")
-                    .if_("if")
                     .loop("loop")
                     .ref("ref")
                     .title("title")

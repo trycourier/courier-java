@@ -137,7 +137,6 @@ internal class BroadcastServiceTest {
                                     .addElement(
                                         ElementalMetaNodeWithType.builder()
                                             .addChannel("string")
-                                            .if_("if")
                                             .loop("loop")
                                             .ref("ref")
                                             .title("Spring Sale is here")
