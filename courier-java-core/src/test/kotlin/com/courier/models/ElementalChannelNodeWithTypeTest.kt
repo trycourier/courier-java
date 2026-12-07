@@ -196,7 +196,7 @@ internal class ElementalChannelNodeWithTypeTest {
                     .build()
             )
         assertThat(elementalChannelNodeWithType.type())
-            .contains(ElementalChannelNodeWithType.Type.CHANNEL)
+            .isEqualTo(ElementalChannelNodeWithType.Type.CHANNEL)
     }
 
     @Test

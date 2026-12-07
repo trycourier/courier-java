@@ -8,7 +8,6 @@ import com.courier.models.ElementalChannelNodeWithType
 import com.courier.models.ElementalNodeNonChannel
 import com.courier.models.ElementalTextContent
 import com.courier.models.ElementalTextNode
-import com.courier.models.ElementalTextNodeWithType
 import com.courier.models.Locales
 import com.courier.models.TextStyle
 import com.courier.models.notifications.NotificationContentPutRequest
@@ -147,7 +146,11 @@ internal class TemplatePutContentParamsTest {
                     NotificationContentPutRequest.builder()
                         .content(
                             NotificationContentPutRequest.Content.builder()
-                                .addElement(ElementalTextNodeWithType.builder().build())
+                                .addElement(
+                                    ElementalChannelNodeWithType.builder()
+                                        .type(ElementalChannelNodeWithType.Type.CHANNEL)
+                                        .build()
+                                )
                                 .version("2022-01-01")
                                 .build()
                         )
@@ -413,7 +416,11 @@ internal class TemplatePutContentParamsTest {
                     NotificationContentPutRequest.builder()
                         .content(
                             NotificationContentPutRequest.Content.builder()
-                                .addElement(ElementalTextNodeWithType.builder().build())
+                                .addElement(
+                                    ElementalChannelNodeWithType.builder()
+                                        .type(ElementalChannelNodeWithType.Type.CHANNEL)
+                                        .build()
+                                )
                                 .version("2022-01-01")
                                 .build()
                         )
@@ -428,7 +435,11 @@ internal class TemplatePutContentParamsTest {
                 NotificationContentPutRequest.builder()
                     .content(
                         NotificationContentPutRequest.Content.builder()
-                            .addElement(ElementalTextNodeWithType.builder().build())
+                            .addElement(
+                                ElementalChannelNodeWithType.builder()
+                                    .type(ElementalChannelNodeWithType.Type.CHANNEL)
+                                    .build()
+                            )
                             .version("2022-01-01")
                             .build()
                     )

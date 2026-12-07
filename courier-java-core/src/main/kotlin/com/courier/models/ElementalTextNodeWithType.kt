@@ -8,6 +8,7 @@ import com.courier.core.JsonField
 import com.courier.core.JsonMissing
 import com.courier.core.JsonValue
 import com.courier.core.checkKnown
+import com.courier.core.checkRequired
 import com.courier.core.toImmutable
 import com.courier.errors.CourierInvalidDataException
 import com.fasterxml.jackson.annotation.JsonAnyGetter
@@ -254,10 +255,10 @@ private constructor(
     fun underline(): Optional<String> = underline.getOptional("underline")
 
     /**
-     * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
-     *   server responded with an unexpected value).
+     * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
+     *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
      */
-    fun type(): Optional<Type> = type.getOptional("type")
+    fun type(): Type = type.getRequired("type")
 
     /**
      * Returns the raw JSON value of [channels].
@@ -407,6 +408,11 @@ private constructor(
 
         /**
          * Returns a mutable builder for constructing an instance of [ElementalTextNodeWithType].
+         *
+         * The following fields are required:
+         * ```java
+         * .type()
+         * ```
          */
         @JvmStatic fun builder() = Builder()
     }
@@ -431,7 +437,7 @@ private constructor(
         private var strikethrough: JsonField<String> = JsonMissing.of()
         private var textStyle: JsonField<TextStyle> = JsonMissing.of()
         private var underline: JsonField<String> = JsonMissing.of()
-        private var type: JsonField<Type> = JsonMissing.of()
+        private var type: JsonField<Type>? = null
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
         @JvmSynthetic
@@ -775,6 +781,13 @@ private constructor(
          * Returns an immutable instance of [ElementalTextNodeWithType].
          *
          * Further updates to this [Builder] will not mutate the returned instance.
+         *
+         * The following fields are required:
+         * ```java
+         * .type()
+         * ```
+         *
+         * @throws IllegalStateException if any required field is unset.
          */
         fun build(): ElementalTextNodeWithType =
             ElementalTextNodeWithType(
@@ -795,7 +808,7 @@ private constructor(
                 strikethrough,
                 textStyle,
                 underline,
-                type,
+                checkRequired("type", type),
                 additionalProperties.toMutableMap(),
             )
     }
@@ -832,7 +845,7 @@ private constructor(
         strikethrough()
         textStyle().ifPresent { it.validate() }
         underline()
-        type().ifPresent { it.validate() }
+        type().validate()
         validated = true
     }
 

@@ -106,8 +106,16 @@ internal class BroadcastPutContentParamsTest {
                     NotificationContentPutRequest.builder()
                         .content(
                             NotificationContentPutRequest.Content.builder()
-                                .addElement(ElementalTextNodeWithType.builder().build())
-                                .addElement(ElementalTextNodeWithType.builder().build())
+                                .addElement(
+                                    ElementalMetaNodeWithType.builder()
+                                        .type(ElementalMetaNodeWithType.Type.META)
+                                        .build()
+                                )
+                                .addElement(
+                                    ElementalTextNodeWithType.builder()
+                                        .type(ElementalTextNodeWithType.Type.TEXT)
+                                        .build()
+                                )
                                 .version("2022-01-01")
                                 .build()
                         )
@@ -290,8 +298,16 @@ internal class BroadcastPutContentParamsTest {
                     NotificationContentPutRequest.builder()
                         .content(
                             NotificationContentPutRequest.Content.builder()
-                                .addElement(ElementalTextNodeWithType.builder().build())
-                                .addElement(ElementalTextNodeWithType.builder().build())
+                                .addElement(
+                                    ElementalMetaNodeWithType.builder()
+                                        .type(ElementalMetaNodeWithType.Type.META)
+                                        .build()
+                                )
+                                .addElement(
+                                    ElementalTextNodeWithType.builder()
+                                        .type(ElementalTextNodeWithType.Type.TEXT)
+                                        .build()
+                                )
                                 .version("2022-01-01")
                                 .build()
                         )
@@ -306,8 +322,16 @@ internal class BroadcastPutContentParamsTest {
                 NotificationContentPutRequest.builder()
                     .content(
                         NotificationContentPutRequest.Content.builder()
-                            .addElement(ElementalTextNodeWithType.builder().build())
-                            .addElement(ElementalTextNodeWithType.builder().build())
+                            .addElement(
+                                ElementalMetaNodeWithType.builder()
+                                    .type(ElementalMetaNodeWithType.Type.META)
+                                    .build()
+                            )
+                            .addElement(
+                                ElementalTextNodeWithType.builder()
+                                    .type(ElementalTextNodeWithType.Type.TEXT)
+                                    .build()
+                            )
                             .version("2022-01-01")
                             .build()
                     )

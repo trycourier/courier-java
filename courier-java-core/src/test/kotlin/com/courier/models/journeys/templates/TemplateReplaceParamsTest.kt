@@ -124,7 +124,11 @@ internal class TemplateReplaceParamsTest {
                                 )
                                 .content(
                                     JourneyTemplateReplaceRequest.Notification.Content.builder()
-                                        .addElement(ElementalTextNodeWithType.builder().build())
+                                        .addElement(
+                                            ElementalTextNodeWithType.builder()
+                                                .type(ElementalTextNodeWithType.Type.TEXT)
+                                                .build()
+                                        )
                                         .version(
                                             JourneyTemplateReplaceRequest.Notification.Content
                                                 .Version
@@ -356,7 +360,11 @@ internal class TemplateReplaceParamsTest {
                                 )
                                 .content(
                                     JourneyTemplateReplaceRequest.Notification.Content.builder()
-                                        .addElement(ElementalTextNodeWithType.builder().build())
+                                        .addElement(
+                                            ElementalTextNodeWithType.builder()
+                                                .type(ElementalTextNodeWithType.Type.TEXT)
+                                                .build()
+                                        )
                                         .version(
                                             JourneyTemplateReplaceRequest.Notification.Content
                                                 .Version
@@ -392,7 +400,11 @@ internal class TemplateReplaceParamsTest {
                             )
                             .content(
                                 JourneyTemplateReplaceRequest.Notification.Content.builder()
-                                    .addElement(ElementalTextNodeWithType.builder().build())
+                                    .addElement(
+                                        ElementalTextNodeWithType.builder()
+                                            .type(ElementalTextNodeWithType.Type.TEXT)
+                                            .build()
+                                    )
                                     .version(
                                         JourneyTemplateReplaceRequest.Notification.Content.Version
                                             ._2022_01_01

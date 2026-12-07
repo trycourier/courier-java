@@ -84,7 +84,7 @@ internal class ElementalActionNodeWithTypeTest {
         assertThat(elementalActionNodeWithType.padding()).contains("padding")
         assertThat(elementalActionNodeWithType.style()).contains(ElementalActionNode.Style.BUTTON)
         assertThat(elementalActionNodeWithType.type())
-            .contains(ElementalActionNodeWithType.Type.ACTION)
+            .isEqualTo(ElementalActionNodeWithType.Type.ACTION)
     }
 
     @Test

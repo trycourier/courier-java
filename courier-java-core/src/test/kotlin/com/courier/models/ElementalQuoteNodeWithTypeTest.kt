@@ -74,7 +74,7 @@ internal class ElementalQuoteNodeWithTypeTest {
             )
         assertThat(elementalQuoteNodeWithType.textStyle()).contains(TextStyle.TEXT)
         assertThat(elementalQuoteNodeWithType.type())
-            .contains(ElementalQuoteNodeWithType.Type.QUOTE)
+            .isEqualTo(ElementalQuoteNodeWithType.Type.QUOTE)
     }
 
     @Test
