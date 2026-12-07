@@ -36,7 +36,6 @@ internal class NotificationReplaceParamsTest {
                                             .addElement(
                                                 ElementalNodeNonChannel.UnionMember1.builder()
                                                     .addChannel("string")
-                                                    .if_("if")
                                                     .loop("loop")
                                                     .ref("ref")
                                                     .title("Updated")
@@ -186,7 +185,6 @@ internal class NotificationReplaceParamsTest {
                                                 .addElement(
                                                     ElementalNodeNonChannel.UnionMember1.builder()
                                                         .addChannel("string")
-                                                        .if_("if")
                                                         .loop("loop")
                                                         .ref("ref")
                                                         .title("Updated")
@@ -298,7 +296,6 @@ internal class NotificationReplaceParamsTest {
                                             .addElement(
                                                 ElementalNodeNonChannel.UnionMember1.builder()
                                                     .addChannel("string")
-                                                    .if_("if")
                                                     .loop("loop")
                                                     .ref("ref")
                                                     .title("Updated")

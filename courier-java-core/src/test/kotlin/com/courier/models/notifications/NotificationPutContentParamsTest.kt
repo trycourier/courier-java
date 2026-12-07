@@ -33,7 +33,6 @@ internal class NotificationPutContentParamsTest {
                                     .addElement(
                                         ElementalNodeNonChannel.UnionMember1.builder()
                                             .addChannel("string")
-                                            .if_("if")
                                             .loop("loop")
                                             .ref("ref")
                                             .title("Welcome!")
@@ -131,7 +130,6 @@ internal class NotificationPutContentParamsTest {
                                         .addElement(
                                             ElementalNodeNonChannel.UnionMember1.builder()
                                                 .addChannel("string")
-                                                .if_("if")
                                                 .loop("loop")
                                                 .ref("ref")
                                                 .title("Welcome!")
@@ -208,7 +206,6 @@ internal class NotificationPutContentParamsTest {
                                     .addElement(
                                         ElementalNodeNonChannel.UnionMember1.builder()
                                             .addChannel("string")
-                                            .if_("if")
                                             .loop("loop")
                                             .ref("ref")
                                             .title("Welcome!")

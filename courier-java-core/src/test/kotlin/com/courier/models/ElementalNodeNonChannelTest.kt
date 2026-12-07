@@ -99,7 +99,6 @@ internal class ElementalNodeNonChannelTest {
         val unionMember1 =
             ElementalNodeNonChannel.UnionMember1.builder()
                 .addChannel("string")
-                .if_("if")
                 .loop("loop")
                 .ref("ref")
                 .title("title")
@@ -124,7 +123,6 @@ internal class ElementalNodeNonChannelTest {
             ElementalNodeNonChannel.ofUnionMember1(
                 ElementalNodeNonChannel.UnionMember1.builder()
                     .addChannel("string")
-                    .if_("if")
                     .loop("loop")
                     .ref("ref")
                     .title("title")

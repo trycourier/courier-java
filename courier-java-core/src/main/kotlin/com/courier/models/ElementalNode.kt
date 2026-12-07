@@ -41,7 +41,9 @@ private constructor(
     /**
      * The meta element contains information describing the notification that may be used by a
      * particular channel or provider. One important field is the title field which will be used as
-     * the title for channels that support it.
+     * the title for channels that support it. Unlike other elements, meta does not support `if`.
+     * For a conditional subject, use Handlebars in `title`, for example `{{#if
+     * data.isUrgent}}Urgent{{else}}Update{{/if}}`.
      */
     fun metaNodeWithType(): Optional<ElementalMetaNodeWithType> =
         Optional.ofNullable(metaNodeWithType)
@@ -106,7 +108,9 @@ private constructor(
     /**
      * The meta element contains information describing the notification that may be used by a
      * particular channel or provider. One important field is the title field which will be used as
-     * the title for channels that support it.
+     * the title for channels that support it. Unlike other elements, meta does not support `if`.
+     * For a conditional subject, use Handlebars in `title`, for example `{{#if
+     * data.isUrgent}}Urgent{{else}}Update{{/if}}`.
      */
     fun asMetaNodeWithType(): ElementalMetaNodeWithType =
         metaNodeWithType.getOrThrow("metaNodeWithType")
@@ -351,7 +355,9 @@ private constructor(
         /**
          * The meta element contains information describing the notification that may be used by a
          * particular channel or provider. One important field is the title field which will be used
-         * as the title for channels that support it.
+         * as the title for channels that support it. Unlike other elements, meta does not support
+         * `if`. For a conditional subject, use Handlebars in `title`, for example `{{#if
+         * data.isUrgent}}Urgent{{else}}Update{{/if}}`.
          */
         @JvmStatic
         fun ofMetaNodeWithType(metaNodeWithType: ElementalMetaNodeWithType) =
@@ -413,7 +419,9 @@ private constructor(
         /**
          * The meta element contains information describing the notification that may be used by a
          * particular channel or provider. One important field is the title field which will be used
-         * as the title for channels that support it.
+         * as the title for channels that support it. Unlike other elements, meta does not support
+         * `if`. For a conditional subject, use Handlebars in `title`, for example `{{#if
+         * data.isUrgent}}Urgent{{else}}Update{{/if}}`.
          */
         fun visitMetaNodeWithType(metaNodeWithType: ElementalMetaNodeWithType): T
 
