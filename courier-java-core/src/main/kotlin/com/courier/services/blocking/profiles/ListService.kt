@@ -99,7 +99,10 @@ interface ListService {
 
     /**
      * Subscribes a user to one or more lists, creating any list that does not yet exist. Optional
-     * preferences apply to each subscription.
+     * preferences apply to each subscription. For a list the user is already on, the stored
+     * subscription preferences are kept, and any preferences you send are merged into them: each
+     * notification you include is updated, and the others stay as they are. Returns 409 if a
+     * subscription keeps changing while it is being updated.
      */
     fun subscribe(userId: String, params: ListSubscribeParams): ListSubscribeResponse =
         subscribe(userId, params, RequestOptions.none())
