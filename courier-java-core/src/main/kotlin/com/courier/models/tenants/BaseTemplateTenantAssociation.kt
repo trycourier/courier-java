@@ -14,6 +14,8 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonProperty
 import java.util.Collections
 import java.util.Objects
+import java.util.Optional
+import kotlin.jvm.optionals.getOrNull
 
 class BaseTemplateTenantAssociation
 @JsonCreator(mode = JsonCreator.Mode.DISABLED)
@@ -54,12 +56,13 @@ private constructor(
     fun createdAt(): String = createdAt.getRequired("created_at")
 
     /**
-     * The timestamp at which the template was published
+     * The timestamp at which the template was published. Null when the template has never been
+     * published.
      *
-     * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
-     *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+     * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
      */
-    fun publishedAt(): String = publishedAt.getRequired("published_at")
+    fun publishedAt(): Optional<String> = publishedAt.getOptional("published_at")
 
     /**
      * The timestamp at which the template was last updated
@@ -71,7 +74,8 @@ private constructor(
 
     /**
      * The template's version. Listing or reading the tenant's templates returns "v0", the published
-     * version. Creating, replacing or publishing returns the version as "v" followed by an ISO 8601
+     * version. A template that has never been published returns its draft version instead.
+     * Creating, replacing or publishing returns the version as "v" followed by an ISO 8601
      * timestamp (e.g., "v2026-11-20T15:04:05.123Z").
      *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
@@ -189,8 +193,14 @@ private constructor(
          */
         fun createdAt(createdAt: JsonField<String>) = apply { this.createdAt = createdAt }
 
-        /** The timestamp at which the template was published */
-        fun publishedAt(publishedAt: String) = publishedAt(JsonField.of(publishedAt))
+        /**
+         * The timestamp at which the template was published. Null when the template has never been
+         * published.
+         */
+        fun publishedAt(publishedAt: String?) = publishedAt(JsonField.ofNullable(publishedAt))
+
+        /** Alias for calling [Builder.publishedAt] with `publishedAt.orElse(null)`. */
+        fun publishedAt(publishedAt: Optional<String>) = publishedAt(publishedAt.getOrNull())
 
         /**
          * Sets [Builder.publishedAt] to an arbitrary JSON value.
@@ -215,8 +225,9 @@ private constructor(
 
         /**
          * The template's version. Listing or reading the tenant's templates returns "v0", the
-         * published version. Creating, replacing or publishing returns the version as "v" followed
-         * by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z").
+         * published version. A template that has never been published returns its draft version
+         * instead. Creating, replacing or publishing returns the version as "v" followed by an ISO
+         * 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z").
          */
         fun version(version: String) = version(JsonField.of(version))
 
