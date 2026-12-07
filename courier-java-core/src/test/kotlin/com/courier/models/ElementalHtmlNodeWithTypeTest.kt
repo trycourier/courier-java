@@ -63,7 +63,7 @@ internal class ElementalHtmlNodeWithTypeTest {
                     )
                     .build()
             )
-        assertThat(elementalHtmlNodeWithType.type()).contains(ElementalHtmlNodeWithType.Type.HTML)
+        assertThat(elementalHtmlNodeWithType.type()).isEqualTo(ElementalHtmlNodeWithType.Type.HTML)
     }
 
     @Test

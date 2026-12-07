@@ -28,7 +28,7 @@ internal class ElementalDividerNodeWithTypeTest {
         assertThat(elementalDividerNodeWithType.ref()).contains("ref")
         assertThat(elementalDividerNodeWithType.color()).contains("color")
         assertThat(elementalDividerNodeWithType.type())
-            .contains(ElementalDividerNodeWithType.Type.DIVIDER)
+            .isEqualTo(ElementalDividerNodeWithType.Type.DIVIDER)
     }
 
     @Test

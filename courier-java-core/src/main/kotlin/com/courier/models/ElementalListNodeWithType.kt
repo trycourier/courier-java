@@ -191,10 +191,10 @@ private constructor(
     fun padding(): Optional<String> = padding.getOptional("padding")
 
     /**
-     * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
-     *   server responded with an unexpected value).
+     * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
+     *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
      */
-    fun type(): Optional<Type> = type.getOptional("type")
+    fun type(): Type = type.getRequired("type")
 
     /**
      * Returns the raw JSON value of [channels].
@@ -312,6 +312,7 @@ private constructor(
          * ```java
          * .elements()
          * .listType()
+         * .type()
          * ```
          */
         @JvmStatic fun builder() = Builder()
@@ -332,7 +333,7 @@ private constructor(
         private var lineHeight: JsonField<String> = JsonMissing.of()
         private var locales: JsonField<Locales> = JsonMissing.of()
         private var padding: JsonField<String> = JsonMissing.of()
-        private var type: JsonField<Type> = JsonMissing.of()
+        private var type: JsonField<Type>? = null
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
         @JvmSynthetic
@@ -590,6 +591,7 @@ private constructor(
          * ```java
          * .elements()
          * .listType()
+         * .type()
          * ```
          *
          * @throws IllegalStateException if any required field is unset.
@@ -608,7 +610,7 @@ private constructor(
                 lineHeight,
                 locales,
                 padding,
-                type,
+                checkRequired("type", type),
                 additionalProperties.toMutableMap(),
             )
     }
@@ -640,7 +642,7 @@ private constructor(
         lineHeight()
         locales().ifPresent { it.validate() }
         padding()
-        type().ifPresent { it.validate() }
+        type().validate()
         validated = true
     }
 

@@ -9,7 +9,6 @@ import com.courier.models.ElementalContent
 import com.courier.models.ElementalNodeNonChannel
 import com.courier.models.ElementalTextContent
 import com.courier.models.ElementalTextNode
-import com.courier.models.ElementalTextNodeWithType
 import com.courier.models.Locales
 import com.courier.models.MessageChannels
 import com.courier.models.MessageProviders
@@ -220,7 +219,11 @@ internal class TemplateReplaceParamsTest {
                             TenantTemplateInput.builder()
                                 .content(
                                     ElementalContent.builder()
-                                        .addElement(ElementalTextNodeWithType.builder().build())
+                                        .addElement(
+                                            ElementalChannelNodeWithType.builder()
+                                                .type(ElementalChannelNodeWithType.Type.CHANNEL)
+                                                .build()
+                                        )
                                         .version("2022-01-01")
                                         .build()
                                 )
@@ -626,7 +629,11 @@ internal class TemplateReplaceParamsTest {
                             TenantTemplateInput.builder()
                                 .content(
                                     ElementalContent.builder()
-                                        .addElement(ElementalTextNodeWithType.builder().build())
+                                        .addElement(
+                                            ElementalChannelNodeWithType.builder()
+                                                .type(ElementalChannelNodeWithType.Type.CHANNEL)
+                                                .build()
+                                        )
                                         .version("2022-01-01")
                                         .build()
                                 )
@@ -645,7 +652,11 @@ internal class TemplateReplaceParamsTest {
                         TenantTemplateInput.builder()
                             .content(
                                 ElementalContent.builder()
-                                    .addElement(ElementalTextNodeWithType.builder().build())
+                                    .addElement(
+                                        ElementalChannelNodeWithType.builder()
+                                            .type(ElementalChannelNodeWithType.Type.CHANNEL)
+                                            .build()
+                                    )
                                     .version("2022-01-01")
                                     .build()
                             )

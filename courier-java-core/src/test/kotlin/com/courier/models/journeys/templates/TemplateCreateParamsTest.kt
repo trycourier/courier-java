@@ -9,7 +9,6 @@ import com.courier.models.ElementalChannelNodeWithType
 import com.courier.models.ElementalNodeNonChannel
 import com.courier.models.ElementalTextContent
 import com.courier.models.ElementalTextNode
-import com.courier.models.ElementalTextNodeWithType
 import com.courier.models.Locales
 import com.courier.models.TextStyle
 import com.courier.models.journeys.JourneyTemplateCreateRequest
@@ -179,7 +178,11 @@ internal class TemplateCreateParamsTest {
                                 )
                                 .content(
                                     JourneyTemplateCreateRequest.Notification.Content.builder()
-                                        .addElement(ElementalTextNodeWithType.builder().build())
+                                        .addElement(
+                                            ElementalChannelNodeWithType.builder()
+                                                .type(ElementalChannelNodeWithType.Type.CHANNEL)
+                                                .build()
+                                        )
                                         .version(
                                             JourneyTemplateCreateRequest.Notification.Content
                                                 .Version
@@ -386,7 +389,11 @@ internal class TemplateCreateParamsTest {
                                 )
                                 .content(
                                     JourneyTemplateCreateRequest.Notification.Content.builder()
-                                        .addElement(ElementalTextNodeWithType.builder().build())
+                                        .addElement(
+                                            ElementalChannelNodeWithType.builder()
+                                                .type(ElementalChannelNodeWithType.Type.CHANNEL)
+                                                .build()
+                                        )
                                         .version(
                                             JourneyTemplateCreateRequest.Notification.Content
                                                 .Version
@@ -722,7 +729,11 @@ internal class TemplateCreateParamsTest {
                                 )
                                 .content(
                                     JourneyTemplateCreateRequest.Notification.Content.builder()
-                                        .addElement(ElementalTextNodeWithType.builder().build())
+                                        .addElement(
+                                            ElementalChannelNodeWithType.builder()
+                                                .type(ElementalChannelNodeWithType.Type.CHANNEL)
+                                                .build()
+                                        )
                                         .version(
                                             JourneyTemplateCreateRequest.Notification.Content
                                                 .Version
@@ -758,7 +769,11 @@ internal class TemplateCreateParamsTest {
                             )
                             .content(
                                 JourneyTemplateCreateRequest.Notification.Content.builder()
-                                    .addElement(ElementalTextNodeWithType.builder().build())
+                                    .addElement(
+                                        ElementalChannelNodeWithType.builder()
+                                            .type(ElementalChannelNodeWithType.Type.CHANNEL)
+                                            .build()
+                                    )
                                     .version(
                                         JourneyTemplateCreateRequest.Notification.Content.Version
                                             ._2022_01_01

@@ -42,7 +42,7 @@ internal class ElementalImageNodeWithTypeTest {
         assertThat(elementalImageNodeWithType.padding()).contains("padding")
         assertThat(elementalImageNodeWithType.width()).contains("width")
         assertThat(elementalImageNodeWithType.type())
-            .contains(ElementalImageNodeWithType.Type.IMAGE)
+            .isEqualTo(ElementalImageNodeWithType.Type.IMAGE)
     }
 
     @Test

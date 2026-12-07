@@ -103,10 +103,10 @@ private constructor(
     fun locales(): Optional<Locales> = locales.getOptional("locales")
 
     /**
-     * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
-     *   server responded with an unexpected value).
+     * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
+     *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
      */
-    fun type(): Optional<Type> = type.getOptional("type")
+    fun type(): Type = type.getRequired("type")
 
     /**
      * Returns the raw JSON value of [channels].
@@ -177,6 +177,7 @@ private constructor(
          * The following fields are required:
          * ```java
          * .content()
+         * .type()
          * ```
          */
         @JvmStatic fun builder() = Builder()
@@ -191,7 +192,7 @@ private constructor(
         private var ref: JsonField<String> = JsonMissing.of()
         private var content: JsonField<String>? = null
         private var locales: JsonField<Locales> = JsonMissing.of()
-        private var type: JsonField<Type> = JsonMissing.of()
+        private var type: JsonField<Type>? = null
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
         @JvmSynthetic
@@ -339,6 +340,7 @@ private constructor(
          * The following fields are required:
          * ```java
          * .content()
+         * .type()
          * ```
          *
          * @throws IllegalStateException if any required field is unset.
@@ -351,7 +353,7 @@ private constructor(
                 ref,
                 checkRequired("content", content),
                 locales,
-                type,
+                checkRequired("type", type),
                 additionalProperties.toMutableMap(),
             )
     }
@@ -377,7 +379,7 @@ private constructor(
         ref()
         content()
         locales().ifPresent { it.validate() }
-        type().ifPresent { it.validate() }
+        type().validate()
         validated = true
     }
 

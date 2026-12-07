@@ -8,6 +8,7 @@ import com.courier.core.JsonField
 import com.courier.core.JsonMissing
 import com.courier.core.JsonValue
 import com.courier.core.checkKnown
+import com.courier.core.checkRequired
 import com.courier.core.toImmutable
 import com.courier.errors.CourierInvalidDataException
 import com.fasterxml.jackson.annotation.JsonAnyGetter
@@ -79,10 +80,10 @@ private constructor(
     fun title(): Optional<String> = title.getOptional("title")
 
     /**
-     * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
-     *   server responded with an unexpected value).
+     * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
+     *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
      */
-    fun type(): Optional<Type> = type.getOptional("type")
+    fun type(): Type = type.getRequired("type")
 
     /**
      * Returns the raw JSON value of [channels].
@@ -135,6 +136,11 @@ private constructor(
 
         /**
          * Returns a mutable builder for constructing an instance of [ElementalMetaNodeWithType].
+         *
+         * The following fields are required:
+         * ```java
+         * .type()
+         * ```
          */
         @JvmStatic fun builder() = Builder()
     }
@@ -146,7 +152,7 @@ private constructor(
         private var loop: JsonField<String> = JsonMissing.of()
         private var ref: JsonField<String> = JsonMissing.of()
         private var title: JsonField<String> = JsonMissing.of()
-        private var type: JsonField<Type> = JsonMissing.of()
+        private var type: JsonField<Type>? = null
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
         @JvmSynthetic
@@ -263,6 +269,13 @@ private constructor(
          * Returns an immutable instance of [ElementalMetaNodeWithType].
          *
          * Further updates to this [Builder] will not mutate the returned instance.
+         *
+         * The following fields are required:
+         * ```java
+         * .type()
+         * ```
+         *
+         * @throws IllegalStateException if any required field is unset.
          */
         fun build(): ElementalMetaNodeWithType =
             ElementalMetaNodeWithType(
@@ -270,7 +283,7 @@ private constructor(
                 loop,
                 ref,
                 title,
-                type,
+                checkRequired("type", type),
                 additionalProperties.toMutableMap(),
             )
     }
@@ -294,7 +307,7 @@ private constructor(
         loop()
         ref()
         title()
-        type().ifPresent { it.validate() }
+        type().validate()
         validated = true
     }
 

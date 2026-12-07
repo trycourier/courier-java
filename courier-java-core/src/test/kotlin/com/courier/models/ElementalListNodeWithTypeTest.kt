@@ -143,7 +143,7 @@ internal class ElementalListNodeWithTypeTest {
                     .build()
             )
         assertThat(elementalListNodeWithType.padding()).contains("padding")
-        assertThat(elementalListNodeWithType.type()).contains(ElementalListNodeWithType.Type.LIST)
+        assertThat(elementalListNodeWithType.type()).isEqualTo(ElementalListNodeWithType.Type.LIST)
     }
 
     @Test

@@ -25,7 +25,7 @@ internal class ElementalMetaNodeWithTypeTest {
         assertThat(elementalMetaNodeWithType.loop()).contains("loop")
         assertThat(elementalMetaNodeWithType.ref()).contains("ref")
         assertThat(elementalMetaNodeWithType.title()).contains("title")
-        assertThat(elementalMetaNodeWithType.type()).contains(ElementalMetaNodeWithType.Type.META)
+        assertThat(elementalMetaNodeWithType.type()).isEqualTo(ElementalMetaNodeWithType.Type.META)
     }
 
     @Test

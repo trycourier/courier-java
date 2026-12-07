@@ -120,7 +120,7 @@ internal class ElementalTextNodeWithTypeTest {
         assertThat(elementalTextNodeWithType.strikethrough()).contains("strikethrough")
         assertThat(elementalTextNodeWithType.textStyle()).contains(TextStyle.TEXT)
         assertThat(elementalTextNodeWithType.underline()).contains("underline")
-        assertThat(elementalTextNodeWithType.type()).contains(ElementalTextNodeWithType.Type.TEXT)
+        assertThat(elementalTextNodeWithType.type()).isEqualTo(ElementalTextNodeWithType.Type.TEXT)
     }
 
     @Test
