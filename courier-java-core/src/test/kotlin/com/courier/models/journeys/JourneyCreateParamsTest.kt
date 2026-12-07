@@ -13,7 +13,7 @@ internal class JourneyCreateParamsTest {
     fun create() {
         JourneyCreateParams.builder()
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .createJourneyRequest(
                 CreateJourneyRequest.builder()
                     .name("Welcome Journey")
@@ -132,7 +132,7 @@ internal class JourneyCreateParamsTest {
         val params =
             JourneyCreateParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .createJourneyRequest(
                     CreateJourneyRequest.builder()
                         .name("Welcome Journey")
@@ -253,7 +253,7 @@ internal class JourneyCreateParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -302,7 +302,7 @@ internal class JourneyCreateParamsTest {
         val params =
             JourneyCreateParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .createJourneyRequest(
                     CreateJourneyRequest.builder()
                         .name("Welcome Journey")

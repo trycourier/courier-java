@@ -12,7 +12,7 @@ internal class JourneyCancelParamsTest {
     fun create() {
         JourneyCancelParams.builder()
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .cancelJourneyRequest(
                 CancelJourneyRequest.ByCancelationToken.builder()
                     .cancelationToken("order-1234")
@@ -26,7 +26,7 @@ internal class JourneyCancelParamsTest {
         val params =
             JourneyCancelParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .cancelJourneyRequest(
                     CancelJourneyRequest.ByCancelationToken.builder()
                         .cancelationToken("order-1234")
@@ -40,7 +40,7 @@ internal class JourneyCancelParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -66,7 +66,7 @@ internal class JourneyCancelParamsTest {
         val params =
             JourneyCancelParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .cancelJourneyRequest(
                     CancelJourneyRequest.ByCancelationToken.builder()
                         .cancelationToken("order-1234")

@@ -16,7 +16,7 @@ internal class TemplatePublishParamsTest {
             .templateId("x")
             .notificationId("x")
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .journeyTemplatePublishRequest(
                 JourneyTemplatePublishRequest.builder().version("v321669910225").build()
             )
@@ -40,7 +40,7 @@ internal class TemplatePublishParamsTest {
                 .templateId("x")
                 .notificationId("x")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .journeyTemplatePublishRequest(
                     JourneyTemplatePublishRequest.builder().version("v321669910225").build()
                 )
@@ -52,7 +52,7 @@ internal class TemplatePublishParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -73,7 +73,7 @@ internal class TemplatePublishParamsTest {
                 .templateId("x")
                 .notificationId("x")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .journeyTemplatePublishRequest(
                     JourneyTemplatePublishRequest.builder().version("v321669910225").build()
                 )

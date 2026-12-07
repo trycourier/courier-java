@@ -39,7 +39,7 @@ internal class JourneyServiceAsyncTest {
             journeyServiceAsync.create(
                 JourneyCreateParams.builder()
                     .idempotencyKey("order-ORD-456-user-123")
-                    .xIdempotencyExpiration("1785312000")
+                    .xIdempotencyExpiration("604800")
                     .createJourneyRequest(
                         CreateJourneyRequest.builder()
                             .name("Welcome Journey")
@@ -217,7 +217,7 @@ internal class JourneyServiceAsyncTest {
             journeyServiceAsync.cancel(
                 JourneyCancelParams.builder()
                     .idempotencyKey("order-ORD-456-user-123")
-                    .xIdempotencyExpiration("1785312000")
+                    .xIdempotencyExpiration("604800")
                     .cancelJourneyRequest(
                         CancelJourneyRequest.ByCancelationToken.builder()
                             .cancelationToken("order-1234")
@@ -241,7 +241,7 @@ internal class JourneyServiceAsyncTest {
                 JourneyInvokeParams.builder()
                     .templateId("templateId")
                     .idempotencyKey("order-ORD-456-user-123")
-                    .xIdempotencyExpiration("1785312000")
+                    .xIdempotencyExpiration("604800")
                     .journeysInvokeRequest(
                         JourneysInvokeRequest.builder()
                             .data(
@@ -288,7 +288,7 @@ internal class JourneyServiceAsyncTest {
                 JourneyPublishParams.builder()
                     .templateId("x")
                     .idempotencyKey("order-ORD-456-user-123")
-                    .xIdempotencyExpiration("1785312000")
+                    .xIdempotencyExpiration("604800")
                     .journeyPublishRequest(
                         JourneyPublishRequest.builder().version("v321669910225").build()
                     )

@@ -14,7 +14,7 @@ internal class ProfileCreateParamsTest {
         ProfileCreateParams.builder()
             .userId("user_id")
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .profile(
                 ProfileCreateParams.Profile.builder()
                     .putAdditionalProperty("email", JsonValue.from("bar"))
@@ -48,7 +48,7 @@ internal class ProfileCreateParamsTest {
             ProfileCreateParams.builder()
                 .userId("user_id")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .profile(
                     ProfileCreateParams.Profile.builder()
                         .putAdditionalProperty("email", JsonValue.from("bar"))
@@ -63,7 +63,7 @@ internal class ProfileCreateParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -92,7 +92,7 @@ internal class ProfileCreateParamsTest {
             ProfileCreateParams.builder()
                 .userId("user_id")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .profile(
                     ProfileCreateParams.Profile.builder()
                         .putAdditionalProperty("email", JsonValue.from("bar"))

@@ -16,7 +16,7 @@ internal class RoutingStrategyCreateParamsTest {
     fun create() {
         RoutingStrategyCreateParams.builder()
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .routingStrategyCreateRequest(
                 RoutingStrategyCreateRequest.builder()
                     .name("Email via SendGrid")
@@ -92,7 +92,7 @@ internal class RoutingStrategyCreateParamsTest {
         val params =
             RoutingStrategyCreateParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .routingStrategyCreateRequest(
                     RoutingStrategyCreateRequest.builder()
                         .name("Email via SendGrid")
@@ -168,7 +168,7 @@ internal class RoutingStrategyCreateParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -200,7 +200,7 @@ internal class RoutingStrategyCreateParamsTest {
         val params =
             RoutingStrategyCreateParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .routingStrategyCreateRequest(
                     RoutingStrategyCreateRequest.builder()
                         .name("Email via SendGrid")

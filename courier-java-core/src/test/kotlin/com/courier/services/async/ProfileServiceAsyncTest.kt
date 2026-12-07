@@ -23,7 +23,7 @@ internal class ProfileServiceAsyncTest {
                 ProfileCreateParams.builder()
                     .userId("user_id")
                     .idempotencyKey("order-ORD-456-user-123")
-                    .xIdempotencyExpiration("1785312000")
+                    .xIdempotencyExpiration("604800")
                     .profile(
                         ProfileCreateParams.Profile.builder()
                             .putAdditionalProperty("email", JsonValue.from("bar"))

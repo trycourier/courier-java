@@ -26,7 +26,7 @@ internal class WorkspacePreferenceServiceTest {
             workspacePreferenceService.create(
                 WorkspacePreferenceCreateParams.builder()
                     .idempotencyKey("order-ORD-456-user-123")
-                    .xIdempotencyExpiration("1785312000")
+                    .xIdempotencyExpiration("604800")
                     .workspacePreferenceCreateRequest(
                         WorkspacePreferenceCreateRequest.builder()
                             .name("Account Notifications")
@@ -102,7 +102,7 @@ internal class WorkspacePreferenceServiceTest {
             workspacePreferenceService.publish(
                 WorkspacePreferencePublishParams.builder()
                     .idempotencyKey("order-ORD-456-user-123")
-                    .xIdempotencyExpiration("1785312000")
+                    .xIdempotencyExpiration("604800")
                     .publishPreferencesRequest(
                         PublishPreferencesRequest.builder()
                             .brandId("bnd_01kx4mrd0pfzw8wt7pn7p2fzag")

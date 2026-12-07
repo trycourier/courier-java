@@ -49,7 +49,7 @@ internal class NotificationServiceTest {
             notificationService.create(
                 NotificationCreateParams.builder()
                     .idempotencyKey("order-ORD-456-user-123")
-                    .xIdempotencyExpiration("1785312000")
+                    .xIdempotencyExpiration("604800")
                     .notificationTemplateCreateRequest(
                         NotificationTemplateCreateRequest.builder()
                             .notification(
@@ -322,7 +322,7 @@ internal class NotificationServiceTest {
             NotificationPublishParams.builder()
                 .id("id")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .notificationTemplatePublishRequest(
                     NotificationTemplatePublishRequest.builder().version("v321669910225").build()
                 )

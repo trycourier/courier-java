@@ -1019,7 +1019,7 @@ private constructor(
 
         /**
          * ISO 8601 duration. Quiet window that releases the batch when it elapses with no new
-         * contributing events. Must be less than `max_wait_period`.
+         * contributing events. Can't be longer than `max_wait_period`.
          *
          * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -1244,7 +1244,7 @@ private constructor(
 
             /**
              * ISO 8601 duration. Quiet window that releases the batch when it elapses with no new
-             * contributing events. Must be less than `max_wait_period`.
+             * contributing events. Can't be longer than `max_wait_period`.
              */
             fun waitPeriod(waitPeriod: String) = waitPeriod(JsonField.of(waitPeriod))
 

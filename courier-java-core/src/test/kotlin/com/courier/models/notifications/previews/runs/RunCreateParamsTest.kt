@@ -14,7 +14,7 @@ internal class RunCreateParamsTest {
         RunCreateParams.builder()
             .id("id")
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .createPreviewRunRequest(
                 CreatePreviewRunRequest.builder()
                     .data(
@@ -51,7 +51,7 @@ internal class RunCreateParamsTest {
             RunCreateParams.builder()
                 .id("id")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .createPreviewRunRequest(
                     CreatePreviewRunRequest.builder()
                         .data(
@@ -74,7 +74,7 @@ internal class RunCreateParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -98,7 +98,7 @@ internal class RunCreateParamsTest {
             RunCreateParams.builder()
                 .id("id")
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .createPreviewRunRequest(
                     CreatePreviewRunRequest.builder()
                         .data(

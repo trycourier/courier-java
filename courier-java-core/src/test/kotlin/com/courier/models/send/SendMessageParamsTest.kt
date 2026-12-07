@@ -19,7 +19,7 @@ internal class SendMessageParamsTest {
     fun create() {
         SendMessageParams.builder()
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .message(
                 SendMessageParams.Message.builder()
                     .brandId("brand_id")
@@ -221,7 +221,7 @@ internal class SendMessageParamsTest {
         val params =
             SendMessageParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .message(
                     SendMessageParams.Message.builder()
                         .brandId("brand_id")
@@ -431,7 +431,7 @@ internal class SendMessageParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -451,7 +451,7 @@ internal class SendMessageParamsTest {
         val params =
             SendMessageParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .message(
                     SendMessageParams.Message.builder()
                         .brandId("brand_id")

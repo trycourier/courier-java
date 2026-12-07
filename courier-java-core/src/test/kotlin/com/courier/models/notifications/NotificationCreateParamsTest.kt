@@ -20,7 +20,7 @@ internal class NotificationCreateParamsTest {
     fun create() {
         NotificationCreateParams.builder()
             .idempotencyKey("order-ORD-456-user-123")
-            .xIdempotencyExpiration("1785312000")
+            .xIdempotencyExpiration("604800")
             .notificationTemplateCreateRequest(
                 NotificationTemplateCreateRequest.builder()
                     .notification(
@@ -186,7 +186,7 @@ internal class NotificationCreateParamsTest {
         val params =
             NotificationCreateParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .notificationTemplateCreateRequest(
                     NotificationTemplateCreateRequest.builder()
                         .notification(
@@ -361,7 +361,7 @@ internal class NotificationCreateParamsTest {
             .isEqualTo(
                 Headers.builder()
                     .put("Idempotency-Key", "order-ORD-456-user-123")
-                    .put("x-idempotency-expiration", "1785312000")
+                    .put("x-idempotency-expiration", "604800")
                     .build()
             )
     }
@@ -418,7 +418,7 @@ internal class NotificationCreateParamsTest {
         val params =
             NotificationCreateParams.builder()
                 .idempotencyKey("order-ORD-456-user-123")
-                .xIdempotencyExpiration("1785312000")
+                .xIdempotencyExpiration("604800")
                 .notificationTemplateCreateRequest(
                     NotificationTemplateCreateRequest.builder()
                         .notification(
