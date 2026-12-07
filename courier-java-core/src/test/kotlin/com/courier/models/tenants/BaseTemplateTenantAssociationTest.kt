@@ -22,7 +22,7 @@ internal class BaseTemplateTenantAssociationTest {
 
         assertThat(baseTemplateTenantAssociation.id()).isEqualTo("id")
         assertThat(baseTemplateTenantAssociation.createdAt()).isEqualTo("created_at")
-        assertThat(baseTemplateTenantAssociation.publishedAt()).isEqualTo("published_at")
+        assertThat(baseTemplateTenantAssociation.publishedAt()).contains("published_at")
         assertThat(baseTemplateTenantAssociation.updatedAt()).isEqualTo("updated_at")
         assertThat(baseTemplateTenantAssociation.version()).isEqualTo("version")
     }
