@@ -24,6 +24,24 @@ internal class ElementalContentTest {
                         .bold("bold")
                         .color("color")
                         .content("content")
+                        .addElement(
+                            ElementalTextContent.builder()
+                                .type(ElementalTextContent.Type.STRING)
+                                .altText("alt_text")
+                                .bold(true)
+                                .color("color")
+                                .content("content")
+                                .disableTracking(true)
+                                .fontSize("font_size")
+                                .highlight("highlight")
+                                .href("href")
+                                .italic(true)
+                                .src("src")
+                                .strikethrough(true)
+                                .underline(true)
+                                .width("width")
+                                .build()
+                        )
                         .fontSize("font_size")
                         .format(ElementalTextNode.Format.MARKDOWN)
                         .italic("italic")
@@ -32,7 +50,16 @@ internal class ElementalContentTest {
                             Locales.builder()
                                 .putAdditionalProperty(
                                     "foo",
-                                    JsonValue.from(mapOf("content" to "content")),
+                                    JsonValue.from(
+                                        mapOf(
+                                            "content" to "content",
+                                            "elements" to listOf(mapOf("foo" to "bar")),
+                                            "href" to "href",
+                                            "raw" to mapOf("foo" to "bar"),
+                                            "src" to "src",
+                                            "title" to "title",
+                                        )
+                                    ),
                                 )
                                 .build()
                         )
@@ -58,6 +85,24 @@ internal class ElementalContentTest {
                         .bold("bold")
                         .color("color")
                         .content("content")
+                        .addElement(
+                            ElementalTextContent.builder()
+                                .type(ElementalTextContent.Type.STRING)
+                                .altText("alt_text")
+                                .bold(true)
+                                .color("color")
+                                .content("content")
+                                .disableTracking(true)
+                                .fontSize("font_size")
+                                .highlight("highlight")
+                                .href("href")
+                                .italic(true)
+                                .src("src")
+                                .strikethrough(true)
+                                .underline(true)
+                                .width("width")
+                                .build()
+                        )
                         .fontSize("font_size")
                         .format(ElementalTextNode.Format.MARKDOWN)
                         .italic("italic")
@@ -66,7 +111,16 @@ internal class ElementalContentTest {
                             Locales.builder()
                                 .putAdditionalProperty(
                                     "foo",
-                                    JsonValue.from(mapOf("content" to "content")),
+                                    JsonValue.from(
+                                        mapOf(
+                                            "content" to "content",
+                                            "elements" to listOf(mapOf("foo" to "bar")),
+                                            "href" to "href",
+                                            "raw" to mapOf("foo" to "bar"),
+                                            "src" to "src",
+                                            "title" to "title",
+                                        )
+                                    ),
                                 )
                                 .build()
                         )
@@ -96,6 +150,24 @@ internal class ElementalContentTest {
                         .bold("bold")
                         .color("color")
                         .content("content")
+                        .addElement(
+                            ElementalTextContent.builder()
+                                .type(ElementalTextContent.Type.STRING)
+                                .altText("alt_text")
+                                .bold(true)
+                                .color("color")
+                                .content("content")
+                                .disableTracking(true)
+                                .fontSize("font_size")
+                                .highlight("highlight")
+                                .href("href")
+                                .italic(true)
+                                .src("src")
+                                .strikethrough(true)
+                                .underline(true)
+                                .width("width")
+                                .build()
+                        )
                         .fontSize("font_size")
                         .format(ElementalTextNode.Format.MARKDOWN)
                         .italic("italic")
@@ -104,7 +176,16 @@ internal class ElementalContentTest {
                             Locales.builder()
                                 .putAdditionalProperty(
                                     "foo",
-                                    JsonValue.from(mapOf("content" to "content")),
+                                    JsonValue.from(
+                                        mapOf(
+                                            "content" to "content",
+                                            "elements" to listOf(mapOf("foo" to "bar")),
+                                            "href" to "href",
+                                            "raw" to mapOf("foo" to "bar"),
+                                            "src" to "src",
+                                            "title" to "title",
+                                        )
+                                    ),
                                 )
                                 .build()
                         )

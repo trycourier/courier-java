@@ -15,6 +15,7 @@ import com.courier.models.ElementalChannelNodeWithType
 import com.courier.models.ElementalDividerNodeWithType
 import com.courier.models.ElementalHtmlNodeWithType
 import com.courier.models.ElementalImageNodeWithType
+import com.courier.models.ElementalListNodeWithType
 import com.courier.models.ElementalMetaNodeWithType
 import com.courier.models.ElementalNode
 import com.courier.models.ElementalQuoteNodeWithType
@@ -189,6 +190,12 @@ private constructor(
          */
         fun addElement(quoteNodeWithType: ElementalQuoteNodeWithType) =
             addElement(ElementalNode.ofQuoteNodeWithType(quoteNodeWithType))
+
+        /**
+         * Alias for calling [addElement] with `ElementalNode.ofListNodeWithType(listNodeWithType)`.
+         */
+        fun addElement(listNodeWithType: ElementalListNodeWithType) =
+            addElement(ElementalNode.ofListNodeWithType(listNodeWithType))
 
         /**
          * Alias for calling [addElement] with `ElementalNode.ofHtmlNodeWithType(htmlNodeWithType)`.

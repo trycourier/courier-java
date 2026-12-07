@@ -33,6 +33,8 @@ internal class InvokeServiceAsyncTest {
                                             .DELAY
                                     )
                                     .duration("duration")
+                                    .if_("if")
+                                    .ref("ref")
                                     .until("20240408T080910.123")
                                     .build()
                             )
@@ -51,6 +53,16 @@ internal class InvokeServiceAsyncTest {
                                             .putAdditionalProperty("foo", JsonValue.from("bar"))
                                             .build()
                                     )
+                                    .idempotencyExpiry("idempotency_expiry")
+                                    .idempotencyKey("idempotency_key")
+                                    .if_("if")
+                                    .override(
+                                        InvokeInvokeAdHocParams.Automation.Step.AutomationSendStep
+                                            .Override
+                                            .builder()
+                                            .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                            .build()
+                                    )
                                     .profile(
                                         InvokeInvokeAdHocParams.Automation.Step.AutomationSendStep
                                             .Profile
@@ -59,6 +71,7 @@ internal class InvokeServiceAsyncTest {
                                             .build()
                                     )
                                     .recipient("recipient")
+                                    .ref("ref")
                                     .template("64TP5HKPFTM8VTK1Y75SJDQX9JK0")
                                     .build()
                             )

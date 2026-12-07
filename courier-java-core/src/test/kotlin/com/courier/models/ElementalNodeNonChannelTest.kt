@@ -26,13 +26,43 @@ internal class ElementalNodeNonChannelTest {
                 .bold("bold")
                 .color("color")
                 .content("content")
+                .addElement(
+                    ElementalTextContent.builder()
+                        .type(ElementalTextContent.Type.STRING)
+                        .altText("alt_text")
+                        .bold(true)
+                        .color("color")
+                        .content("content")
+                        .disableTracking(true)
+                        .fontSize("font_size")
+                        .highlight("highlight")
+                        .href("href")
+                        .italic(true)
+                        .src("src")
+                        .strikethrough(true)
+                        .underline(true)
+                        .width("width")
+                        .build()
+                )
                 .fontSize("font_size")
                 .format(ElementalTextNode.Format.MARKDOWN)
                 .italic("italic")
                 .lineHeight("line_height")
                 .locales(
                     Locales.builder()
-                        .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
                         .build()
                 )
                 .strikethrough("strikethrough")
@@ -50,6 +80,7 @@ internal class ElementalNodeNonChannelTest {
         assertThat(elementalNodeNonChannel.unionMember4()).isEmpty
         assertThat(elementalNodeNonChannel.unionMember5()).isEmpty
         assertThat(elementalNodeNonChannel.unionMember6()).isEmpty
+        assertThat(elementalNodeNonChannel.unionMember7()).isEmpty
     }
 
     @Test
@@ -66,6 +97,24 @@ internal class ElementalNodeNonChannelTest {
                     .bold("bold")
                     .color("color")
                     .content("content")
+                    .addElement(
+                        ElementalTextContent.builder()
+                            .type(ElementalTextContent.Type.STRING)
+                            .altText("alt_text")
+                            .bold(true)
+                            .color("color")
+                            .content("content")
+                            .disableTracking(true)
+                            .fontSize("font_size")
+                            .highlight("highlight")
+                            .href("href")
+                            .italic(true)
+                            .src("src")
+                            .strikethrough(true)
+                            .underline(true)
+                            .width("width")
+                            .build()
+                    )
                     .fontSize("font_size")
                     .format(ElementalTextNode.Format.MARKDOWN)
                     .italic("italic")
@@ -74,7 +123,16 @@ internal class ElementalNodeNonChannelTest {
                         Locales.builder()
                             .putAdditionalProperty(
                                 "foo",
-                                JsonValue.from(mapOf("content" to "content")),
+                                JsonValue.from(
+                                    mapOf(
+                                        "content" to "content",
+                                        "elements" to listOf(mapOf("foo" to "bar")),
+                                        "href" to "href",
+                                        "raw" to mapOf("foo" to "bar"),
+                                        "src" to "src",
+                                        "title" to "title",
+                                    )
+                                ),
                             )
                             .build()
                     )
@@ -114,6 +172,7 @@ internal class ElementalNodeNonChannelTest {
         assertThat(elementalNodeNonChannel.unionMember4()).isEmpty
         assertThat(elementalNodeNonChannel.unionMember5()).isEmpty
         assertThat(elementalNodeNonChannel.unionMember6()).isEmpty
+        assertThat(elementalNodeNonChannel.unionMember7()).isEmpty
     }
 
     @Test
@@ -167,6 +226,7 @@ internal class ElementalNodeNonChannelTest {
         assertThat(elementalNodeNonChannel.unionMember4()).isEmpty
         assertThat(elementalNodeNonChannel.unionMember5()).isEmpty
         assertThat(elementalNodeNonChannel.unionMember6()).isEmpty
+        assertThat(elementalNodeNonChannel.unionMember7()).isEmpty
     }
 
     @Test
@@ -219,7 +279,19 @@ internal class ElementalNodeNonChannelTest {
                 .fontSize("font_size")
                 .locales(
                     Locales.builder()
-                        .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
                         .build()
                 )
                 .padding("padding")
@@ -236,6 +308,7 @@ internal class ElementalNodeNonChannelTest {
         assertThat(elementalNodeNonChannel.unionMember4()).isEmpty
         assertThat(elementalNodeNonChannel.unionMember5()).isEmpty
         assertThat(elementalNodeNonChannel.unionMember6()).isEmpty
+        assertThat(elementalNodeNonChannel.unionMember7()).isEmpty
     }
 
     @Test
@@ -261,7 +334,16 @@ internal class ElementalNodeNonChannelTest {
                         Locales.builder()
                             .putAdditionalProperty(
                                 "foo",
-                                JsonValue.from(mapOf("content" to "content")),
+                                JsonValue.from(
+                                    mapOf(
+                                        "content" to "content",
+                                        "elements" to listOf(mapOf("foo" to "bar")),
+                                        "href" to "href",
+                                        "raw" to mapOf("foo" to "bar"),
+                                        "src" to "src",
+                                        "title" to "title",
+                                    )
+                                ),
                             )
                             .build()
                     )
@@ -301,6 +383,7 @@ internal class ElementalNodeNonChannelTest {
         assertThat(elementalNodeNonChannel.unionMember4()).contains(unionMember4)
         assertThat(elementalNodeNonChannel.unionMember5()).isEmpty
         assertThat(elementalNodeNonChannel.unionMember6()).isEmpty
+        assertThat(elementalNodeNonChannel.unionMember7()).isEmpty
     }
 
     @Test
@@ -342,7 +425,19 @@ internal class ElementalNodeNonChannelTest {
                 .lineHeight("line_height")
                 .locales(
                     Locales.builder()
-                        .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
                         .build()
                 )
                 .textStyle(TextStyle.TEXT)
@@ -358,6 +453,7 @@ internal class ElementalNodeNonChannelTest {
         assertThat(elementalNodeNonChannel.unionMember4()).isEmpty
         assertThat(elementalNodeNonChannel.unionMember5()).contains(unionMember5)
         assertThat(elementalNodeNonChannel.unionMember6()).isEmpty
+        assertThat(elementalNodeNonChannel.unionMember7()).isEmpty
     }
 
     @Test
@@ -379,7 +475,16 @@ internal class ElementalNodeNonChannelTest {
                         Locales.builder()
                             .putAdditionalProperty(
                                 "foo",
-                                JsonValue.from(mapOf("content" to "content")),
+                                JsonValue.from(
+                                    mapOf(
+                                        "content" to "content",
+                                        "elements" to listOf(mapOf("foo" to "bar")),
+                                        "href" to "href",
+                                        "raw" to mapOf("foo" to "bar"),
+                                        "src" to "src",
+                                        "title" to "title",
+                                    )
+                                ),
                             )
                             .build()
                     )
@@ -405,13 +510,64 @@ internal class ElementalNodeNonChannelTest {
                 .if_("if")
                 .loop("loop")
                 .ref("ref")
-                .content("content")
-                .locales(
-                    Locales.builder()
-                        .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                .addElement(
+                    ElementalListItemNode.builder()
+                        .addElement(
+                            ElementalListItemNode.Element.builder()
+                                .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                .build()
+                        )
+                        .type(ElementalListItemNode.Type.LIST_ITEM)
+                        .id("id")
+                        .backgroundColor("background_color")
+                        .borderColor("border_color")
+                        .borderSize("border_size")
+                        .if_("if")
+                        .locales(
+                            Locales.builder()
+                                .putAdditionalProperty(
+                                    "foo",
+                                    JsonValue.from(
+                                        mapOf(
+                                            "content" to "content",
+                                            "elements" to listOf(mapOf("foo" to "bar")),
+                                            "href" to "href",
+                                            "raw" to mapOf("foo" to "bar"),
+                                            "src" to "src",
+                                            "title" to "title",
+                                        )
+                                    ),
+                                )
+                                .build()
+                        )
+                        .loop("loop")
+                        .padding("padding")
                         .build()
                 )
-                .type(ElementalNodeNonChannel.UnionMember6.Type.HTML)
+                .listType(ElementalListNode.ListType.ORDERED)
+                .fontSize("font_size")
+                .imgHref("imgHref")
+                .imgSrc("imgSrc")
+                .lineHeight("line_height")
+                .locales(
+                    Locales.builder()
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
+                        .build()
+                )
+                .padding("padding")
+                .type(ElementalNodeNonChannel.UnionMember6.Type.LIST)
                 .build()
 
         val elementalNodeNonChannel = ElementalNodeNonChannel.ofUnionMember6(unionMember6)
@@ -423,6 +579,7 @@ internal class ElementalNodeNonChannelTest {
         assertThat(elementalNodeNonChannel.unionMember4()).isEmpty
         assertThat(elementalNodeNonChannel.unionMember5()).isEmpty
         assertThat(elementalNodeNonChannel.unionMember6()).contains(unionMember6)
+        assertThat(elementalNodeNonChannel.unionMember7()).isEmpty
     }
 
     @Test
@@ -435,16 +592,146 @@ internal class ElementalNodeNonChannelTest {
                     .if_("if")
                     .loop("loop")
                     .ref("ref")
+                    .addElement(
+                        ElementalListItemNode.builder()
+                            .addElement(
+                                ElementalListItemNode.Element.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                    .build()
+                            )
+                            .type(ElementalListItemNode.Type.LIST_ITEM)
+                            .id("id")
+                            .backgroundColor("background_color")
+                            .borderColor("border_color")
+                            .borderSize("border_size")
+                            .if_("if")
+                            .locales(
+                                Locales.builder()
+                                    .putAdditionalProperty(
+                                        "foo",
+                                        JsonValue.from(
+                                            mapOf(
+                                                "content" to "content",
+                                                "elements" to listOf(mapOf("foo" to "bar")),
+                                                "href" to "href",
+                                                "raw" to mapOf("foo" to "bar"),
+                                                "src" to "src",
+                                                "title" to "title",
+                                            )
+                                        ),
+                                    )
+                                    .build()
+                            )
+                            .loop("loop")
+                            .padding("padding")
+                            .build()
+                    )
+                    .listType(ElementalListNode.ListType.ORDERED)
+                    .fontSize("font_size")
+                    .imgHref("imgHref")
+                    .imgSrc("imgSrc")
+                    .lineHeight("line_height")
+                    .locales(
+                        Locales.builder()
+                            .putAdditionalProperty(
+                                "foo",
+                                JsonValue.from(
+                                    mapOf(
+                                        "content" to "content",
+                                        "elements" to listOf(mapOf("foo" to "bar")),
+                                        "href" to "href",
+                                        "raw" to mapOf("foo" to "bar"),
+                                        "src" to "src",
+                                        "title" to "title",
+                                    )
+                                ),
+                            )
+                            .build()
+                    )
+                    .padding("padding")
+                    .type(ElementalNodeNonChannel.UnionMember6.Type.LIST)
+                    .build()
+            )
+
+        val roundtrippedElementalNodeNonChannel =
+            jsonMapper.readValue(
+                jsonMapper.writeValueAsString(elementalNodeNonChannel),
+                jacksonTypeRef<ElementalNodeNonChannel>(),
+            )
+
+        assertThat(roundtrippedElementalNodeNonChannel).isEqualTo(elementalNodeNonChannel)
+    }
+
+    @Test
+    fun ofUnionMember7() {
+        val unionMember7 =
+            ElementalNodeNonChannel.UnionMember7.builder()
+                .addChannel("string")
+                .if_("if")
+                .loop("loop")
+                .ref("ref")
+                .content("content")
+                .locales(
+                    Locales.builder()
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
+                        .build()
+                )
+                .type(ElementalNodeNonChannel.UnionMember7.Type.HTML)
+                .build()
+
+        val elementalNodeNonChannel = ElementalNodeNonChannel.ofUnionMember7(unionMember7)
+
+        assertThat(elementalNodeNonChannel.unionMember0()).isEmpty
+        assertThat(elementalNodeNonChannel.unionMember1()).isEmpty
+        assertThat(elementalNodeNonChannel.unionMember2()).isEmpty
+        assertThat(elementalNodeNonChannel.unionMember3()).isEmpty
+        assertThat(elementalNodeNonChannel.unionMember4()).isEmpty
+        assertThat(elementalNodeNonChannel.unionMember5()).isEmpty
+        assertThat(elementalNodeNonChannel.unionMember6()).isEmpty
+        assertThat(elementalNodeNonChannel.unionMember7()).contains(unionMember7)
+    }
+
+    @Test
+    fun ofUnionMember7Roundtrip() {
+        val jsonMapper = jsonMapper()
+        val elementalNodeNonChannel =
+            ElementalNodeNonChannel.ofUnionMember7(
+                ElementalNodeNonChannel.UnionMember7.builder()
+                    .addChannel("string")
+                    .if_("if")
+                    .loop("loop")
+                    .ref("ref")
                     .content("content")
                     .locales(
                         Locales.builder()
                             .putAdditionalProperty(
                                 "foo",
-                                JsonValue.from(mapOf("content" to "content")),
+                                JsonValue.from(
+                                    mapOf(
+                                        "content" to "content",
+                                        "elements" to listOf(mapOf("foo" to "bar")),
+                                        "href" to "href",
+                                        "raw" to mapOf("foo" to "bar"),
+                                        "src" to "src",
+                                        "title" to "title",
+                                    )
+                                ),
                             )
                             .build()
                     )
-                    .type(ElementalNodeNonChannel.UnionMember6.Type.HTML)
+                    .type(ElementalNodeNonChannel.UnionMember7.Type.HTML)
                     .build()
             )
 

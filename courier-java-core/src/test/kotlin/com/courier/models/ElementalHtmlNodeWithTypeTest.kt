@@ -22,7 +22,19 @@ internal class ElementalHtmlNodeWithTypeTest {
                 .content("content")
                 .locales(
                     Locales.builder()
-                        .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
                         .build()
                 )
                 .type(ElementalHtmlNodeWithType.Type.HTML)
@@ -36,7 +48,19 @@ internal class ElementalHtmlNodeWithTypeTest {
         assertThat(elementalHtmlNodeWithType.locales())
             .contains(
                 Locales.builder()
-                    .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                    .putAdditionalProperty(
+                        "foo",
+                        JsonValue.from(
+                            mapOf(
+                                "content" to "content",
+                                "elements" to listOf(mapOf("foo" to "bar")),
+                                "href" to "href",
+                                "raw" to mapOf("foo" to "bar"),
+                                "src" to "src",
+                                "title" to "title",
+                            )
+                        ),
+                    )
                     .build()
             )
         assertThat(elementalHtmlNodeWithType.type()).contains(ElementalHtmlNodeWithType.Type.HTML)
@@ -54,7 +78,19 @@ internal class ElementalHtmlNodeWithTypeTest {
                 .content("content")
                 .locales(
                     Locales.builder()
-                        .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
                         .build()
                 )
                 .type(ElementalHtmlNodeWithType.Type.HTML)

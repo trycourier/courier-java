@@ -23,13 +23,43 @@ internal class ElementalTextNodeWithTypeTest {
                 .bold("bold")
                 .color("color")
                 .content("content")
+                .addElement(
+                    ElementalTextContent.builder()
+                        .type(ElementalTextContent.Type.STRING)
+                        .altText("alt_text")
+                        .bold(true)
+                        .color("color")
+                        .content("content")
+                        .disableTracking(true)
+                        .fontSize("font_size")
+                        .highlight("highlight")
+                        .href("href")
+                        .italic(true)
+                        .src("src")
+                        .strikethrough(true)
+                        .underline(true)
+                        .width("width")
+                        .build()
+                )
                 .fontSize("font_size")
                 .format(ElementalTextNode.Format.MARKDOWN)
                 .italic("italic")
                 .lineHeight("line_height")
                 .locales(
                     Locales.builder()
-                        .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
                         .build()
                 )
                 .strikethrough("strikethrough")
@@ -46,6 +76,25 @@ internal class ElementalTextNodeWithTypeTest {
         assertThat(elementalTextNodeWithType.bold()).contains("bold")
         assertThat(elementalTextNodeWithType.color()).contains("color")
         assertThat(elementalTextNodeWithType.content()).contains("content")
+        assertThat(elementalTextNodeWithType.elements().getOrNull())
+            .containsExactly(
+                ElementalTextContent.builder()
+                    .type(ElementalTextContent.Type.STRING)
+                    .altText("alt_text")
+                    .bold(true)
+                    .color("color")
+                    .content("content")
+                    .disableTracking(true)
+                    .fontSize("font_size")
+                    .highlight("highlight")
+                    .href("href")
+                    .italic(true)
+                    .src("src")
+                    .strikethrough(true)
+                    .underline(true)
+                    .width("width")
+                    .build()
+            )
         assertThat(elementalTextNodeWithType.fontSize()).contains("font_size")
         assertThat(elementalTextNodeWithType.format()).contains(ElementalTextNode.Format.MARKDOWN)
         assertThat(elementalTextNodeWithType.italic()).contains("italic")
@@ -53,7 +102,19 @@ internal class ElementalTextNodeWithTypeTest {
         assertThat(elementalTextNodeWithType.locales())
             .contains(
                 Locales.builder()
-                    .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                    .putAdditionalProperty(
+                        "foo",
+                        JsonValue.from(
+                            mapOf(
+                                "content" to "content",
+                                "elements" to listOf(mapOf("foo" to "bar")),
+                                "href" to "href",
+                                "raw" to mapOf("foo" to "bar"),
+                                "src" to "src",
+                                "title" to "title",
+                            )
+                        ),
+                    )
                     .build()
             )
         assertThat(elementalTextNodeWithType.strikethrough()).contains("strikethrough")
@@ -75,13 +136,43 @@ internal class ElementalTextNodeWithTypeTest {
                 .bold("bold")
                 .color("color")
                 .content("content")
+                .addElement(
+                    ElementalTextContent.builder()
+                        .type(ElementalTextContent.Type.STRING)
+                        .altText("alt_text")
+                        .bold(true)
+                        .color("color")
+                        .content("content")
+                        .disableTracking(true)
+                        .fontSize("font_size")
+                        .highlight("highlight")
+                        .href("href")
+                        .italic(true)
+                        .src("src")
+                        .strikethrough(true)
+                        .underline(true)
+                        .width("width")
+                        .build()
+                )
                 .fontSize("font_size")
                 .format(ElementalTextNode.Format.MARKDOWN)
                 .italic("italic")
                 .lineHeight("line_height")
                 .locales(
                     Locales.builder()
-                        .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
                         .build()
                 )
                 .strikethrough("strikethrough")

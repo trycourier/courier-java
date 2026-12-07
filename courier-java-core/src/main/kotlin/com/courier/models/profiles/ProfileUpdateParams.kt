@@ -456,12 +456,14 @@ private constructor(
         override fun toString() = "Body{patch=$patch, additionalProperties=$additionalProperties}"
     }
 
+    /** One JSON Patch (RFC 6902) operation. */
     class Patch
     @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     private constructor(
         private val op: JsonField<String>,
         private val path: JsonField<String>,
-        private val value: JsonField<String>,
+        private val from: JsonField<String>,
+        private val value: JsonValue,
         private val additionalProperties: MutableMap<String, JsonValue>,
     ) {
 
@@ -469,11 +471,12 @@ private constructor(
         private constructor(
             @JsonProperty("op") @ExcludeMissing op: JsonField<String> = JsonMissing.of(),
             @JsonProperty("path") @ExcludeMissing path: JsonField<String> = JsonMissing.of(),
-            @JsonProperty("value") @ExcludeMissing value: JsonField<String> = JsonMissing.of(),
-        ) : this(op, path, value, mutableMapOf())
+            @JsonProperty("from") @ExcludeMissing from: JsonField<String> = JsonMissing.of(),
+            @JsonProperty("value") @ExcludeMissing value: JsonValue = JsonMissing.of(),
+        ) : this(op, path, from, value, mutableMapOf())
 
         /**
-         * The operation to perform.
+         * The operation to perform: `add`, `remove`, `replace`, `move`, `copy` or `test`.
          *
          * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -481,7 +484,7 @@ private constructor(
         fun op(): String = op.getRequired("op")
 
         /**
-         * The JSON path specifying the part of the profile to operate on.
+         * The JSON Pointer to the part of the profile to operate on, such as `/email`.
          *
          * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -489,12 +492,23 @@ private constructor(
         fun path(): String = path.getRequired("path")
 
         /**
-         * The value for the operation.
+         * The JSON Pointer to copy or move from, for `move` and `copy`.
          *
-         * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
-         *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+         * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
+         *   server responded with an unexpected value).
          */
-        fun value(): String = value.getRequired("value")
+        fun from(): Optional<String> = from.getOptional("from")
+
+        /**
+         * The value for `add`, `replace` and `test`, as any JSON value: a string, number, boolean,
+         * object, array or null. `remove`, `move` and `copy` take no value.
+         *
+         * This arbitrary value can be deserialized into a custom type using the `convert` method:
+         * ```java
+         * MyClass myObject = patch.value().convert(MyClass.class);
+         * ```
+         */
+        @JsonProperty("value") @ExcludeMissing fun _value(): JsonValue = value
 
         /**
          * Returns the raw JSON value of [op].
@@ -511,11 +525,11 @@ private constructor(
         @JsonProperty("path") @ExcludeMissing fun _path(): JsonField<String> = path
 
         /**
-         * Returns the raw JSON value of [value].
+         * Returns the raw JSON value of [from].
          *
-         * Unlike [value], this method doesn't throw if the JSON field has an unexpected type.
+         * Unlike [from], this method doesn't throw if the JSON field has an unexpected type.
          */
-        @JsonProperty("value") @ExcludeMissing fun _value(): JsonField<String> = value
+        @JsonProperty("from") @ExcludeMissing fun _from(): JsonField<String> = from
 
         @JsonAnySetter
         private fun putAdditionalProperty(key: String, value: JsonValue) {
@@ -538,7 +552,6 @@ private constructor(
              * ```java
              * .op()
              * .path()
-             * .value()
              * ```
              */
             @JvmStatic fun builder() = Builder()
@@ -549,18 +562,20 @@ private constructor(
 
             private var op: JsonField<String>? = null
             private var path: JsonField<String>? = null
-            private var value: JsonField<String>? = null
+            private var from: JsonField<String> = JsonMissing.of()
+            private var value: JsonValue = JsonMissing.of()
             private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
             @JvmSynthetic
             internal fun from(patch: Patch) = apply {
                 op = patch.op
                 path = patch.path
+                from = patch.from
                 value = patch.value
                 additionalProperties = patch.additionalProperties.toMutableMap()
             }
 
-            /** The operation to perform. */
+            /** The operation to perform: `add`, `remove`, `replace`, `move`, `copy` or `test`. */
             fun op(op: String) = op(JsonField.of(op))
 
             /**
@@ -572,7 +587,7 @@ private constructor(
              */
             fun op(op: JsonField<String>) = apply { this.op = op }
 
-            /** The JSON path specifying the part of the profile to operate on. */
+            /** The JSON Pointer to the part of the profile to operate on, such as `/email`. */
             fun path(path: String) = path(JsonField.of(path))
 
             /**
@@ -584,17 +599,23 @@ private constructor(
              */
             fun path(path: JsonField<String>) = apply { this.path = path }
 
-            /** The value for the operation. */
-            fun value(value: String) = value(JsonField.of(value))
+            /** The JSON Pointer to copy or move from, for `move` and `copy`. */
+            fun from(from: String) = from(JsonField.of(from))
 
             /**
-             * Sets [Builder.value] to an arbitrary JSON value.
+             * Sets [Builder.from] to an arbitrary JSON value.
              *
-             * You should usually call [Builder.value] with a well-typed [String] value instead.
-             * This method is primarily for setting the field to an undocumented or not yet
-             * supported value.
+             * You should usually call [Builder.from] with a well-typed [String] value instead. This
+             * method is primarily for setting the field to an undocumented or not yet supported
+             * value.
              */
-            fun value(value: JsonField<String>) = apply { this.value = value }
+            fun from(from: JsonField<String>) = apply { this.from = from }
+
+            /**
+             * The value for `add`, `replace` and `test`, as any JSON value: a string, number,
+             * boolean, object, array or null. `remove`, `move` and `copy` take no value.
+             */
+            fun value(value: JsonValue) = apply { this.value = value }
 
             fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                 this.additionalProperties.clear()
@@ -624,7 +645,6 @@ private constructor(
              * ```java
              * .op()
              * .path()
-             * .value()
              * ```
              *
              * @throws IllegalStateException if any required field is unset.
@@ -633,7 +653,8 @@ private constructor(
                 Patch(
                     checkRequired("op", op),
                     checkRequired("path", path),
-                    checkRequired("value", value),
+                    from,
+                    value,
                     additionalProperties.toMutableMap(),
                 )
         }
@@ -656,7 +677,7 @@ private constructor(
 
             op()
             path()
-            value()
+            from()
             validated = true
         }
 
@@ -678,7 +699,7 @@ private constructor(
         internal fun validity(): Int =
             (if (op.asKnown().isPresent) 1 else 0) +
                 (if (path.asKnown().isPresent) 1 else 0) +
-                (if (value.asKnown().isPresent) 1 else 0)
+                (if (from.asKnown().isPresent) 1 else 0)
 
         override fun equals(other: Any?): Boolean {
             if (this === other) {
@@ -688,16 +709,19 @@ private constructor(
             return other is Patch &&
                 op == other.op &&
                 path == other.path &&
+                from == other.from &&
                 value == other.value &&
                 additionalProperties == other.additionalProperties
         }
 
-        private val hashCode: Int by lazy { Objects.hash(op, path, value, additionalProperties) }
+        private val hashCode: Int by lazy {
+            Objects.hash(op, path, from, value, additionalProperties)
+        }
 
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Patch{op=$op, path=$path, value=$value, additionalProperties=$additionalProperties}"
+            "Patch{op=$op, path=$path, from=$from, value=$value, additionalProperties=$additionalProperties}"
     }
 
     override fun equals(other: Any?): Boolean {

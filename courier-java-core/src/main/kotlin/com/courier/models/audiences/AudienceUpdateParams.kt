@@ -44,7 +44,8 @@ private constructor(
     fun description(): Optional<String> = body.description()
 
     /**
-     * Filter configuration for audience membership containing an array of filter rules
+     * The audience's filter: a group of rules (`operator` and `filters`), or a single condition
+     * (`operator`, `path` and `value`).
      *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -163,7 +164,10 @@ private constructor(
          */
         fun description(description: JsonField<String>) = apply { body.description(description) }
 
-        /** Filter configuration for audience membership containing an array of filter rules */
+        /**
+         * The audience's filter: a group of rules (`operator` and `filters`), or a single condition
+         * (`operator`, `path` and `value`).
+         */
         fun filter(filter: AudienceFilterConfig?) = apply { body.filter(filter) }
 
         /** Alias for calling [Builder.filter] with `filter.orElse(null)`. */
@@ -387,7 +391,8 @@ private constructor(
         fun description(): Optional<String> = description.getOptional("description")
 
         /**
-         * Filter configuration for audience membership containing an array of filter rules
+         * The audience's filter: a group of rules (`operator` and `filters`), or a single condition
+         * (`operator`, `path` and `value`).
          *
          * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
          *   server responded with an unexpected value).
@@ -497,7 +502,10 @@ private constructor(
                 this.description = description
             }
 
-            /** Filter configuration for audience membership containing an array of filter rules */
+            /**
+             * The audience's filter: a group of rules (`operator` and `filters`), or a single
+             * condition (`operator`, `path` and `value`).
+             */
             fun filter(filter: AudienceFilterConfig?) = filter(JsonField.ofNullable(filter))
 
             /** Alias for calling [Builder.filter] with `filter.orElse(null)`. */

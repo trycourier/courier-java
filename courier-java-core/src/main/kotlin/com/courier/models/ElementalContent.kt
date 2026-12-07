@@ -203,6 +203,12 @@ private constructor(
             addElement(ElementalNode.ofQuoteNodeWithType(quoteNodeWithType))
 
         /**
+         * Alias for calling [addElement] with `ElementalNode.ofListNodeWithType(listNodeWithType)`.
+         */
+        fun addElement(listNodeWithType: ElementalListNodeWithType) =
+            addElement(ElementalNode.ofListNodeWithType(listNodeWithType))
+
+        /**
          * Alias for calling [addElement] with `ElementalNode.ofHtmlNodeWithType(htmlNodeWithType)`.
          */
         fun addElement(htmlNodeWithType: ElementalHtmlNodeWithType) =

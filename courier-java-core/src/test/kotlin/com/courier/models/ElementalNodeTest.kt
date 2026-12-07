@@ -26,13 +26,43 @@ internal class ElementalNodeTest {
                 .bold("bold")
                 .color("color")
                 .content("content")
+                .addElement(
+                    ElementalTextContent.builder()
+                        .type(ElementalTextContent.Type.STRING)
+                        .altText("alt_text")
+                        .bold(true)
+                        .color("color")
+                        .content("content")
+                        .disableTracking(true)
+                        .fontSize("font_size")
+                        .highlight("highlight")
+                        .href("href")
+                        .italic(true)
+                        .src("src")
+                        .strikethrough(true)
+                        .underline(true)
+                        .width("width")
+                        .build()
+                )
                 .fontSize("font_size")
                 .format(ElementalTextNode.Format.MARKDOWN)
                 .italic("italic")
                 .lineHeight("line_height")
                 .locales(
                     Locales.builder()
-                        .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
                         .build()
                 )
                 .strikethrough("strikethrough")
@@ -50,6 +80,7 @@ internal class ElementalNodeTest {
         assertThat(elementalNode.actionNodeWithType()).isEmpty
         assertThat(elementalNode.dividerNodeWithType()).isEmpty
         assertThat(elementalNode.quoteNodeWithType()).isEmpty
+        assertThat(elementalNode.listNodeWithType()).isEmpty
         assertThat(elementalNode.htmlNodeWithType()).isEmpty
     }
 
@@ -67,6 +98,24 @@ internal class ElementalNodeTest {
                     .bold("bold")
                     .color("color")
                     .content("content")
+                    .addElement(
+                        ElementalTextContent.builder()
+                            .type(ElementalTextContent.Type.STRING)
+                            .altText("alt_text")
+                            .bold(true)
+                            .color("color")
+                            .content("content")
+                            .disableTracking(true)
+                            .fontSize("font_size")
+                            .highlight("highlight")
+                            .href("href")
+                            .italic(true)
+                            .src("src")
+                            .strikethrough(true)
+                            .underline(true)
+                            .width("width")
+                            .build()
+                    )
                     .fontSize("font_size")
                     .format(ElementalTextNode.Format.MARKDOWN)
                     .italic("italic")
@@ -75,7 +124,16 @@ internal class ElementalNodeTest {
                         Locales.builder()
                             .putAdditionalProperty(
                                 "foo",
-                                JsonValue.from(mapOf("content" to "content")),
+                                JsonValue.from(
+                                    mapOf(
+                                        "content" to "content",
+                                        "elements" to listOf(mapOf("foo" to "bar")),
+                                        "href" to "href",
+                                        "raw" to mapOf("foo" to "bar"),
+                                        "src" to "src",
+                                        "title" to "title",
+                                    )
+                                ),
                             )
                             .build()
                     )
@@ -115,6 +173,7 @@ internal class ElementalNodeTest {
         assertThat(elementalNode.actionNodeWithType()).isEmpty
         assertThat(elementalNode.dividerNodeWithType()).isEmpty
         assertThat(elementalNode.quoteNodeWithType()).isEmpty
+        assertThat(elementalNode.listNodeWithType()).isEmpty
         assertThat(elementalNode.htmlNodeWithType()).isEmpty
     }
 
@@ -160,6 +219,24 @@ internal class ElementalNodeTest {
                         .bold("bold")
                         .color("color")
                         .content("content")
+                        .addElement(
+                            ElementalTextContent.builder()
+                                .type(ElementalTextContent.Type.STRING)
+                                .altText("alt_text")
+                                .bold(true)
+                                .color("color")
+                                .content("content")
+                                .disableTracking(true)
+                                .fontSize("font_size")
+                                .highlight("highlight")
+                                .href("href")
+                                .italic(true)
+                                .src("src")
+                                .strikethrough(true)
+                                .underline(true)
+                                .width("width")
+                                .build()
+                        )
                         .fontSize("font_size")
                         .format(ElementalTextNode.Format.MARKDOWN)
                         .italic("italic")
@@ -168,7 +245,16 @@ internal class ElementalNodeTest {
                             Locales.builder()
                                 .putAdditionalProperty(
                                     "foo",
-                                    JsonValue.from(mapOf("content" to "content")),
+                                    JsonValue.from(
+                                        mapOf(
+                                            "content" to "content",
+                                            "elements" to listOf(mapOf("foo" to "bar")),
+                                            "href" to "href",
+                                            "raw" to mapOf("foo" to "bar"),
+                                            "src" to "src",
+                                            "title" to "title",
+                                        )
+                                    ),
                                 )
                                 .build()
                         )
@@ -178,8 +264,26 @@ internal class ElementalNodeTest {
                         .type(ElementalNodeNonChannel.UnionMember0.Type.TEXT)
                         .build()
                 )
+                .fontFamily("font_family")
                 .fontSize("font_size")
                 .lineHeight("line_height")
+                .locales(
+                    Locales.builder()
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
+                        .build()
+                )
                 .padding("padding")
                 .raw(
                     ElementalChannelNode.Raw.builder()
@@ -198,6 +302,7 @@ internal class ElementalNodeTest {
         assertThat(elementalNode.actionNodeWithType()).isEmpty
         assertThat(elementalNode.dividerNodeWithType()).isEmpty
         assertThat(elementalNode.quoteNodeWithType()).isEmpty
+        assertThat(elementalNode.listNodeWithType()).isEmpty
         assertThat(elementalNode.htmlNodeWithType()).isEmpty
     }
 
@@ -222,6 +327,24 @@ internal class ElementalNodeTest {
                             .bold("bold")
                             .color("color")
                             .content("content")
+                            .addElement(
+                                ElementalTextContent.builder()
+                                    .type(ElementalTextContent.Type.STRING)
+                                    .altText("alt_text")
+                                    .bold(true)
+                                    .color("color")
+                                    .content("content")
+                                    .disableTracking(true)
+                                    .fontSize("font_size")
+                                    .highlight("highlight")
+                                    .href("href")
+                                    .italic(true)
+                                    .src("src")
+                                    .strikethrough(true)
+                                    .underline(true)
+                                    .width("width")
+                                    .build()
+                            )
                             .fontSize("font_size")
                             .format(ElementalTextNode.Format.MARKDOWN)
                             .italic("italic")
@@ -230,7 +353,16 @@ internal class ElementalNodeTest {
                                 Locales.builder()
                                     .putAdditionalProperty(
                                         "foo",
-                                        JsonValue.from(mapOf("content" to "content")),
+                                        JsonValue.from(
+                                            mapOf(
+                                                "content" to "content",
+                                                "elements" to listOf(mapOf("foo" to "bar")),
+                                                "href" to "href",
+                                                "raw" to mapOf("foo" to "bar"),
+                                                "src" to "src",
+                                                "title" to "title",
+                                            )
+                                        ),
                                     )
                                     .build()
                             )
@@ -240,8 +372,26 @@ internal class ElementalNodeTest {
                             .type(ElementalNodeNonChannel.UnionMember0.Type.TEXT)
                             .build()
                     )
+                    .fontFamily("font_family")
                     .fontSize("font_size")
                     .lineHeight("line_height")
+                    .locales(
+                        Locales.builder()
+                            .putAdditionalProperty(
+                                "foo",
+                                JsonValue.from(
+                                    mapOf(
+                                        "content" to "content",
+                                        "elements" to listOf(mapOf("foo" to "bar")),
+                                        "href" to "href",
+                                        "raw" to mapOf("foo" to "bar"),
+                                        "src" to "src",
+                                        "title" to "title",
+                                    )
+                                ),
+                            )
+                            .build()
+                    )
                     .padding("padding")
                     .raw(
                         ElementalChannelNode.Raw.builder()
@@ -289,6 +439,7 @@ internal class ElementalNodeTest {
         assertThat(elementalNode.actionNodeWithType()).isEmpty
         assertThat(elementalNode.dividerNodeWithType()).isEmpty
         assertThat(elementalNode.quoteNodeWithType()).isEmpty
+        assertThat(elementalNode.listNodeWithType()).isEmpty
         assertThat(elementalNode.htmlNodeWithType()).isEmpty
     }
 
@@ -342,7 +493,19 @@ internal class ElementalNodeTest {
                 .fontSize("font_size")
                 .locales(
                     Locales.builder()
-                        .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
                         .build()
                 )
                 .padding("padding")
@@ -359,6 +522,7 @@ internal class ElementalNodeTest {
         assertThat(elementalNode.actionNodeWithType()).contains(actionNodeWithType)
         assertThat(elementalNode.dividerNodeWithType()).isEmpty
         assertThat(elementalNode.quoteNodeWithType()).isEmpty
+        assertThat(elementalNode.listNodeWithType()).isEmpty
         assertThat(elementalNode.htmlNodeWithType()).isEmpty
     }
 
@@ -385,7 +549,16 @@ internal class ElementalNodeTest {
                         Locales.builder()
                             .putAdditionalProperty(
                                 "foo",
-                                JsonValue.from(mapOf("content" to "content")),
+                                JsonValue.from(
+                                    mapOf(
+                                        "content" to "content",
+                                        "elements" to listOf(mapOf("foo" to "bar")),
+                                        "href" to "href",
+                                        "raw" to mapOf("foo" to "bar"),
+                                        "src" to "src",
+                                        "title" to "title",
+                                    )
+                                ),
                             )
                             .build()
                     )
@@ -425,6 +598,7 @@ internal class ElementalNodeTest {
         assertThat(elementalNode.actionNodeWithType()).isEmpty
         assertThat(elementalNode.dividerNodeWithType()).contains(dividerNodeWithType)
         assertThat(elementalNode.quoteNodeWithType()).isEmpty
+        assertThat(elementalNode.listNodeWithType()).isEmpty
         assertThat(elementalNode.htmlNodeWithType()).isEmpty
     }
 
@@ -467,7 +641,19 @@ internal class ElementalNodeTest {
                 .lineHeight("line_height")
                 .locales(
                     Locales.builder()
-                        .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
                         .build()
                 )
                 .textStyle(TextStyle.TEXT)
@@ -483,6 +669,7 @@ internal class ElementalNodeTest {
         assertThat(elementalNode.actionNodeWithType()).isEmpty
         assertThat(elementalNode.dividerNodeWithType()).isEmpty
         assertThat(elementalNode.quoteNodeWithType()).contains(quoteNodeWithType)
+        assertThat(elementalNode.listNodeWithType()).isEmpty
         assertThat(elementalNode.htmlNodeWithType()).isEmpty
     }
 
@@ -505,12 +692,182 @@ internal class ElementalNodeTest {
                         Locales.builder()
                             .putAdditionalProperty(
                                 "foo",
-                                JsonValue.from(mapOf("content" to "content")),
+                                JsonValue.from(
+                                    mapOf(
+                                        "content" to "content",
+                                        "elements" to listOf(mapOf("foo" to "bar")),
+                                        "href" to "href",
+                                        "raw" to mapOf("foo" to "bar"),
+                                        "src" to "src",
+                                        "title" to "title",
+                                    )
+                                ),
                             )
                             .build()
                     )
                     .textStyle(TextStyle.TEXT)
                     .type(ElementalQuoteNodeWithType.Type.QUOTE)
+                    .build()
+            )
+
+        val roundtrippedElementalNode =
+            jsonMapper.readValue(
+                jsonMapper.writeValueAsString(elementalNode),
+                jacksonTypeRef<ElementalNode>(),
+            )
+
+        assertThat(roundtrippedElementalNode).isEqualTo(elementalNode)
+    }
+
+    @Test
+    fun ofListNodeWithType() {
+        val listNodeWithType =
+            ElementalListNodeWithType.builder()
+                .addChannel("string")
+                .if_("if")
+                .loop("loop")
+                .ref("ref")
+                .addElement(
+                    ElementalListItemNode.builder()
+                        .addElement(
+                            ElementalListItemNode.Element.builder()
+                                .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                .build()
+                        )
+                        .type(ElementalListItemNode.Type.LIST_ITEM)
+                        .id("id")
+                        .backgroundColor("background_color")
+                        .borderColor("border_color")
+                        .borderSize("border_size")
+                        .if_("if")
+                        .locales(
+                            Locales.builder()
+                                .putAdditionalProperty(
+                                    "foo",
+                                    JsonValue.from(
+                                        mapOf(
+                                            "content" to "content",
+                                            "elements" to listOf(mapOf("foo" to "bar")),
+                                            "href" to "href",
+                                            "raw" to mapOf("foo" to "bar"),
+                                            "src" to "src",
+                                            "title" to "title",
+                                        )
+                                    ),
+                                )
+                                .build()
+                        )
+                        .loop("loop")
+                        .padding("padding")
+                        .build()
+                )
+                .listType(ElementalListNode.ListType.ORDERED)
+                .fontSize("font_size")
+                .imgHref("imgHref")
+                .imgSrc("imgSrc")
+                .lineHeight("line_height")
+                .locales(
+                    Locales.builder()
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
+                        .build()
+                )
+                .padding("padding")
+                .type(ElementalListNodeWithType.Type.LIST)
+                .build()
+
+        val elementalNode = ElementalNode.ofListNodeWithType(listNodeWithType)
+
+        assertThat(elementalNode.textNodeWithType()).isEmpty
+        assertThat(elementalNode.metaNodeWithType()).isEmpty
+        assertThat(elementalNode.channelNodeWithType()).isEmpty
+        assertThat(elementalNode.imageNodeWithType()).isEmpty
+        assertThat(elementalNode.actionNodeWithType()).isEmpty
+        assertThat(elementalNode.dividerNodeWithType()).isEmpty
+        assertThat(elementalNode.quoteNodeWithType()).isEmpty
+        assertThat(elementalNode.listNodeWithType()).contains(listNodeWithType)
+        assertThat(elementalNode.htmlNodeWithType()).isEmpty
+    }
+
+    @Test
+    fun ofListNodeWithTypeRoundtrip() {
+        val jsonMapper = jsonMapper()
+        val elementalNode =
+            ElementalNode.ofListNodeWithType(
+                ElementalListNodeWithType.builder()
+                    .addChannel("string")
+                    .if_("if")
+                    .loop("loop")
+                    .ref("ref")
+                    .addElement(
+                        ElementalListItemNode.builder()
+                            .addElement(
+                                ElementalListItemNode.Element.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("bar"))
+                                    .build()
+                            )
+                            .type(ElementalListItemNode.Type.LIST_ITEM)
+                            .id("id")
+                            .backgroundColor("background_color")
+                            .borderColor("border_color")
+                            .borderSize("border_size")
+                            .if_("if")
+                            .locales(
+                                Locales.builder()
+                                    .putAdditionalProperty(
+                                        "foo",
+                                        JsonValue.from(
+                                            mapOf(
+                                                "content" to "content",
+                                                "elements" to listOf(mapOf("foo" to "bar")),
+                                                "href" to "href",
+                                                "raw" to mapOf("foo" to "bar"),
+                                                "src" to "src",
+                                                "title" to "title",
+                                            )
+                                        ),
+                                    )
+                                    .build()
+                            )
+                            .loop("loop")
+                            .padding("padding")
+                            .build()
+                    )
+                    .listType(ElementalListNode.ListType.ORDERED)
+                    .fontSize("font_size")
+                    .imgHref("imgHref")
+                    .imgSrc("imgSrc")
+                    .lineHeight("line_height")
+                    .locales(
+                        Locales.builder()
+                            .putAdditionalProperty(
+                                "foo",
+                                JsonValue.from(
+                                    mapOf(
+                                        "content" to "content",
+                                        "elements" to listOf(mapOf("foo" to "bar")),
+                                        "href" to "href",
+                                        "raw" to mapOf("foo" to "bar"),
+                                        "src" to "src",
+                                        "title" to "title",
+                                    )
+                                ),
+                            )
+                            .build()
+                    )
+                    .padding("padding")
+                    .type(ElementalListNodeWithType.Type.LIST)
                     .build()
             )
 
@@ -534,7 +891,19 @@ internal class ElementalNodeTest {
                 .content("content")
                 .locales(
                     Locales.builder()
-                        .putAdditionalProperty("foo", JsonValue.from(mapOf("content" to "content")))
+                        .putAdditionalProperty(
+                            "foo",
+                            JsonValue.from(
+                                mapOf(
+                                    "content" to "content",
+                                    "elements" to listOf(mapOf("foo" to "bar")),
+                                    "href" to "href",
+                                    "raw" to mapOf("foo" to "bar"),
+                                    "src" to "src",
+                                    "title" to "title",
+                                )
+                            ),
+                        )
                         .build()
                 )
                 .type(ElementalHtmlNodeWithType.Type.HTML)
@@ -549,6 +918,7 @@ internal class ElementalNodeTest {
         assertThat(elementalNode.actionNodeWithType()).isEmpty
         assertThat(elementalNode.dividerNodeWithType()).isEmpty
         assertThat(elementalNode.quoteNodeWithType()).isEmpty
+        assertThat(elementalNode.listNodeWithType()).isEmpty
         assertThat(elementalNode.htmlNodeWithType()).contains(htmlNodeWithType)
     }
 
@@ -567,7 +937,16 @@ internal class ElementalNodeTest {
                         Locales.builder()
                             .putAdditionalProperty(
                                 "foo",
-                                JsonValue.from(mapOf("content" to "content")),
+                                JsonValue.from(
+                                    mapOf(
+                                        "content" to "content",
+                                        "elements" to listOf(mapOf("foo" to "bar")),
+                                        "href" to "href",
+                                        "raw" to mapOf("foo" to "bar"),
+                                        "src" to "src",
+                                        "title" to "title",
+                                    )
+                                ),
                             )
                             .build()
                     )
