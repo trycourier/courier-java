@@ -802,6 +802,8 @@ private constructor(
 
             @JvmField val RIGHT = of("right")
 
+            @JvmField val FULL = of("full")
+
             @JvmStatic fun of(value: String) = Align(JsonField.of(value))
         }
 
@@ -810,6 +812,7 @@ private constructor(
             LEFT,
             CENTER,
             RIGHT,
+            FULL,
         }
 
         /**
@@ -825,6 +828,7 @@ private constructor(
             LEFT,
             CENTER,
             RIGHT,
+            FULL,
             /** An enum member indicating that [Align] was instantiated with an unknown value. */
             _UNKNOWN,
         }
@@ -841,6 +845,7 @@ private constructor(
                 LEFT -> Value.LEFT
                 CENTER -> Value.CENTER
                 RIGHT -> Value.RIGHT
+                FULL -> Value.FULL
                 else -> Value._UNKNOWN
             }
 
@@ -858,6 +863,7 @@ private constructor(
                 LEFT -> Known.LEFT
                 CENTER -> Known.CENTER
                 RIGHT -> Known.RIGHT
+                FULL -> Known.FULL
                 else -> throw CourierInvalidDataException("Unknown Align: $value")
             }
 
