@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.5.2](https://github.com/trycourier/courier-java/compare/v7.5.1...v7.5.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **api:** accept full alignment on text elements ([#226](https://github.com/trycourier/courier-java/issues/226)) ([85cc90c](https://github.com/trycourier/courier-java/commit/85cc90cb614aae86c27fb4e6349f36419b660179))
+* **api:** match text element fields and list limits to what the API accepts ([#224](https://github.com/trycourier/courier-java/issues/224)) ([0738330](https://github.com/trycourier/courier-java/commit/073833036590c621a031ae53e510bceb25b04388))
+
 ## [7.5.1](https://github.com/trycourier/courier-java/compare/v7.5.0...v7.5.1) (2026-12-07)
 
 
