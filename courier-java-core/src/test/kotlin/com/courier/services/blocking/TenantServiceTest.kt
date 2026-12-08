@@ -77,7 +77,7 @@ internal class TenantServiceTest {
             tenantService.list(
                 TenantListParams.builder()
                     .cursor("cursor")
-                    .limit(0L)
+                    .limit(1L)
                     .parentTenantId("parent_tenant_id")
                     .build()
             )

@@ -90,8 +90,9 @@ internal class NotificationServiceAsyncTest {
                                                             .loop("loop")
                                                             .ref("ref")
                                                             .align(ElementalTextNode.Align.LEFT)
-                                                            .bold("bold")
-                                                            .color("color")
+                                                            .backgroundColor("background_color")
+                                                            .borderColor("border_color")
+                                                            .borderSize("border_size")
                                                             .content("Hello {{data.name}}.")
                                                             .addElement(
                                                                 ElementalTextContent.builder()
@@ -118,7 +119,6 @@ internal class NotificationServiceAsyncTest {
                                                             .format(
                                                                 ElementalTextNode.Format.MARKDOWN
                                                             )
-                                                            .italic("italic")
                                                             .lineHeight("line_height")
                                                             .locales(
                                                                 Locales.builder()
@@ -148,9 +148,8 @@ internal class NotificationServiceAsyncTest {
                                                                     )
                                                                     .build()
                                                             )
-                                                            .strikethrough("strikethrough")
+                                                            .padding("padding")
                                                             .textStyle(TextStyle.TEXT)
-                                                            .underline("underline")
                                                             .type(
                                                                 ElementalNodeNonChannel.UnionMember0
                                                                     .Type
@@ -259,6 +258,7 @@ internal class NotificationServiceAsyncTest {
                 NotificationListParams.builder()
                     .cursor("cursor")
                     .eventId("event_id")
+                    .limit(1L)
                     .notes(true)
                     .tags("tags")
                     .build()
@@ -383,8 +383,9 @@ internal class NotificationServiceAsyncTest {
                                                     .loop("loop")
                                                     .ref("ref")
                                                     .align(ElementalTextNode.Align.LEFT)
-                                                    .bold("bold")
-                                                    .color("color")
+                                                    .backgroundColor("background_color")
+                                                    .borderColor("border_color")
+                                                    .borderSize("border_size")
                                                     .content("Hello {{data.name}}.")
                                                     .addElement(
                                                         ElementalTextContent.builder()
@@ -406,7 +407,6 @@ internal class NotificationServiceAsyncTest {
                                                     )
                                                     .fontSize("font_size")
                                                     .format(ElementalTextNode.Format.MARKDOWN)
-                                                    .italic("italic")
                                                     .lineHeight("line_height")
                                                     .locales(
                                                         Locales.builder()
@@ -431,9 +431,8 @@ internal class NotificationServiceAsyncTest {
                                                             )
                                                             .build()
                                                     )
-                                                    .strikethrough("strikethrough")
+                                                    .padding("padding")
                                                     .textStyle(TextStyle.TEXT)
-                                                    .underline("underline")
                                                     .type(
                                                         ElementalNodeNonChannel.UnionMember0.Type
                                                             .TEXT
@@ -628,8 +627,9 @@ internal class NotificationServiceAsyncTest {
                                                             .loop("loop")
                                                             .ref("ref")
                                                             .align(ElementalTextNode.Align.LEFT)
-                                                            .bold("bold")
-                                                            .color("color")
+                                                            .backgroundColor("background_color")
+                                                            .borderColor("border_color")
+                                                            .borderSize("border_size")
                                                             .content("Updated content.")
                                                             .addElement(
                                                                 ElementalTextContent.builder()
@@ -656,7 +656,6 @@ internal class NotificationServiceAsyncTest {
                                                             .format(
                                                                 ElementalTextNode.Format.MARKDOWN
                                                             )
-                                                            .italic("italic")
                                                             .lineHeight("line_height")
                                                             .locales(
                                                                 Locales.builder()
@@ -686,9 +685,8 @@ internal class NotificationServiceAsyncTest {
                                                                     )
                                                                     .build()
                                                             )
-                                                            .strikethrough("strikethrough")
+                                                            .padding("padding")
                                                             .textStyle(TextStyle.TEXT)
-                                                            .underline("underline")
                                                             .type(
                                                                 ElementalNodeNonChannel.UnionMember0
                                                                     .Type

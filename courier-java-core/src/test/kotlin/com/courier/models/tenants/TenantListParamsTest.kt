@@ -12,7 +12,7 @@ internal class TenantListParamsTest {
     fun create() {
         TenantListParams.builder()
             .cursor("cursor")
-            .limit(0L)
+            .limit(1L)
             .parentTenantId("parent_tenant_id")
             .build()
     }
@@ -22,7 +22,7 @@ internal class TenantListParamsTest {
         val params =
             TenantListParams.builder()
                 .cursor("cursor")
-                .limit(0L)
+                .limit(1L)
                 .parentTenantId("parent_tenant_id")
                 .build()
 
@@ -32,7 +32,7 @@ internal class TenantListParamsTest {
             .isEqualTo(
                 QueryParams.builder()
                     .put("cursor", "cursor")
-                    .put("limit", "0")
+                    .put("limit", "1")
                     .put("parent_tenant_id", "parent_tenant_id")
                     .build()
             )

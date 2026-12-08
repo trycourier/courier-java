@@ -17,6 +17,7 @@ class NotificationListParams
 private constructor(
     private val cursor: String?,
     private val eventId: String?,
+    private val limit: Long?,
     private val notes: Boolean?,
     private val tags: String?,
     private val additionalHeaders: Headers,
@@ -28,6 +29,9 @@ private constructor(
 
     /** Filter to templates linked to this event map ID. */
     fun eventId(): Optional<String> = Optional.ofNullable(eventId)
+
+    /** The number of templates to return per page. Defaults to 25, with a maximum of 100. */
+    fun limit(): Optional<Long> = Optional.ofNullable(limit)
 
     /** Include template notes in the response. Only applies to legacy templates. */
     fun notes(): Optional<Boolean> = Optional.ofNullable(notes)
@@ -59,6 +63,7 @@ private constructor(
 
         private var cursor: String? = null
         private var eventId: String? = null
+        private var limit: Long? = null
         private var notes: Boolean? = null
         private var tags: String? = null
         private var additionalHeaders: Headers.Builder = Headers.builder()
@@ -68,6 +73,7 @@ private constructor(
         internal fun from(notificationListParams: NotificationListParams) = apply {
             cursor = notificationListParams.cursor
             eventId = notificationListParams.eventId
+            limit = notificationListParams.limit
             notes = notificationListParams.notes
             tags = notificationListParams.tags
             additionalHeaders = notificationListParams.additionalHeaders.toBuilder()
@@ -85,6 +91,19 @@ private constructor(
 
         /** Alias for calling [Builder.eventId] with `eventId.orElse(null)`. */
         fun eventId(eventId: Optional<String>) = eventId(eventId.getOrNull())
+
+        /** The number of templates to return per page. Defaults to 25, with a maximum of 100. */
+        fun limit(limit: Long?) = apply { this.limit = limit }
+
+        /**
+         * Alias for [Builder.limit].
+         *
+         * This unboxed primitive overload exists for backwards compatibility.
+         */
+        fun limit(limit: Long) = limit(limit as Long?)
+
+        /** Alias for calling [Builder.limit] with `limit.orElse(null)`. */
+        fun limit(limit: Optional<Long>) = limit(limit.getOrNull())
 
         /** Include template notes in the response. Only applies to legacy templates. */
         fun notes(notes: Boolean?) = apply { this.notes = notes }
@@ -215,6 +234,7 @@ private constructor(
             NotificationListParams(
                 cursor,
                 eventId,
+                limit,
                 notes,
                 tags,
                 additionalHeaders.build(),
@@ -229,6 +249,7 @@ private constructor(
             .apply {
                 cursor?.let { put("cursor", it) }
                 eventId?.let { put("event_id", it) }
+                limit?.let { put("limit", it.toString()) }
                 notes?.let { put("notes", it.toString()) }
                 tags?.let { put("tags", it) }
                 putAll(additionalQueryParams)
@@ -243,6 +264,7 @@ private constructor(
         return other is NotificationListParams &&
             cursor == other.cursor &&
             eventId == other.eventId &&
+            limit == other.limit &&
             notes == other.notes &&
             tags == other.tags &&
             additionalHeaders == other.additionalHeaders &&
@@ -250,8 +272,8 @@ private constructor(
     }
 
     override fun hashCode(): Int =
-        Objects.hash(cursor, eventId, notes, tags, additionalHeaders, additionalQueryParams)
+        Objects.hash(cursor, eventId, limit, notes, tags, additionalHeaders, additionalQueryParams)
 
     override fun toString() =
-        "NotificationListParams{cursor=$cursor, eventId=$eventId, notes=$notes, tags=$tags, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
+        "NotificationListParams{cursor=$cursor, eventId=$eventId, limit=$limit, notes=$notes, tags=$tags, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }

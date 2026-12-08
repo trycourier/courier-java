@@ -16,12 +16,16 @@ import kotlin.jvm.optionals.getOrNull
 class BrandListParams
 private constructor(
     private val cursor: String?,
+    private val limit: Long?,
     private val additionalHeaders: Headers,
     private val additionalQueryParams: QueryParams,
 ) : Params {
 
     /** A unique identifier that allows for fetching the next set of brands. */
     fun cursor(): Optional<String> = Optional.ofNullable(cursor)
+
+    /** The number of brands to return per page. Defaults to 100, which is also the maximum. */
+    fun limit(): Optional<Long> = Optional.ofNullable(limit)
 
     /** Additional headers to send with the request. */
     fun _additionalHeaders(): Headers = additionalHeaders
@@ -43,12 +47,14 @@ private constructor(
     class Builder internal constructor() {
 
         private var cursor: String? = null
+        private var limit: Long? = null
         private var additionalHeaders: Headers.Builder = Headers.builder()
         private var additionalQueryParams: QueryParams.Builder = QueryParams.builder()
 
         @JvmSynthetic
         internal fun from(brandListParams: BrandListParams) = apply {
             cursor = brandListParams.cursor
+            limit = brandListParams.limit
             additionalHeaders = brandListParams.additionalHeaders.toBuilder()
             additionalQueryParams = brandListParams.additionalQueryParams.toBuilder()
         }
@@ -58,6 +64,19 @@ private constructor(
 
         /** Alias for calling [Builder.cursor] with `cursor.orElse(null)`. */
         fun cursor(cursor: Optional<String>) = cursor(cursor.getOrNull())
+
+        /** The number of brands to return per page. Defaults to 100, which is also the maximum. */
+        fun limit(limit: Long?) = apply { this.limit = limit }
+
+        /**
+         * Alias for [Builder.limit].
+         *
+         * This unboxed primitive overload exists for backwards compatibility.
+         */
+        fun limit(limit: Long) = limit(limit as Long?)
+
+        /** Alias for calling [Builder.limit] with `limit.orElse(null)`. */
+        fun limit(limit: Optional<Long>) = limit(limit.getOrNull())
 
         fun additionalHeaders(additionalHeaders: Headers) = apply {
             this.additionalHeaders.clear()
@@ -163,7 +182,7 @@ private constructor(
          * Further updates to this [Builder] will not mutate the returned instance.
          */
         fun build(): BrandListParams =
-            BrandListParams(cursor, additionalHeaders.build(), additionalQueryParams.build())
+            BrandListParams(cursor, limit, additionalHeaders.build(), additionalQueryParams.build())
     }
 
     override fun _headers(): Headers = additionalHeaders
@@ -172,6 +191,7 @@ private constructor(
         QueryParams.builder()
             .apply {
                 cursor?.let { put("cursor", it) }
+                limit?.let { put("limit", it.toString()) }
                 putAll(additionalQueryParams)
             }
             .build()
@@ -183,12 +203,14 @@ private constructor(
 
         return other is BrandListParams &&
             cursor == other.cursor &&
+            limit == other.limit &&
             additionalHeaders == other.additionalHeaders &&
             additionalQueryParams == other.additionalQueryParams
     }
 
-    override fun hashCode(): Int = Objects.hash(cursor, additionalHeaders, additionalQueryParams)
+    override fun hashCode(): Int =
+        Objects.hash(cursor, limit, additionalHeaders, additionalQueryParams)
 
     override fun toString() =
-        "BrandListParams{cursor=$cursor, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
+        "BrandListParams{cursor=$cursor, limit=$limit, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }

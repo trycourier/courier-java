@@ -29,7 +29,8 @@ private constructor(
     ) : this(tenantId, mutableMapOf())
 
     /**
-     * Tenant id used to load brand/default preferences/context.
+     * Tenant id used to load brand/default preferences/context. Also selects the tenant whose
+     * template a `tenant/<template_id>` send renders.
      *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -73,7 +74,10 @@ private constructor(
             additionalProperties = messageContext.additionalProperties.toMutableMap()
         }
 
-        /** Tenant id used to load brand/default preferences/context. */
+        /**
+         * Tenant id used to load brand/default preferences/context. Also selects the tenant whose
+         * template a `tenant/<template_id>` send renders.
+         */
         fun tenantId(tenantId: String?) = tenantId(JsonField.ofNullable(tenantId))
 
         /** Alias for calling [Builder.tenantId] with `tenantId.orElse(null)`. */

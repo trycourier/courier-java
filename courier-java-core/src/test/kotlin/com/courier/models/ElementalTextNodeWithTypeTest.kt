@@ -20,8 +20,9 @@ internal class ElementalTextNodeWithTypeTest {
                 .loop("loop")
                 .ref("ref")
                 .align(ElementalTextNode.Align.LEFT)
-                .bold("bold")
-                .color("color")
+                .backgroundColor("background_color")
+                .borderColor("border_color")
+                .borderSize("border_size")
                 .content("content")
                 .addElement(
                     ElementalTextContent.builder()
@@ -43,7 +44,6 @@ internal class ElementalTextNodeWithTypeTest {
                 )
                 .fontSize("font_size")
                 .format(ElementalTextNode.Format.MARKDOWN)
-                .italic("italic")
                 .lineHeight("line_height")
                 .locales(
                     Locales.builder()
@@ -62,9 +62,8 @@ internal class ElementalTextNodeWithTypeTest {
                         )
                         .build()
                 )
-                .strikethrough("strikethrough")
+                .padding("padding")
                 .textStyle(TextStyle.TEXT)
-                .underline("underline")
                 .type(ElementalTextNodeWithType.Type.TEXT)
                 .build()
 
@@ -73,8 +72,9 @@ internal class ElementalTextNodeWithTypeTest {
         assertThat(elementalTextNodeWithType.loop()).contains("loop")
         assertThat(elementalTextNodeWithType.ref()).contains("ref")
         assertThat(elementalTextNodeWithType.align()).contains(ElementalTextNode.Align.LEFT)
-        assertThat(elementalTextNodeWithType.bold()).contains("bold")
-        assertThat(elementalTextNodeWithType.color()).contains("color")
+        assertThat(elementalTextNodeWithType.backgroundColor()).contains("background_color")
+        assertThat(elementalTextNodeWithType.borderColor()).contains("border_color")
+        assertThat(elementalTextNodeWithType.borderSize()).contains("border_size")
         assertThat(elementalTextNodeWithType.content()).contains("content")
         assertThat(elementalTextNodeWithType.elements().getOrNull())
             .containsExactly(
@@ -97,7 +97,6 @@ internal class ElementalTextNodeWithTypeTest {
             )
         assertThat(elementalTextNodeWithType.fontSize()).contains("font_size")
         assertThat(elementalTextNodeWithType.format()).contains(ElementalTextNode.Format.MARKDOWN)
-        assertThat(elementalTextNodeWithType.italic()).contains("italic")
         assertThat(elementalTextNodeWithType.lineHeight()).contains("line_height")
         assertThat(elementalTextNodeWithType.locales())
             .contains(
@@ -117,9 +116,8 @@ internal class ElementalTextNodeWithTypeTest {
                     )
                     .build()
             )
-        assertThat(elementalTextNodeWithType.strikethrough()).contains("strikethrough")
+        assertThat(elementalTextNodeWithType.padding()).contains("padding")
         assertThat(elementalTextNodeWithType.textStyle()).contains(TextStyle.TEXT)
-        assertThat(elementalTextNodeWithType.underline()).contains("underline")
         assertThat(elementalTextNodeWithType.type()).isEqualTo(ElementalTextNodeWithType.Type.TEXT)
     }
 
@@ -133,8 +131,9 @@ internal class ElementalTextNodeWithTypeTest {
                 .loop("loop")
                 .ref("ref")
                 .align(ElementalTextNode.Align.LEFT)
-                .bold("bold")
-                .color("color")
+                .backgroundColor("background_color")
+                .borderColor("border_color")
+                .borderSize("border_size")
                 .content("content")
                 .addElement(
                     ElementalTextContent.builder()
@@ -156,7 +155,6 @@ internal class ElementalTextNodeWithTypeTest {
                 )
                 .fontSize("font_size")
                 .format(ElementalTextNode.Format.MARKDOWN)
-                .italic("italic")
                 .lineHeight("line_height")
                 .locales(
                     Locales.builder()
@@ -175,9 +173,8 @@ internal class ElementalTextNodeWithTypeTest {
                         )
                         .build()
                 )
-                .strikethrough("strikethrough")
+                .padding("padding")
                 .textStyle(TextStyle.TEXT)
-                .underline("underline")
                 .type(ElementalTextNodeWithType.Type.TEXT)
                 .build()
 

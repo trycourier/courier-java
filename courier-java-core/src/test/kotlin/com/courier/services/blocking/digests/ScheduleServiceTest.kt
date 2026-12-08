@@ -20,7 +20,7 @@ internal class ScheduleServiceTest {
                 ScheduleListInstancesParams.builder()
                     .scheduleId("schedule_id")
                     .cursor("cursor")
-                    .limit(100L)
+                    .limit(1L)
                     .build()
             )
 

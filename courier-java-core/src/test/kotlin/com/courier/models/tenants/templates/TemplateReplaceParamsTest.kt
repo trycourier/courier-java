@@ -46,8 +46,9 @@ internal class TemplateReplaceParamsTest {
                                                     .loop("loop")
                                                     .ref("ref")
                                                     .align(ElementalTextNode.Align.LEFT)
-                                                    .bold("bold")
-                                                    .color("color")
+                                                    .backgroundColor("background_color")
+                                                    .borderColor("border_color")
+                                                    .borderSize("border_size")
                                                     .content("Hello {{name}}")
                                                     .addElement(
                                                         ElementalTextContent.builder()
@@ -69,7 +70,6 @@ internal class TemplateReplaceParamsTest {
                                                     )
                                                     .fontSize("font_size")
                                                     .format(ElementalTextNode.Format.MARKDOWN)
-                                                    .italic("italic")
                                                     .lineHeight("line_height")
                                                     .locales(
                                                         Locales.builder()
@@ -94,9 +94,8 @@ internal class TemplateReplaceParamsTest {
                                                             )
                                                             .build()
                                                     )
-                                                    .strikethrough("strikethrough")
+                                                    .padding("padding")
                                                     .textStyle(TextStyle.TEXT)
-                                                    .underline("underline")
                                                     .type(
                                                         ElementalNodeNonChannel.UnionMember0.Type
                                                             .TEXT
@@ -265,8 +264,9 @@ internal class TemplateReplaceParamsTest {
                                                         .loop("loop")
                                                         .ref("ref")
                                                         .align(ElementalTextNode.Align.LEFT)
-                                                        .bold("bold")
-                                                        .color("color")
+                                                        .backgroundColor("background_color")
+                                                        .borderColor("border_color")
+                                                        .borderSize("border_size")
                                                         .content("Hello {{name}}")
                                                         .addElement(
                                                             ElementalTextContent.builder()
@@ -290,7 +290,6 @@ internal class TemplateReplaceParamsTest {
                                                         )
                                                         .fontSize("font_size")
                                                         .format(ElementalTextNode.Format.MARKDOWN)
-                                                        .italic("italic")
                                                         .lineHeight("line_height")
                                                         .locales(
                                                             Locales.builder()
@@ -318,9 +317,8 @@ internal class TemplateReplaceParamsTest {
                                                                 )
                                                                 .build()
                                                         )
-                                                        .strikethrough("strikethrough")
+                                                        .padding("padding")
                                                         .textStyle(TextStyle.TEXT)
-                                                        .underline("underline")
                                                         .type(
                                                             ElementalNodeNonChannel.UnionMember0
                                                                 .Type
@@ -457,8 +455,9 @@ internal class TemplateReplaceParamsTest {
                                                     .loop("loop")
                                                     .ref("ref")
                                                     .align(ElementalTextNode.Align.LEFT)
-                                                    .bold("bold")
-                                                    .color("color")
+                                                    .backgroundColor("background_color")
+                                                    .borderColor("border_color")
+                                                    .borderSize("border_size")
                                                     .content("Hello {{name}}")
                                                     .addElement(
                                                         ElementalTextContent.builder()
@@ -480,7 +479,6 @@ internal class TemplateReplaceParamsTest {
                                                     )
                                                     .fontSize("font_size")
                                                     .format(ElementalTextNode.Format.MARKDOWN)
-                                                    .italic("italic")
                                                     .lineHeight("line_height")
                                                     .locales(
                                                         Locales.builder()
@@ -505,9 +503,8 @@ internal class TemplateReplaceParamsTest {
                                                             )
                                                             .build()
                                                     )
-                                                    .strikethrough("strikethrough")
+                                                    .padding("padding")
                                                     .textStyle(TextStyle.TEXT)
-                                                    .underline("underline")
                                                     .type(
                                                         ElementalNodeNonChannel.UnionMember0.Type
                                                             .TEXT

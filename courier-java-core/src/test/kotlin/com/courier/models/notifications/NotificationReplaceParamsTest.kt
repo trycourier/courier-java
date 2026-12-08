@@ -52,8 +52,9 @@ internal class NotificationReplaceParamsTest {
                                                     .loop("loop")
                                                     .ref("ref")
                                                     .align(ElementalTextNode.Align.LEFT)
-                                                    .bold("bold")
-                                                    .color("color")
+                                                    .backgroundColor("background_color")
+                                                    .borderColor("border_color")
+                                                    .borderSize("border_size")
                                                     .content("Updated content.")
                                                     .addElement(
                                                         ElementalTextContent.builder()
@@ -75,7 +76,6 @@ internal class NotificationReplaceParamsTest {
                                                     )
                                                     .fontSize("font_size")
                                                     .format(ElementalTextNode.Format.MARKDOWN)
-                                                    .italic("italic")
                                                     .lineHeight("line_height")
                                                     .locales(
                                                         Locales.builder()
@@ -100,9 +100,8 @@ internal class NotificationReplaceParamsTest {
                                                             )
                                                             .build()
                                                     )
-                                                    .strikethrough("strikethrough")
+                                                    .padding("padding")
                                                     .textStyle(TextStyle.TEXT)
-                                                    .underline("underline")
                                                     .type(
                                                         ElementalNodeNonChannel.UnionMember0.Type
                                                             .TEXT
@@ -256,8 +255,9 @@ internal class NotificationReplaceParamsTest {
                                                         .loop("loop")
                                                         .ref("ref")
                                                         .align(ElementalTextNode.Align.LEFT)
-                                                        .bold("bold")
-                                                        .color("color")
+                                                        .backgroundColor("background_color")
+                                                        .borderColor("border_color")
+                                                        .borderSize("border_size")
                                                         .content("Updated content.")
                                                         .addElement(
                                                             ElementalTextContent.builder()
@@ -281,7 +281,6 @@ internal class NotificationReplaceParamsTest {
                                                         )
                                                         .fontSize("font_size")
                                                         .format(ElementalTextNode.Format.MARKDOWN)
-                                                        .italic("italic")
                                                         .lineHeight("line_height")
                                                         .locales(
                                                             Locales.builder()
@@ -309,9 +308,8 @@ internal class NotificationReplaceParamsTest {
                                                                 )
                                                                 .build()
                                                         )
-                                                        .strikethrough("strikethrough")
+                                                        .padding("padding")
                                                         .textStyle(TextStyle.TEXT)
-                                                        .underline("underline")
                                                         .type(
                                                             ElementalNodeNonChannel.UnionMember0
                                                                 .Type
@@ -421,8 +419,9 @@ internal class NotificationReplaceParamsTest {
                                                     .loop("loop")
                                                     .ref("ref")
                                                     .align(ElementalTextNode.Align.LEFT)
-                                                    .bold("bold")
-                                                    .color("color")
+                                                    .backgroundColor("background_color")
+                                                    .borderColor("border_color")
+                                                    .borderSize("border_size")
                                                     .content("Updated content.")
                                                     .addElement(
                                                         ElementalTextContent.builder()
@@ -444,7 +443,6 @@ internal class NotificationReplaceParamsTest {
                                                     )
                                                     .fontSize("font_size")
                                                     .format(ElementalTextNode.Format.MARKDOWN)
-                                                    .italic("italic")
                                                     .lineHeight("line_height")
                                                     .locales(
                                                         Locales.builder()
@@ -469,9 +467,8 @@ internal class NotificationReplaceParamsTest {
                                                             )
                                                             .build()
                                                     )
-                                                    .strikethrough("strikethrough")
+                                                    .padding("padding")
                                                     .textStyle(TextStyle.TEXT)
-                                                    .underline("underline")
                                                     .type(
                                                         ElementalNodeNonChannel.UnionMember0.Type
                                                             .TEXT

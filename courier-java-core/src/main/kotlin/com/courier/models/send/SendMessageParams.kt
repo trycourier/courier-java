@@ -631,6 +631,10 @@ private constructor(
         fun routing(): Optional<Routing> = routing.getOptional("routing")
 
         /**
+         * The template to send: a workspace template's id or alias. To send a tenant's own version
+         * of a template, use `tenant/<template_id>` (the word `tenant` is literal) and set the
+         * tenant in `context.tenant_id`.
+         *
          * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
          *   server responded with an unexpected value).
          */
@@ -983,6 +987,11 @@ private constructor(
              */
             fun routing(routing: JsonField<Routing>) = apply { this.routing = routing }
 
+            /**
+             * The template to send: a workspace template's id or alias. To send a tenant's own
+             * version of a template, use `tenant/<template_id>` (the word `tenant` is literal) and
+             * set the tenant in `context.tenant_id`.
+             */
             fun template(template: String?) = template(JsonField.ofNullable(template))
 
             /** Alias for calling [Builder.template] with `template.orElse(null)`. */

@@ -28,18 +28,17 @@ private constructor(
     private val loop: JsonField<String>,
     private val ref: JsonField<String>,
     private val align: JsonField<Align>,
-    private val bold: JsonField<String>,
-    private val color: JsonField<String>,
+    private val backgroundColor: JsonField<String>,
+    private val borderColor: JsonField<String>,
+    private val borderSize: JsonField<String>,
     private val content: JsonField<String>,
     private val elements: JsonField<List<ElementalTextContent>>,
     private val fontSize: JsonField<String>,
     private val format: JsonField<Format>,
-    private val italic: JsonField<String>,
     private val lineHeight: JsonField<String>,
     private val locales: JsonField<Locales>,
-    private val strikethrough: JsonField<String>,
+    private val padding: JsonField<String>,
     private val textStyle: JsonField<TextStyle>,
-    private val underline: JsonField<String>,
     private val additionalProperties: MutableMap<String, JsonValue>,
 ) {
 
@@ -52,44 +51,46 @@ private constructor(
         @JsonProperty("loop") @ExcludeMissing loop: JsonField<String> = JsonMissing.of(),
         @JsonProperty("ref") @ExcludeMissing ref: JsonField<String> = JsonMissing.of(),
         @JsonProperty("align") @ExcludeMissing align: JsonField<Align> = JsonMissing.of(),
-        @JsonProperty("bold") @ExcludeMissing bold: JsonField<String> = JsonMissing.of(),
-        @JsonProperty("color") @ExcludeMissing color: JsonField<String> = JsonMissing.of(),
+        @JsonProperty("background_color")
+        @ExcludeMissing
+        backgroundColor: JsonField<String> = JsonMissing.of(),
+        @JsonProperty("border_color")
+        @ExcludeMissing
+        borderColor: JsonField<String> = JsonMissing.of(),
+        @JsonProperty("border_size")
+        @ExcludeMissing
+        borderSize: JsonField<String> = JsonMissing.of(),
         @JsonProperty("content") @ExcludeMissing content: JsonField<String> = JsonMissing.of(),
         @JsonProperty("elements")
         @ExcludeMissing
         elements: JsonField<List<ElementalTextContent>> = JsonMissing.of(),
         @JsonProperty("font_size") @ExcludeMissing fontSize: JsonField<String> = JsonMissing.of(),
         @JsonProperty("format") @ExcludeMissing format: JsonField<Format> = JsonMissing.of(),
-        @JsonProperty("italic") @ExcludeMissing italic: JsonField<String> = JsonMissing.of(),
         @JsonProperty("line_height")
         @ExcludeMissing
         lineHeight: JsonField<String> = JsonMissing.of(),
         @JsonProperty("locales") @ExcludeMissing locales: JsonField<Locales> = JsonMissing.of(),
-        @JsonProperty("strikethrough")
-        @ExcludeMissing
-        strikethrough: JsonField<String> = JsonMissing.of(),
+        @JsonProperty("padding") @ExcludeMissing padding: JsonField<String> = JsonMissing.of(),
         @JsonProperty("text_style")
         @ExcludeMissing
         textStyle: JsonField<TextStyle> = JsonMissing.of(),
-        @JsonProperty("underline") @ExcludeMissing underline: JsonField<String> = JsonMissing.of(),
     ) : this(
         channels,
         if_,
         loop,
         ref,
         align,
-        bold,
-        color,
+        backgroundColor,
+        borderColor,
+        borderSize,
         content,
         elements,
         fontSize,
         format,
-        italic,
         lineHeight,
         locales,
-        strikethrough,
+        padding,
         textStyle,
-        underline,
         mutableMapOf(),
     )
 
@@ -129,20 +130,28 @@ private constructor(
     fun align(): Optional<Align> = align.getOptional("align")
 
     /**
-     * Apply bold to the text
+     * A background color for the text block. Any valid CSS color value.
      *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
      */
-    fun bold(): Optional<String> = bold.getOptional("bold")
+    fun backgroundColor(): Optional<String> = backgroundColor.getOptional("background_color")
 
     /**
-     * Specifies the color of text. Can be any valid css color value
+     * A border color for the text block. Any valid CSS color value.
      *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
      */
-    fun color(): Optional<String> = color.getOptional("color")
+    fun borderColor(): Optional<String> = borderColor.getOptional("border_color")
+
+    /**
+     * The border width for the text block, e.g. `1px`.
+     *
+     * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun borderSize(): Optional<String> = borderSize.getOptional("border_size")
 
     /**
      * The text content displayed in the notification. Either this field must be specified, or the
@@ -178,14 +187,6 @@ private constructor(
     fun format(): Optional<Format> = format.getOptional("format")
 
     /**
-     * Apply italics to the text
-     *
-     * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
-     *   server responded with an unexpected value).
-     */
-    fun italic(): Optional<String> = italic.getOptional("italic")
-
-    /**
      * CSS line height for this text block, as a px value or a unitless multiplier, e.g. `24px` or
      * `1.5`. Email only.
      *
@@ -205,12 +206,12 @@ private constructor(
     fun locales(): Optional<Locales> = locales.getOptional("locales")
 
     /**
-     * Apply a strike through the text
+     * CSS padding for the text block, e.g. `8px 16px`.
      *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
      */
-    fun strikethrough(): Optional<String> = strikethrough.getOptional("strikethrough")
+    fun padding(): Optional<String> = padding.getOptional("padding")
 
     /**
      * Allows the text to be rendered as a heading level.
@@ -219,14 +220,6 @@ private constructor(
      *   server responded with an unexpected value).
      */
     fun textStyle(): Optional<TextStyle> = textStyle.getOptional("text_style")
-
-    /**
-     * Apply an underline to the text
-     *
-     * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
-     *   server responded with an unexpected value).
-     */
-    fun underline(): Optional<String> = underline.getOptional("underline")
 
     /**
      * Returns the raw JSON value of [channels].
@@ -264,18 +257,29 @@ private constructor(
     @JsonProperty("align") @ExcludeMissing fun _align(): JsonField<Align> = align
 
     /**
-     * Returns the raw JSON value of [bold].
+     * Returns the raw JSON value of [backgroundColor].
      *
-     * Unlike [bold], this method doesn't throw if the JSON field has an unexpected type.
+     * Unlike [backgroundColor], this method doesn't throw if the JSON field has an unexpected type.
      */
-    @JsonProperty("bold") @ExcludeMissing fun _bold(): JsonField<String> = bold
+    @JsonProperty("background_color")
+    @ExcludeMissing
+    fun _backgroundColor(): JsonField<String> = backgroundColor
 
     /**
-     * Returns the raw JSON value of [color].
+     * Returns the raw JSON value of [borderColor].
      *
-     * Unlike [color], this method doesn't throw if the JSON field has an unexpected type.
+     * Unlike [borderColor], this method doesn't throw if the JSON field has an unexpected type.
      */
-    @JsonProperty("color") @ExcludeMissing fun _color(): JsonField<String> = color
+    @JsonProperty("border_color")
+    @ExcludeMissing
+    fun _borderColor(): JsonField<String> = borderColor
+
+    /**
+     * Returns the raw JSON value of [borderSize].
+     *
+     * Unlike [borderSize], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("border_size") @ExcludeMissing fun _borderSize(): JsonField<String> = borderSize
 
     /**
      * Returns the raw JSON value of [content].
@@ -308,13 +312,6 @@ private constructor(
     @JsonProperty("format") @ExcludeMissing fun _format(): JsonField<Format> = format
 
     /**
-     * Returns the raw JSON value of [italic].
-     *
-     * Unlike [italic], this method doesn't throw if the JSON field has an unexpected type.
-     */
-    @JsonProperty("italic") @ExcludeMissing fun _italic(): JsonField<String> = italic
-
-    /**
      * Returns the raw JSON value of [lineHeight].
      *
      * Unlike [lineHeight], this method doesn't throw if the JSON field has an unexpected type.
@@ -329,13 +326,11 @@ private constructor(
     @JsonProperty("locales") @ExcludeMissing fun _locales(): JsonField<Locales> = locales
 
     /**
-     * Returns the raw JSON value of [strikethrough].
+     * Returns the raw JSON value of [padding].
      *
-     * Unlike [strikethrough], this method doesn't throw if the JSON field has an unexpected type.
+     * Unlike [padding], this method doesn't throw if the JSON field has an unexpected type.
      */
-    @JsonProperty("strikethrough")
-    @ExcludeMissing
-    fun _strikethrough(): JsonField<String> = strikethrough
+    @JsonProperty("padding") @ExcludeMissing fun _padding(): JsonField<String> = padding
 
     /**
      * Returns the raw JSON value of [textStyle].
@@ -343,13 +338,6 @@ private constructor(
      * Unlike [textStyle], this method doesn't throw if the JSON field has an unexpected type.
      */
     @JsonProperty("text_style") @ExcludeMissing fun _textStyle(): JsonField<TextStyle> = textStyle
-
-    /**
-     * Returns the raw JSON value of [underline].
-     *
-     * Unlike [underline], this method doesn't throw if the JSON field has an unexpected type.
-     */
-    @JsonProperty("underline") @ExcludeMissing fun _underline(): JsonField<String> = underline
 
     @JsonAnySetter
     private fun putAdditionalProperty(key: String, value: JsonValue) {
@@ -377,18 +365,17 @@ private constructor(
         private var loop: JsonField<String> = JsonMissing.of()
         private var ref: JsonField<String> = JsonMissing.of()
         private var align: JsonField<Align> = JsonMissing.of()
-        private var bold: JsonField<String> = JsonMissing.of()
-        private var color: JsonField<String> = JsonMissing.of()
+        private var backgroundColor: JsonField<String> = JsonMissing.of()
+        private var borderColor: JsonField<String> = JsonMissing.of()
+        private var borderSize: JsonField<String> = JsonMissing.of()
         private var content: JsonField<String> = JsonMissing.of()
         private var elements: JsonField<MutableList<ElementalTextContent>>? = null
         private var fontSize: JsonField<String> = JsonMissing.of()
         private var format: JsonField<Format> = JsonMissing.of()
-        private var italic: JsonField<String> = JsonMissing.of()
         private var lineHeight: JsonField<String> = JsonMissing.of()
         private var locales: JsonField<Locales> = JsonMissing.of()
-        private var strikethrough: JsonField<String> = JsonMissing.of()
+        private var padding: JsonField<String> = JsonMissing.of()
         private var textStyle: JsonField<TextStyle> = JsonMissing.of()
-        private var underline: JsonField<String> = JsonMissing.of()
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
         @JvmSynthetic
@@ -398,18 +385,17 @@ private constructor(
             loop = elementalTextNode.loop
             ref = elementalTextNode.ref
             align = elementalTextNode.align
-            bold = elementalTextNode.bold
-            color = elementalTextNode.color
+            backgroundColor = elementalTextNode.backgroundColor
+            borderColor = elementalTextNode.borderColor
+            borderSize = elementalTextNode.borderSize
             content = elementalTextNode.content
             elements = elementalTextNode.elements.map { it.toMutableList() }
             fontSize = elementalTextNode.fontSize
             format = elementalTextNode.format
-            italic = elementalTextNode.italic
             lineHeight = elementalTextNode.lineHeight
             locales = elementalTextNode.locales
-            strikethrough = elementalTextNode.strikethrough
+            padding = elementalTextNode.padding
             textStyle = elementalTextNode.textStyle
-            underline = elementalTextNode.underline
             additionalProperties = elementalTextNode.additionalProperties.toMutableMap()
         }
 
@@ -491,33 +477,54 @@ private constructor(
          */
         fun align(align: JsonField<Align>) = apply { this.align = align }
 
-        /** Apply bold to the text */
-        fun bold(bold: String?) = bold(JsonField.ofNullable(bold))
+        /** A background color for the text block. Any valid CSS color value. */
+        fun backgroundColor(backgroundColor: String?) =
+            backgroundColor(JsonField.ofNullable(backgroundColor))
 
-        /** Alias for calling [Builder.bold] with `bold.orElse(null)`. */
-        fun bold(bold: Optional<String>) = bold(bold.getOrNull())
-
-        /**
-         * Sets [Builder.bold] to an arbitrary JSON value.
-         *
-         * You should usually call [Builder.bold] with a well-typed [String] value instead. This
-         * method is primarily for setting the field to an undocumented or not yet supported value.
-         */
-        fun bold(bold: JsonField<String>) = apply { this.bold = bold }
-
-        /** Specifies the color of text. Can be any valid css color value */
-        fun color(color: String?) = color(JsonField.ofNullable(color))
-
-        /** Alias for calling [Builder.color] with `color.orElse(null)`. */
-        fun color(color: Optional<String>) = color(color.getOrNull())
+        /** Alias for calling [Builder.backgroundColor] with `backgroundColor.orElse(null)`. */
+        fun backgroundColor(backgroundColor: Optional<String>) =
+            backgroundColor(backgroundColor.getOrNull())
 
         /**
-         * Sets [Builder.color] to an arbitrary JSON value.
+         * Sets [Builder.backgroundColor] to an arbitrary JSON value.
          *
-         * You should usually call [Builder.color] with a well-typed [String] value instead. This
-         * method is primarily for setting the field to an undocumented or not yet supported value.
+         * You should usually call [Builder.backgroundColor] with a well-typed [String] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
          */
-        fun color(color: JsonField<String>) = apply { this.color = color }
+        fun backgroundColor(backgroundColor: JsonField<String>) = apply {
+            this.backgroundColor = backgroundColor
+        }
+
+        /** A border color for the text block. Any valid CSS color value. */
+        fun borderColor(borderColor: String?) = borderColor(JsonField.ofNullable(borderColor))
+
+        /** Alias for calling [Builder.borderColor] with `borderColor.orElse(null)`. */
+        fun borderColor(borderColor: Optional<String>) = borderColor(borderColor.getOrNull())
+
+        /**
+         * Sets [Builder.borderColor] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.borderColor] with a well-typed [String] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun borderColor(borderColor: JsonField<String>) = apply { this.borderColor = borderColor }
+
+        /** The border width for the text block, e.g. `1px`. */
+        fun borderSize(borderSize: String?) = borderSize(JsonField.ofNullable(borderSize))
+
+        /** Alias for calling [Builder.borderSize] with `borderSize.orElse(null)`. */
+        fun borderSize(borderSize: Optional<String>) = borderSize(borderSize.getOrNull())
+
+        /**
+         * Sets [Builder.borderSize] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.borderSize] with a well-typed [String] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun borderSize(borderSize: JsonField<String>) = apply { this.borderSize = borderSize }
 
         /**
          * The text content displayed in the notification. Either this field must be specified, or
@@ -597,20 +604,6 @@ private constructor(
          */
         fun format(format: JsonField<Format>) = apply { this.format = format }
 
-        /** Apply italics to the text */
-        fun italic(italic: String?) = italic(JsonField.ofNullable(italic))
-
-        /** Alias for calling [Builder.italic] with `italic.orElse(null)`. */
-        fun italic(italic: Optional<String>) = italic(italic.getOrNull())
-
-        /**
-         * Sets [Builder.italic] to an arbitrary JSON value.
-         *
-         * You should usually call [Builder.italic] with a well-typed [String] value instead. This
-         * method is primarily for setting the field to an undocumented or not yet supported value.
-         */
-        fun italic(italic: JsonField<String>) = apply { this.italic = italic }
-
         /**
          * CSS line height for this text block, as a px value or a unitless multiplier, e.g. `24px`
          * or `1.5`. Email only.
@@ -647,24 +640,19 @@ private constructor(
          */
         fun locales(locales: JsonField<Locales>) = apply { this.locales = locales }
 
-        /** Apply a strike through the text */
-        fun strikethrough(strikethrough: String?) =
-            strikethrough(JsonField.ofNullable(strikethrough))
+        /** CSS padding for the text block, e.g. `8px 16px`. */
+        fun padding(padding: String?) = padding(JsonField.ofNullable(padding))
 
-        /** Alias for calling [Builder.strikethrough] with `strikethrough.orElse(null)`. */
-        fun strikethrough(strikethrough: Optional<String>) =
-            strikethrough(strikethrough.getOrNull())
+        /** Alias for calling [Builder.padding] with `padding.orElse(null)`. */
+        fun padding(padding: Optional<String>) = padding(padding.getOrNull())
 
         /**
-         * Sets [Builder.strikethrough] to an arbitrary JSON value.
+         * Sets [Builder.padding] to an arbitrary JSON value.
          *
-         * You should usually call [Builder.strikethrough] with a well-typed [String] value instead.
-         * This method is primarily for setting the field to an undocumented or not yet supported
-         * value.
+         * You should usually call [Builder.padding] with a well-typed [String] value instead. This
+         * method is primarily for setting the field to an undocumented or not yet supported value.
          */
-        fun strikethrough(strikethrough: JsonField<String>) = apply {
-            this.strikethrough = strikethrough
-        }
+        fun padding(padding: JsonField<String>) = apply { this.padding = padding }
 
         /** Allows the text to be rendered as a heading level. */
         fun textStyle(textStyle: TextStyle?) = textStyle(JsonField.ofNullable(textStyle))
@@ -680,21 +668,6 @@ private constructor(
          * value.
          */
         fun textStyle(textStyle: JsonField<TextStyle>) = apply { this.textStyle = textStyle }
-
-        /** Apply an underline to the text */
-        fun underline(underline: String?) = underline(JsonField.ofNullable(underline))
-
-        /** Alias for calling [Builder.underline] with `underline.orElse(null)`. */
-        fun underline(underline: Optional<String>) = underline(underline.getOrNull())
-
-        /**
-         * Sets [Builder.underline] to an arbitrary JSON value.
-         *
-         * You should usually call [Builder.underline] with a well-typed [String] value instead.
-         * This method is primarily for setting the field to an undocumented or not yet supported
-         * value.
-         */
-        fun underline(underline: JsonField<String>) = apply { this.underline = underline }
 
         fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
             this.additionalProperties.clear()
@@ -727,18 +700,17 @@ private constructor(
                 loop,
                 ref,
                 align,
-                bold,
-                color,
+                backgroundColor,
+                borderColor,
+                borderSize,
                 content,
                 (elements ?: JsonMissing.of()).map { it.toImmutable() },
                 fontSize,
                 format,
-                italic,
                 lineHeight,
                 locales,
-                strikethrough,
+                padding,
                 textStyle,
-                underline,
                 additionalProperties.toMutableMap(),
             )
     }
@@ -763,18 +735,17 @@ private constructor(
         loop()
         ref()
         align().ifPresent { it.validate() }
-        bold()
-        color()
+        backgroundColor()
+        borderColor()
+        borderSize()
         content()
         elements().ifPresent { it.forEach { it.validate() } }
         fontSize()
         format().ifPresent { it.validate() }
-        italic()
         lineHeight()
         locales().ifPresent { it.validate() }
-        strikethrough()
+        padding()
         textStyle().ifPresent { it.validate() }
-        underline()
         validated = true
     }
 
@@ -798,18 +769,17 @@ private constructor(
             (if (loop.asKnown().isPresent) 1 else 0) +
             (if (ref.asKnown().isPresent) 1 else 0) +
             (align.asKnown().getOrNull()?.validity() ?: 0) +
-            (if (bold.asKnown().isPresent) 1 else 0) +
-            (if (color.asKnown().isPresent) 1 else 0) +
+            (if (backgroundColor.asKnown().isPresent) 1 else 0) +
+            (if (borderColor.asKnown().isPresent) 1 else 0) +
+            (if (borderSize.asKnown().isPresent) 1 else 0) +
             (if (content.asKnown().isPresent) 1 else 0) +
             (elements.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
             (if (fontSize.asKnown().isPresent) 1 else 0) +
             (format.asKnown().getOrNull()?.validity() ?: 0) +
-            (if (italic.asKnown().isPresent) 1 else 0) +
             (if (lineHeight.asKnown().isPresent) 1 else 0) +
             (locales.asKnown().getOrNull()?.validity() ?: 0) +
-            (if (strikethrough.asKnown().isPresent) 1 else 0) +
-            (textStyle.asKnown().getOrNull()?.validity() ?: 0) +
-            (if (underline.asKnown().isPresent) 1 else 0)
+            (if (padding.asKnown().isPresent) 1 else 0) +
+            (textStyle.asKnown().getOrNull()?.validity() ?: 0)
 
     /** Text alignment. */
     class Align @JsonCreator private constructor(private val value: JsonField<String>) : Enum {
@@ -1091,18 +1061,17 @@ private constructor(
             loop == other.loop &&
             ref == other.ref &&
             align == other.align &&
-            bold == other.bold &&
-            color == other.color &&
+            backgroundColor == other.backgroundColor &&
+            borderColor == other.borderColor &&
+            borderSize == other.borderSize &&
             content == other.content &&
             elements == other.elements &&
             fontSize == other.fontSize &&
             format == other.format &&
-            italic == other.italic &&
             lineHeight == other.lineHeight &&
             locales == other.locales &&
-            strikethrough == other.strikethrough &&
+            padding == other.padding &&
             textStyle == other.textStyle &&
-            underline == other.underline &&
             additionalProperties == other.additionalProperties
     }
 
@@ -1113,18 +1082,17 @@ private constructor(
             loop,
             ref,
             align,
-            bold,
-            color,
+            backgroundColor,
+            borderColor,
+            borderSize,
             content,
             elements,
             fontSize,
             format,
-            italic,
             lineHeight,
             locales,
-            strikethrough,
+            padding,
             textStyle,
-            underline,
             additionalProperties,
         )
     }
@@ -1132,5 +1100,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "ElementalTextNode{channels=$channels, if_=$if_, loop=$loop, ref=$ref, align=$align, bold=$bold, color=$color, content=$content, elements=$elements, fontSize=$fontSize, format=$format, italic=$italic, lineHeight=$lineHeight, locales=$locales, strikethrough=$strikethrough, textStyle=$textStyle, underline=$underline, additionalProperties=$additionalProperties}"
+        "ElementalTextNode{channels=$channels, if_=$if_, loop=$loop, ref=$ref, align=$align, backgroundColor=$backgroundColor, borderColor=$borderColor, borderSize=$borderSize, content=$content, elements=$elements, fontSize=$fontSize, format=$format, lineHeight=$lineHeight, locales=$locales, padding=$padding, textStyle=$textStyle, additionalProperties=$additionalProperties}"
 }
