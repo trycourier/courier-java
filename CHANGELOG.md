@@ -1,5 +1,18 @@
 # Changelog
 
+## [7.5.1](https://github.com/trycourier/courier-java/compare/v7.5.0...v7.5.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **api:** require type on every Elemental node in requests ([#222](https://github.com/trycourier/courier-java/issues/222)) ([8903a76](https://github.com/trycourier/courier-java/commit/8903a76260d8a362692cd4193f70f5d9a2c9ec7a))
+
+
+### Documentation
+
+* **api:** correct wait_period and x-idempotency-expiration descriptions ([#223](https://github.com/trycourier/courier-java/issues/223)) ([c9eb9f3](https://github.com/trycourier/courier-java/commit/c9eb9f3296b82c32cf09422159eaf1a565ce3a4d))
+* **api:** re-adding a list subscriber keeps their preferences ([#220](https://github.com/trycourier/courier-java/issues/220)) ([2cf3cc6](https://github.com/trycourier/courier-java/commit/2cf3cc6662b34e32a1aaa5ebbdc4dde9ab4f9d2d))
+
 ## [7.5.0](https://github.com/trycourier/courier-java/compare/v7.4.3...v7.5.0) (2026-12-07)
 
 
