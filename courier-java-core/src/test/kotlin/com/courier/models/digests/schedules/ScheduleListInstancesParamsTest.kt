@@ -13,7 +13,7 @@ internal class ScheduleListInstancesParamsTest {
         ScheduleListInstancesParams.builder()
             .scheduleId("schedule_id")
             .cursor("cursor")
-            .limit(100L)
+            .limit(1L)
             .build()
     }
 
@@ -32,13 +32,13 @@ internal class ScheduleListInstancesParamsTest {
             ScheduleListInstancesParams.builder()
                 .scheduleId("schedule_id")
                 .cursor("cursor")
-                .limit(100L)
+                .limit(1L)
                 .build()
 
         val queryParams = params._queryParams()
 
         assertThat(queryParams)
-            .isEqualTo(QueryParams.builder().put("cursor", "cursor").put("limit", "100").build())
+            .isEqualTo(QueryParams.builder().put("cursor", "cursor").put("limit", "1").build())
     }
 
     @Test

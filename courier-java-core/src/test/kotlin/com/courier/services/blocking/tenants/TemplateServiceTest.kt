@@ -126,8 +126,9 @@ internal class TemplateServiceTest {
                                                             .loop("loop")
                                                             .ref("ref")
                                                             .align(ElementalTextNode.Align.LEFT)
-                                                            .bold("bold")
-                                                            .color("color")
+                                                            .backgroundColor("background_color")
+                                                            .borderColor("border_color")
+                                                            .borderSize("border_size")
                                                             .content("Hello {{name}}")
                                                             .addElement(
                                                                 ElementalTextContent.builder()
@@ -154,7 +155,6 @@ internal class TemplateServiceTest {
                                                             .format(
                                                                 ElementalTextNode.Format.MARKDOWN
                                                             )
-                                                            .italic("italic")
                                                             .lineHeight("line_height")
                                                             .locales(
                                                                 Locales.builder()
@@ -184,9 +184,8 @@ internal class TemplateServiceTest {
                                                                     )
                                                                     .build()
                                                             )
-                                                            .strikethrough("strikethrough")
+                                                            .padding("padding")
                                                             .textStyle(TextStyle.TEXT)
-                                                            .underline("underline")
                                                             .type(
                                                                 ElementalNodeNonChannel.UnionMember0
                                                                     .Type

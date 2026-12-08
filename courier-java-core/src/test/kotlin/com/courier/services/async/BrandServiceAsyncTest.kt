@@ -309,7 +309,7 @@ internal class BrandServiceAsyncTest {
         val brandServiceAsync = client.brands()
 
         val brandsFuture =
-            brandServiceAsync.list(BrandListParams.builder().cursor("cursor").build())
+            brandServiceAsync.list(BrandListParams.builder().cursor("cursor").limit(1L).build())
 
         val brands = brandsFuture.get()
         brands.validate()

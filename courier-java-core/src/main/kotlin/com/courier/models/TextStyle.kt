@@ -26,6 +26,8 @@ class TextStyle @JsonCreator private constructor(private val value: JsonField<St
 
         @JvmField val H2 = of("h2")
 
+        @JvmField val H3 = of("h3")
+
         @JvmField val SUBTEXT = of("subtext")
 
         @JvmStatic fun of(value: String) = TextStyle(JsonField.of(value))
@@ -36,6 +38,7 @@ class TextStyle @JsonCreator private constructor(private val value: JsonField<St
         TEXT,
         H1,
         H2,
+        H3,
         SUBTEXT,
     }
 
@@ -52,6 +55,7 @@ class TextStyle @JsonCreator private constructor(private val value: JsonField<St
         TEXT,
         H1,
         H2,
+        H3,
         SUBTEXT,
         /** An enum member indicating that [TextStyle] was instantiated with an unknown value. */
         _UNKNOWN,
@@ -69,6 +73,7 @@ class TextStyle @JsonCreator private constructor(private val value: JsonField<St
             TEXT -> Value.TEXT
             H1 -> Value.H1
             H2 -> Value.H2
+            H3 -> Value.H3
             SUBTEXT -> Value.SUBTEXT
             else -> Value._UNKNOWN
         }
@@ -86,6 +91,7 @@ class TextStyle @JsonCreator private constructor(private val value: JsonField<St
             TEXT -> Known.TEXT
             H1 -> Known.H1
             H2 -> Known.H2
+            H3 -> Known.H3
             SUBTEXT -> Known.SUBTEXT
             else -> throw CourierInvalidDataException("Unknown TextStyle: $value")
         }

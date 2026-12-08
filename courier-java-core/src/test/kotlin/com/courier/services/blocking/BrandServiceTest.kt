@@ -305,7 +305,7 @@ internal class BrandServiceTest {
         val client = CourierOkHttpClient.builder().apiKey("My API Key").build()
         val brandService = client.brands()
 
-        val brands = brandService.list(BrandListParams.builder().cursor("cursor").build())
+        val brands = brandService.list(BrandListParams.builder().cursor("cursor").limit(1L).build())
 
         brands.validate()
     }

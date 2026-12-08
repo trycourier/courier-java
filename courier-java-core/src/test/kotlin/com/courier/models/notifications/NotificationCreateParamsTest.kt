@@ -58,8 +58,9 @@ internal class NotificationCreateParamsTest {
                                                     .loop("loop")
                                                     .ref("ref")
                                                     .align(ElementalTextNode.Align.LEFT)
-                                                    .bold("bold")
-                                                    .color("color")
+                                                    .backgroundColor("background_color")
+                                                    .borderColor("border_color")
+                                                    .borderSize("border_size")
                                                     .content("Hello {{data.name}}.")
                                                     .addElement(
                                                         ElementalTextContent.builder()
@@ -81,7 +82,6 @@ internal class NotificationCreateParamsTest {
                                                     )
                                                     .fontSize("font_size")
                                                     .format(ElementalTextNode.Format.MARKDOWN)
-                                                    .italic("italic")
                                                     .lineHeight("line_height")
                                                     .locales(
                                                         Locales.builder()
@@ -106,9 +106,8 @@ internal class NotificationCreateParamsTest {
                                                             )
                                                             .build()
                                                     )
-                                                    .strikethrough("strikethrough")
+                                                    .padding("padding")
                                                     .textStyle(TextStyle.TEXT)
-                                                    .underline("underline")
                                                     .type(
                                                         ElementalNodeNonChannel.UnionMember0.Type
                                                             .TEXT
@@ -225,8 +224,9 @@ internal class NotificationCreateParamsTest {
                                                         .loop("loop")
                                                         .ref("ref")
                                                         .align(ElementalTextNode.Align.LEFT)
-                                                        .bold("bold")
-                                                        .color("color")
+                                                        .backgroundColor("background_color")
+                                                        .borderColor("border_color")
+                                                        .borderSize("border_size")
                                                         .content("Hello {{data.name}}.")
                                                         .addElement(
                                                             ElementalTextContent.builder()
@@ -250,7 +250,6 @@ internal class NotificationCreateParamsTest {
                                                         )
                                                         .fontSize("font_size")
                                                         .format(ElementalTextNode.Format.MARKDOWN)
-                                                        .italic("italic")
                                                         .lineHeight("line_height")
                                                         .locales(
                                                             Locales.builder()
@@ -278,9 +277,8 @@ internal class NotificationCreateParamsTest {
                                                                 )
                                                                 .build()
                                                         )
-                                                        .strikethrough("strikethrough")
+                                                        .padding("padding")
                                                         .textStyle(TextStyle.TEXT)
-                                                        .underline("underline")
                                                         .type(
                                                             ElementalNodeNonChannel.UnionMember0
                                                                 .Type
@@ -457,8 +455,9 @@ internal class NotificationCreateParamsTest {
                                                         .loop("loop")
                                                         .ref("ref")
                                                         .align(ElementalTextNode.Align.LEFT)
-                                                        .bold("bold")
-                                                        .color("color")
+                                                        .backgroundColor("background_color")
+                                                        .borderColor("border_color")
+                                                        .borderSize("border_size")
                                                         .content("Hello {{data.name}}.")
                                                         .addElement(
                                                             ElementalTextContent.builder()
@@ -482,7 +481,6 @@ internal class NotificationCreateParamsTest {
                                                         )
                                                         .fontSize("font_size")
                                                         .format(ElementalTextNode.Format.MARKDOWN)
-                                                        .italic("italic")
                                                         .lineHeight("line_height")
                                                         .locales(
                                                             Locales.builder()
@@ -510,9 +508,8 @@ internal class NotificationCreateParamsTest {
                                                                 )
                                                                 .build()
                                                         )
-                                                        .strikethrough("strikethrough")
+                                                        .padding("padding")
                                                         .textStyle(TextStyle.TEXT)
-                                                        .underline("underline")
                                                         .type(
                                                             ElementalNodeNonChannel.UnionMember0
                                                                 .Type
@@ -627,8 +624,9 @@ internal class NotificationCreateParamsTest {
                                                     .loop("loop")
                                                     .ref("ref")
                                                     .align(ElementalTextNode.Align.LEFT)
-                                                    .bold("bold")
-                                                    .color("color")
+                                                    .backgroundColor("background_color")
+                                                    .borderColor("border_color")
+                                                    .borderSize("border_size")
                                                     .content("Hello {{data.name}}.")
                                                     .addElement(
                                                         ElementalTextContent.builder()
@@ -650,7 +648,6 @@ internal class NotificationCreateParamsTest {
                                                     )
                                                     .fontSize("font_size")
                                                     .format(ElementalTextNode.Format.MARKDOWN)
-                                                    .italic("italic")
                                                     .lineHeight("line_height")
                                                     .locales(
                                                         Locales.builder()
@@ -675,9 +672,8 @@ internal class NotificationCreateParamsTest {
                                                             )
                                                             .build()
                                                     )
-                                                    .strikethrough("strikethrough")
+                                                    .padding("padding")
                                                     .textStyle(TextStyle.TEXT)
-                                                    .underline("underline")
                                                     .type(
                                                         ElementalNodeNonChannel.UnionMember0.Type
                                                             .TEXT

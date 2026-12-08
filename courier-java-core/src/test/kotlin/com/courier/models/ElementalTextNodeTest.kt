@@ -20,8 +20,9 @@ internal class ElementalTextNodeTest {
                 .loop("loop")
                 .ref("ref")
                 .align(ElementalTextNode.Align.LEFT)
-                .bold("bold")
-                .color("color")
+                .backgroundColor("background_color")
+                .borderColor("border_color")
+                .borderSize("border_size")
                 .content("content")
                 .addElement(
                     ElementalTextContent.builder()
@@ -43,7 +44,6 @@ internal class ElementalTextNodeTest {
                 )
                 .fontSize("font_size")
                 .format(ElementalTextNode.Format.MARKDOWN)
-                .italic("italic")
                 .lineHeight("line_height")
                 .locales(
                     Locales.builder()
@@ -62,9 +62,8 @@ internal class ElementalTextNodeTest {
                         )
                         .build()
                 )
-                .strikethrough("strikethrough")
+                .padding("padding")
                 .textStyle(TextStyle.TEXT)
-                .underline("underline")
                 .build()
 
         assertThat(elementalTextNode.channels().getOrNull()).containsExactly("string")
@@ -72,8 +71,9 @@ internal class ElementalTextNodeTest {
         assertThat(elementalTextNode.loop()).contains("loop")
         assertThat(elementalTextNode.ref()).contains("ref")
         assertThat(elementalTextNode.align()).contains(ElementalTextNode.Align.LEFT)
-        assertThat(elementalTextNode.bold()).contains("bold")
-        assertThat(elementalTextNode.color()).contains("color")
+        assertThat(elementalTextNode.backgroundColor()).contains("background_color")
+        assertThat(elementalTextNode.borderColor()).contains("border_color")
+        assertThat(elementalTextNode.borderSize()).contains("border_size")
         assertThat(elementalTextNode.content()).contains("content")
         assertThat(elementalTextNode.elements().getOrNull())
             .containsExactly(
@@ -96,7 +96,6 @@ internal class ElementalTextNodeTest {
             )
         assertThat(elementalTextNode.fontSize()).contains("font_size")
         assertThat(elementalTextNode.format()).contains(ElementalTextNode.Format.MARKDOWN)
-        assertThat(elementalTextNode.italic()).contains("italic")
         assertThat(elementalTextNode.lineHeight()).contains("line_height")
         assertThat(elementalTextNode.locales())
             .contains(
@@ -116,9 +115,8 @@ internal class ElementalTextNodeTest {
                     )
                     .build()
             )
-        assertThat(elementalTextNode.strikethrough()).contains("strikethrough")
+        assertThat(elementalTextNode.padding()).contains("padding")
         assertThat(elementalTextNode.textStyle()).contains(TextStyle.TEXT)
-        assertThat(elementalTextNode.underline()).contains("underline")
     }
 
     @Test
@@ -131,8 +129,9 @@ internal class ElementalTextNodeTest {
                 .loop("loop")
                 .ref("ref")
                 .align(ElementalTextNode.Align.LEFT)
-                .bold("bold")
-                .color("color")
+                .backgroundColor("background_color")
+                .borderColor("border_color")
+                .borderSize("border_size")
                 .content("content")
                 .addElement(
                     ElementalTextContent.builder()
@@ -154,7 +153,6 @@ internal class ElementalTextNodeTest {
                 )
                 .fontSize("font_size")
                 .format(ElementalTextNode.Format.MARKDOWN)
-                .italic("italic")
                 .lineHeight("line_height")
                 .locales(
                     Locales.builder()
@@ -173,9 +171,8 @@ internal class ElementalTextNodeTest {
                         )
                         .build()
                 )
-                .strikethrough("strikethrough")
+                .padding("padding")
                 .textStyle(TextStyle.TEXT)
-                .underline("underline")
                 .build()
 
         val roundtrippedElementalTextNode =
