@@ -83,6 +83,9 @@ internal class TemplateServiceTest {
                                                                             .STRING
                                                                     )
                                                                     .altText("alt_text")
+                                                                    .backgroundColor(
+                                                                        "background_color"
+                                                                    )
                                                                     .bold(true)
                                                                     .color("color")
                                                                     .content("content")
@@ -329,6 +332,7 @@ internal class TemplateServiceTest {
                                                         ElementalTextContent.builder()
                                                             .type(ElementalTextContent.Type.STRING)
                                                             .altText("alt_text")
+                                                            .backgroundColor("background_color")
                                                             .bold(true)
                                                             .color("color")
                                                             .content("content")
@@ -520,6 +524,7 @@ internal class TemplateServiceTest {
                                                         ElementalTextContent.builder()
                                                             .type(ElementalTextContent.Type.STRING)
                                                             .altText("alt_text")
+                                                            .backgroundColor("background_color")
                                                             .bold(true)
                                                             .color("color")
                                                             .content("content")

@@ -159,6 +159,7 @@ internal class BroadcastServiceTest {
                                                 ElementalTextContent.builder()
                                                     .type(ElementalTextContent.Type.STRING)
                                                     .altText("alt_text")
+                                                    .backgroundColor("background_color")
                                                     .bold(true)
                                                     .color("color")
                                                     .content("content")
