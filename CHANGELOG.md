@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.6.0](https://github.com/trycourier/courier-java/compare/v7.5.2...v7.6.0) (2026-12-10)
+
+
+### Features
+
+* **api:** add background_color to Elemental text runs ([#227](https://github.com/trycourier/courier-java/issues/227)) ([0f17302](https://github.com/trycourier/courier-java/commit/0f17302179888ddcb647afd7a9c7c2faf396e054))
+
 ## [7.5.2](https://github.com/trycourier/courier-java/compare/v7.5.1...v7.5.2) (2026-12-08)
 
 
