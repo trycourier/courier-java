@@ -83,6 +83,9 @@ internal class TemplateServiceAsyncTest {
                                                                             .STRING
                                                                     )
                                                                     .altText("alt_text")
+                                                                    .backgroundColor(
+                                                                        "background_color"
+                                                                    )
                                                                     .bold(true)
                                                                     .color("color")
                                                                     .content("content")
@@ -340,6 +343,7 @@ internal class TemplateServiceAsyncTest {
                                                         ElementalTextContent.builder()
                                                             .type(ElementalTextContent.Type.STRING)
                                                             .altText("alt_text")
+                                                            .backgroundColor("background_color")
                                                             .bold(true)
                                                             .color("color")
                                                             .content("content")
@@ -533,6 +537,7 @@ internal class TemplateServiceAsyncTest {
                                                         ElementalTextContent.builder()
                                                             .type(ElementalTextContent.Type.STRING)
                                                             .altText("alt_text")
+                                                            .backgroundColor("background_color")
                                                             .bold(true)
                                                             .color("color")
                                                             .content("content")

@@ -27,6 +27,7 @@ class ElementalTextContent
 private constructor(
     private val type: JsonField<Type>,
     private val altText: JsonField<String>,
+    private val backgroundColor: JsonField<String>,
     private val bold: JsonField<Boolean>,
     private val color: JsonField<String>,
     private val content: JsonField<String>,
@@ -46,6 +47,9 @@ private constructor(
     private constructor(
         @JsonProperty("type") @ExcludeMissing type: JsonField<Type> = JsonMissing.of(),
         @JsonProperty("alt_text") @ExcludeMissing altText: JsonField<String> = JsonMissing.of(),
+        @JsonProperty("background_color")
+        @ExcludeMissing
+        backgroundColor: JsonField<String> = JsonMissing.of(),
         @JsonProperty("bold") @ExcludeMissing bold: JsonField<Boolean> = JsonMissing.of(),
         @JsonProperty("color") @ExcludeMissing color: JsonField<String> = JsonMissing.of(),
         @JsonProperty("content") @ExcludeMissing content: JsonField<String> = JsonMissing.of(),
@@ -65,6 +69,7 @@ private constructor(
     ) : this(
         type,
         altText,
+        backgroundColor,
         bold,
         color,
         content,
@@ -93,6 +98,15 @@ private constructor(
      *   server responded with an unexpected value).
      */
     fun altText(): Optional<String> = altText.getOptional("alt_text")
+
+    /**
+     * CSS background color behind the run's text, such as `#FFF59D`. Use a hex, `rgb()`, `hsl()`,
+     * or named color. Applies to email.
+     *
+     * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun backgroundColor(): Optional<String> = backgroundColor.getOptional("background_color")
 
     /**
      * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
@@ -195,6 +209,15 @@ private constructor(
      * Unlike [altText], this method doesn't throw if the JSON field has an unexpected type.
      */
     @JsonProperty("alt_text") @ExcludeMissing fun _altText(): JsonField<String> = altText
+
+    /**
+     * Returns the raw JSON value of [backgroundColor].
+     *
+     * Unlike [backgroundColor], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("background_color")
+    @ExcludeMissing
+    fun _backgroundColor(): JsonField<String> = backgroundColor
 
     /**
      * Returns the raw JSON value of [bold].
@@ -314,6 +337,7 @@ private constructor(
 
         private var type: JsonField<Type>? = null
         private var altText: JsonField<String> = JsonMissing.of()
+        private var backgroundColor: JsonField<String> = JsonMissing.of()
         private var bold: JsonField<Boolean> = JsonMissing.of()
         private var color: JsonField<String> = JsonMissing.of()
         private var content: JsonField<String> = JsonMissing.of()
@@ -332,6 +356,7 @@ private constructor(
         internal fun from(elementalTextContent: ElementalTextContent) = apply {
             type = elementalTextContent.type
             altText = elementalTextContent.altText
+            backgroundColor = elementalTextContent.backgroundColor
             bold = elementalTextContent.bold
             color = elementalTextContent.color
             content = elementalTextContent.content
@@ -367,6 +392,24 @@ private constructor(
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
         fun altText(altText: JsonField<String>) = apply { this.altText = altText }
+
+        /**
+         * CSS background color behind the run's text, such as `#FFF59D`. Use a hex, `rgb()`,
+         * `hsl()`, or named color. Applies to email.
+         */
+        fun backgroundColor(backgroundColor: String) =
+            backgroundColor(JsonField.of(backgroundColor))
+
+        /**
+         * Sets [Builder.backgroundColor] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.backgroundColor] with a well-typed [String] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun backgroundColor(backgroundColor: JsonField<String>) = apply {
+            this.backgroundColor = backgroundColor
+        }
 
         fun bold(bold: Boolean) = bold(JsonField.of(bold))
 
@@ -540,6 +583,7 @@ private constructor(
             ElementalTextContent(
                 checkRequired("type", type),
                 altText,
+                backgroundColor,
                 bold,
                 color,
                 content,
@@ -573,6 +617,7 @@ private constructor(
 
         type().validate()
         altText()
+        backgroundColor()
         bold()
         color()
         content()
@@ -605,6 +650,7 @@ private constructor(
     internal fun validity(): Int =
         (type.asKnown().getOrNull()?.validity() ?: 0) +
             (if (altText.asKnown().isPresent) 1 else 0) +
+            (if (backgroundColor.asKnown().isPresent) 1 else 0) +
             (if (bold.asKnown().isPresent) 1 else 0) +
             (if (color.asKnown().isPresent) 1 else 0) +
             (if (content.asKnown().isPresent) 1 else 0) +
@@ -766,6 +812,7 @@ private constructor(
         return other is ElementalTextContent &&
             type == other.type &&
             altText == other.altText &&
+            backgroundColor == other.backgroundColor &&
             bold == other.bold &&
             color == other.color &&
             content == other.content &&
@@ -785,6 +832,7 @@ private constructor(
         Objects.hash(
             type,
             altText,
+            backgroundColor,
             bold,
             color,
             content,
@@ -804,5 +852,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "ElementalTextContent{type=$type, altText=$altText, bold=$bold, color=$color, content=$content, disableTracking=$disableTracking, fontSize=$fontSize, highlight=$highlight, href=$href, italic=$italic, src=$src, strikethrough=$strikethrough, underline=$underline, width=$width, additionalProperties=$additionalProperties}"
+        "ElementalTextContent{type=$type, altText=$altText, backgroundColor=$backgroundColor, bold=$bold, color=$color, content=$content, disableTracking=$disableTracking, fontSize=$fontSize, highlight=$highlight, href=$href, italic=$italic, src=$src, strikethrough=$strikethrough, underline=$underline, width=$width, additionalProperties=$additionalProperties}"
 }

@@ -15,6 +15,7 @@ internal class ElementalTextContentTest {
             ElementalTextContent.builder()
                 .type(ElementalTextContent.Type.STRING)
                 .altText("alt_text")
+                .backgroundColor("background_color")
                 .bold(true)
                 .color("color")
                 .content("content")
@@ -31,6 +32,7 @@ internal class ElementalTextContentTest {
 
         assertThat(elementalTextContent.type()).isEqualTo(ElementalTextContent.Type.STRING)
         assertThat(elementalTextContent.altText()).contains("alt_text")
+        assertThat(elementalTextContent.backgroundColor()).contains("background_color")
         assertThat(elementalTextContent.bold()).contains(true)
         assertThat(elementalTextContent.color()).contains("color")
         assertThat(elementalTextContent.content()).contains("content")
@@ -52,6 +54,7 @@ internal class ElementalTextContentTest {
             ElementalTextContent.builder()
                 .type(ElementalTextContent.Type.STRING)
                 .altText("alt_text")
+                .backgroundColor("background_color")
                 .bold(true)
                 .color("color")
                 .content("content")

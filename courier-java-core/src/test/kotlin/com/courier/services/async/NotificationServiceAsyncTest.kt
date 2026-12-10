@@ -101,6 +101,9 @@ internal class NotificationServiceAsyncTest {
                                                                             .STRING
                                                                     )
                                                                     .altText("alt_text")
+                                                                    .backgroundColor(
+                                                                        "background_color"
+                                                                    )
                                                                     .bold(true)
                                                                     .color("color")
                                                                     .content("content")
@@ -391,6 +394,7 @@ internal class NotificationServiceAsyncTest {
                                                         ElementalTextContent.builder()
                                                             .type(ElementalTextContent.Type.STRING)
                                                             .altText("alt_text")
+                                                            .backgroundColor("background_color")
                                                             .bold(true)
                                                             .color("color")
                                                             .content("content")
@@ -638,6 +642,9 @@ internal class NotificationServiceAsyncTest {
                                                                             .STRING
                                                                     )
                                                                     .altText("alt_text")
+                                                                    .backgroundColor(
+                                                                        "background_color"
+                                                                    )
                                                                     .bold(true)
                                                                     .color("color")
                                                                     .content("content")
