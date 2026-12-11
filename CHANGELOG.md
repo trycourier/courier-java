@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.6.1](https://github.com/trycourier/courier-java/compare/v7.6.0...v7.6.1) (2026-12-11)
+
+
+### Documentation
+
+* **api:** describe Handlebars variables by content scope on Elemental fields ([#229](https://github.com/trycourier/courier-java/issues/229)) ([108d91b](https://github.com/trycourier/courier-java/commit/108d91b95500141b63ef78d1f59e8691216c11cd))
+
 ## [7.6.0](https://github.com/trycourier/courier-java/compare/v7.5.2...v7.6.0) (2026-12-10)
 
 
