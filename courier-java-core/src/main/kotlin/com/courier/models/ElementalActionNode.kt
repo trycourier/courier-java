@@ -119,7 +119,13 @@ private constructor(
     fun ref(): Optional<String> = ref.getOptional("ref")
 
     /**
-     * The text content of the action shown to the user.
+     * The text content of the action shown to the user. Supports Handlebars. How a variable
+     * resolves depends on the content's `scope`. Under `strict`, which every notification template
+     * uses, write `{{data.name}}`, `{{profile.email}}`, `{{tenant.name}}`, or `{{$.item.name}}`
+     * inside a `loop`, because a bare `{{name}}` renders as an empty string. Under `default`, which
+     * inline `message.content` and tenant templates use when `scope` is left out, `{{name}}` reads
+     * the send's `data` and `{{data.name}}` renders as an empty string. Block helpers such as
+     * `{{#if ...}}` and partials work under both.
      *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -127,7 +133,7 @@ private constructor(
     fun content(): String = content.getRequired("content")
 
     /**
-     * The target URL of the action.
+     * The target URL of the action. Supports Handlebars, resolved the same way as `content`.
      *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -481,7 +487,15 @@ private constructor(
          */
         fun ref(ref: JsonField<String>) = apply { this.ref = ref }
 
-        /** The text content of the action shown to the user. */
+        /**
+         * The text content of the action shown to the user. Supports Handlebars. How a variable
+         * resolves depends on the content's `scope`. Under `strict`, which every notification
+         * template uses, write `{{data.name}}`, `{{profile.email}}`, `{{tenant.name}}`, or
+         * `{{$.item.name}}` inside a `loop`, because a bare `{{name}}` renders as an empty string.
+         * Under `default`, which inline `message.content` and tenant templates use when `scope` is
+         * left out, `{{name}}` reads the send's `data` and `{{data.name}}` renders as an empty
+         * string. Block helpers such as `{{#if ...}}` and partials work under both.
+         */
         fun content(content: String) = content(JsonField.of(content))
 
         /**
@@ -492,7 +506,9 @@ private constructor(
          */
         fun content(content: JsonField<String>) = apply { this.content = content }
 
-        /** The target URL of the action. */
+        /**
+         * The target URL of the action. Supports Handlebars, resolved the same way as `content`.
+         */
         fun href(href: String) = href(JsonField.of(href))
 
         /**

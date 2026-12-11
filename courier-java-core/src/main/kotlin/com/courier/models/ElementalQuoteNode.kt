@@ -101,7 +101,13 @@ private constructor(
     fun ref(): Optional<String> = ref.getOptional("ref")
 
     /**
-     * The text value of the quote.
+     * The text value of the quote. Supports Handlebars. How a variable resolves depends on the
+     * content's `scope`. Under `strict`, which every notification template uses, write
+     * `{{data.name}}`, `{{profile.email}}`, `{{tenant.name}}`, or `{{$.item.name}}` inside a
+     * `loop`, because a bare `{{name}}` renders as an empty string. Under `default`, which inline
+     * `message.content` and tenant templates use when `scope` is left out, `{{name}}` reads the
+     * send's `data` and `{{data.name}}` renders as an empty string. Block helpers such as `{{#if
+     * ...}}` and partials work under both.
      *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type or is
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -361,7 +367,15 @@ private constructor(
          */
         fun ref(ref: JsonField<String>) = apply { this.ref = ref }
 
-        /** The text value of the quote. */
+        /**
+         * The text value of the quote. Supports Handlebars. How a variable resolves depends on the
+         * content's `scope`. Under `strict`, which every notification template uses, write
+         * `{{data.name}}`, `{{profile.email}}`, `{{tenant.name}}`, or `{{$.item.name}}` inside a
+         * `loop`, because a bare `{{name}}` renders as an empty string. Under `default`, which
+         * inline `message.content` and tenant templates use when `scope` is left out, `{{name}}`
+         * reads the send's `data` and `{{data.name}}` renders as an empty string. Block helpers
+         * such as `{{#if ...}}` and partials work under both.
+         */
         fun content(content: String) = content(JsonField.of(content))
 
         /**
