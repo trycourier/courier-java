@@ -8,7 +8,7 @@ repositories {
 
 allprojects {
     group = "com.courier"
-    version = "7.6.0" // x-release-please-version
+    version = "7.6.1" // x-release-please-version
 }
 
 subprojects {
