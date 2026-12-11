@@ -65,7 +65,13 @@ private constructor(
 
     /**
      * The title to be displayed by supported channels. For example, the email subject. Supports
-     * Handlebars, which is how to make it conditional.
+     * Handlebars. How a variable resolves depends on the content's `scope`. Under `strict`, which
+     * every notification template uses, write `{{data.name}}`, `{{profile.email}}`,
+     * `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`, because a bare `{{name}}` renders as
+     * an empty string. Under `default`, which inline `message.content` and tenant templates use
+     * when `scope` is left out, `{{name}}` reads the send's `data` and `{{data.name}}` renders as
+     * an empty string. Block helpers such as `{{#if ...}}` and partials work under both, which is
+     * how to make the title conditional.
      *
      * @throws CourierInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -192,7 +198,13 @@ private constructor(
 
         /**
          * The title to be displayed by supported channels. For example, the email subject. Supports
-         * Handlebars, which is how to make it conditional.
+         * Handlebars. How a variable resolves depends on the content's `scope`. Under `strict`,
+         * which every notification template uses, write `{{data.name}}`, `{{profile.email}}`,
+         * `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`, because a bare `{{name}}`
+         * renders as an empty string. Under `default`, which inline `message.content` and tenant
+         * templates use when `scope` is left out, `{{name}}` reads the send's `data` and
+         * `{{data.name}}` renders as an empty string. Block helpers such as `{{#if ...}}` and
+         * partials work under both, which is how to make the title conditional.
          */
         fun title(title: String?) = title(JsonField.ofNullable(title))
 
