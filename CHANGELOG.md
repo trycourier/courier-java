@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.6.3](https://github.com/trycourier/courier-java/compare/v7.6.2...v7.6.3) (2026-12-15)
+
+
+### Documentation
+
+* **api:** list GPT-6.3 Astra in JourneyAINode model ids [C-23640] ([#233](https://github.com/trycourier/courier-java/issues/233)) ([5e693a0](https://github.com/trycourier/courier-java/commit/5e693a05e824113d4e60f10d114fdf51e5787c04))
+
 ## [7.6.2](https://github.com/trycourier/courier-java/compare/v7.6.1...v7.6.2) (2026-12-15)
 
 
