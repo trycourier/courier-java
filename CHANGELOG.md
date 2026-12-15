@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.6.2](https://github.com/trycourier/courier-java/compare/v7.6.1...v7.6.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **api:** document the 409 when another save changed the draft [C-23367] ([#231](https://github.com/trycourier/courier-java/issues/231)) ([d941243](https://github.com/trycourier/courier-java/commit/d941243d8c09ed469224c800339549dbc03ee5a9))
+
 ## [7.6.1](https://github.com/trycourier/courier-java/compare/v7.6.0...v7.6.1) (2026-12-11)
 
 
