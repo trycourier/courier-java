@@ -55,7 +55,7 @@ interface ProviderService {
     ): Provider
 
     /**
-     * Returns one configured provider by id, including its channel, provider key, alias, title, and
+     * Returns one configured provider by id, including its channel, provider key, alias, and
      * current settings.
      */
     fun retrieve(id: String): Provider = retrieve(id, ProviderRetrieveParams.none())
@@ -162,7 +162,7 @@ interface ProviderService {
 
     /**
      * Applies JSON Patch (RFC 6902) operations to a provider configuration and keeps every field
-     * the operations don't touch. Paths address the provider as it is returned: /title, /alias and
+     * the operations don't touch. Paths address the provider as it is returned: /alias and
      * /settings/<key>. The operations apply in order, and if one fails, nothing is saved.
      */
     fun patch(id: String, params: ProviderPatchParams): Provider =

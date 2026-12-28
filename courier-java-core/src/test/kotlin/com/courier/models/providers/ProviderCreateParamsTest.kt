@@ -15,13 +15,13 @@ internal class ProviderCreateParamsTest {
             .idempotencyKey("order-ORD-456-user-123")
             .xIdempotencyExpiration("604800")
             .provider("sendgrid")
-            .alias("alias")
+            .alias("sendgrid-marketing")
             .settings(
                 ProviderCreateParams.Settings.builder()
                     .putAdditionalProperty("api_key", JsonValue.from("bar"))
                     .build()
             )
-            .title("Production SendGrid")
+            .title("title")
             .build()
     }
 
@@ -32,13 +32,13 @@ internal class ProviderCreateParamsTest {
                 .idempotencyKey("order-ORD-456-user-123")
                 .xIdempotencyExpiration("604800")
                 .provider("sendgrid")
-                .alias("alias")
+                .alias("sendgrid-marketing")
                 .settings(
                     ProviderCreateParams.Settings.builder()
                         .putAdditionalProperty("api_key", JsonValue.from("bar"))
                         .build()
                 )
-                .title("Production SendGrid")
+                .title("title")
                 .build()
 
         val headers = params._headers()
@@ -68,26 +68,26 @@ internal class ProviderCreateParamsTest {
                 .idempotencyKey("order-ORD-456-user-123")
                 .xIdempotencyExpiration("604800")
                 .provider("sendgrid")
-                .alias("alias")
+                .alias("sendgrid-marketing")
                 .settings(
                     ProviderCreateParams.Settings.builder()
                         .putAdditionalProperty("api_key", JsonValue.from("bar"))
                         .build()
                 )
-                .title("Production SendGrid")
+                .title("title")
                 .build()
 
         val body = params._body()
 
         assertThat(body.provider()).isEqualTo("sendgrid")
-        assertThat(body.alias()).contains("alias")
+        assertThat(body.alias()).contains("sendgrid-marketing")
         assertThat(body.settings())
             .contains(
                 ProviderCreateParams.Settings.builder()
                     .putAdditionalProperty("api_key", JsonValue.from("bar"))
                     .build()
             )
-        assertThat(body.title()).contains("Production SendGrid")
+        assertThat(body.title()).contains("title")
     }
 
     @Test

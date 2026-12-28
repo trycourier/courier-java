@@ -10,8 +10,8 @@ import java.util.Optional
 import kotlin.jvm.optionals.getOrNull
 
 /**
- * Returns one configured provider by id, including its channel, provider key, alias, title, and
- * current settings.
+ * Returns one configured provider by id, including its channel, provider key, alias, and current
+ * settings.
  */
 class ProviderRetrieveParams
 private constructor(

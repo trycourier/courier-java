@@ -25,13 +25,13 @@ internal class ProviderServiceAsyncTest {
                     .idempotencyKey("order-ORD-456-user-123")
                     .xIdempotencyExpiration("604800")
                     .provider("sendgrid")
-                    .alias("alias")
+                    .alias("sendgrid-marketing")
                     .settings(
                         ProviderCreateParams.Settings.builder()
                             .putAdditionalProperty("api_key", JsonValue.from("bar"))
                             .build()
                     )
-                    .title("Production SendGrid")
+                    .title("title")
                     .build()
             )
 
@@ -62,13 +62,13 @@ internal class ProviderServiceAsyncTest {
                 ProviderUpdateParams.builder()
                     .id("id")
                     .provider("sendgrid")
-                    .alias("alias")
+                    .alias("sendgrid-marketing")
                     .settings(
                         ProviderUpdateParams.Settings.builder()
                             .putAdditionalProperty("api_key", JsonValue.from("bar"))
                             .build()
                     )
-                    .title("Production SendGrid")
+                    .title("title")
                     .build()
             )
 
@@ -113,9 +113,9 @@ internal class ProviderServiceAsyncTest {
                     .addPatch(
                         ProviderPatchParams.Patch.builder()
                             .op(ProviderPatchParams.Patch.Op.REPLACE)
-                            .path("/title")
+                            .path("/alias")
                             .from("from")
-                            .value(JsonValue.from("Production SendGrid"))
+                            .value(JsonValue.from("sendgrid-marketing"))
                             .build()
                     )
                     .addPatch(

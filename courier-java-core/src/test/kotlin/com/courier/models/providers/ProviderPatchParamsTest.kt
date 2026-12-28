@@ -15,9 +15,9 @@ internal class ProviderPatchParamsTest {
             .addPatch(
                 ProviderPatchParams.Patch.builder()
                     .op(ProviderPatchParams.Patch.Op.REPLACE)
-                    .path("/title")
+                    .path("/alias")
                     .from("from")
-                    .value(JsonValue.from("Production SendGrid"))
+                    .value(JsonValue.from("sendgrid-marketing"))
                     .build()
             )
             .addPatch(
@@ -39,7 +39,7 @@ internal class ProviderPatchParamsTest {
                 .addPatch(
                     ProviderPatchParams.Patch.builder()
                         .op(ProviderPatchParams.Patch.Op.REPLACE)
-                        .path("/title")
+                        .path("/alias")
                         .build()
                 )
                 .addPatch(
@@ -63,9 +63,9 @@ internal class ProviderPatchParamsTest {
                 .addPatch(
                     ProviderPatchParams.Patch.builder()
                         .op(ProviderPatchParams.Patch.Op.REPLACE)
-                        .path("/title")
+                        .path("/alias")
                         .from("from")
-                        .value(JsonValue.from("Production SendGrid"))
+                        .value(JsonValue.from("sendgrid-marketing"))
                         .build()
                 )
                 .addPatch(
@@ -84,9 +84,9 @@ internal class ProviderPatchParamsTest {
             .containsExactly(
                 ProviderPatchParams.Patch.builder()
                     .op(ProviderPatchParams.Patch.Op.REPLACE)
-                    .path("/title")
+                    .path("/alias")
                     .from("from")
-                    .value(JsonValue.from("Production SendGrid"))
+                    .value(JsonValue.from("sendgrid-marketing"))
                     .build(),
                 ProviderPatchParams.Patch.builder()
                     .op(ProviderPatchParams.Patch.Op.REPLACE)
@@ -105,7 +105,7 @@ internal class ProviderPatchParamsTest {
                 .addPatch(
                     ProviderPatchParams.Patch.builder()
                         .op(ProviderPatchParams.Patch.Op.REPLACE)
-                        .path("/title")
+                        .path("/alias")
                         .build()
                 )
                 .addPatch(
@@ -122,7 +122,7 @@ internal class ProviderPatchParamsTest {
             .containsExactly(
                 ProviderPatchParams.Patch.builder()
                     .op(ProviderPatchParams.Patch.Op.REPLACE)
-                    .path("/title")
+                    .path("/alias")
                     .build(),
                 ProviderPatchParams.Patch.builder()
                     .op(ProviderPatchParams.Patch.Op.REPLACE)
