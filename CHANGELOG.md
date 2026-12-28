@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.6.4](https://github.com/trycourier/courier-java/compare/v7.6.3...v7.6.4) (2026-12-28)
+
+
+### Documentation
+
+* **api:** remove the provider title from the API reference ([#236](https://github.com/trycourier/courier-java/issues/236)) ([3523a19](https://github.com/trycourier/courier-java/commit/3523a1931af945bcb1d2e7d99c4ee9575144338a))
+
 ## [7.6.3](https://github.com/trycourier/courier-java/compare/v7.6.2...v7.6.3) (2026-12-28)
 
 
