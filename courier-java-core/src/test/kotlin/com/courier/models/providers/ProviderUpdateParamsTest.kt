@@ -13,13 +13,13 @@ internal class ProviderUpdateParamsTest {
         ProviderUpdateParams.builder()
             .id("id")
             .provider("sendgrid")
-            .alias("alias")
+            .alias("sendgrid-marketing")
             .settings(
                 ProviderUpdateParams.Settings.builder()
                     .putAdditionalProperty("api_key", JsonValue.from("bar"))
                     .build()
             )
-            .title("Production SendGrid")
+            .title("title")
             .build()
     }
 
@@ -38,26 +38,26 @@ internal class ProviderUpdateParamsTest {
             ProviderUpdateParams.builder()
                 .id("id")
                 .provider("sendgrid")
-                .alias("alias")
+                .alias("sendgrid-marketing")
                 .settings(
                     ProviderUpdateParams.Settings.builder()
                         .putAdditionalProperty("api_key", JsonValue.from("bar"))
                         .build()
                 )
-                .title("Production SendGrid")
+                .title("title")
                 .build()
 
         val body = params._body()
 
         assertThat(body.provider()).isEqualTo("sendgrid")
-        assertThat(body.alias()).contains("alias")
+        assertThat(body.alias()).contains("sendgrid-marketing")
         assertThat(body.settings())
             .contains(
                 ProviderUpdateParams.Settings.builder()
                     .putAdditionalProperty("api_key", JsonValue.from("bar"))
                     .build()
             )
-        assertThat(body.title()).contains("Production SendGrid")
+        assertThat(body.title()).contains("title")
     }
 
     @Test
