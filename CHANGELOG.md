@@ -1,5 +1,17 @@
 # Changelog
 
+## [7.6.3](https://github.com/trycourier/courier-java/compare/v7.6.2...v7.6.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** publish with Jackson 2.18.13, which fixes known jackson-core and jackson-databind vulnerabilities ([04c4e0d](https://github.com/trycourier/courier-java/commit/04c4e0de4dccfa56a26b98e15cf2b2fd6b51556d))
+
+
+### Documentation
+
+* **api:** list GPT-6.3 Astra in JourneyAINode model ids [C-23640] ([#233](https://github.com/trycourier/courier-java/issues/233)) ([5e693a0](https://github.com/trycourier/courier-java/commit/5e693a05e824113d4e60f10d114fdf51e5787c04))
+
 ## [7.6.2](https://github.com/trycourier/courier-java/compare/v7.6.1...v7.6.2) (2026-12-15)
 
 
